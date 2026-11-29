@@ -68,6 +68,13 @@ async function coachPage(b, url, name) {
   await pg.selectOption('#anguSel', '30'); await pg.waitForTimeout(900); const e30 = await edge();
   check(name + ' angulation', e0 && e30 && e0 !== e30, `${e0} vs ${e30}`);
   await pg.selectOption('#anguSel', '');
+  if (await pg.$('#eflOut')) {   // ski only: edge force line is green for the model carve and not green at 0° angulation
+    const col = async () => { const seen = new Set(); for (let i = 0; i < 8; i++) { await pg.waitForTimeout(250); seen.add([...(await pg.innerText('#eflOut'))].find(c => '🟢🟡🔴'.includes(c)) || ''); } return [...seen].join(''); };
+    await pg.selectOption('#anguSel', ''); const cDef = await col();
+    await pg.selectOption('#anguSel', '0'); const c0 = await col();
+    check(name + ' edge force line', cDef.includes('🟢') && !cDef.includes('🔴') && !c0.includes('🟢'), `default ${cDef} / 0° ${c0}`);
+    await pg.selectOption('#anguSel', '');
+  }
   if (await pg.$('#flexSel')) {   // ski only: boot flex changes the ankle angle
     const ank = async () => +((await pg.innerText('#flexOut')).match(/(-?\d+)°/) || [])[1];
     await pg.selectOption('#flexSel', ''); await pg.waitForTimeout(900); const a0 = await ank();
