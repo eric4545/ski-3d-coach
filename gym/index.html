@@ -51,6 +51,7 @@ ol.how{margin:4px 0 6px 18px;padding:0}ol.how li{margin:3px 0;color:#c9d3dc}
 .sport{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:start}
 .sport b{white-space:nowrap}
 .disc{color:var(--muted);font-size:11px;margin-top:16px}
+.gobtn button{margin:2px;padding:4px 8px;font-size:12px}
 </style>
 </head>
 <body>
@@ -97,6 +98,25 @@ ol.how{margin:4px 0 6px 18px;padding:0}ol.how li{margin:3px 0;color:#c9d3dc}
       <tr><td>1–2 週</td><td>只做低強度肌力同動作控制</td></tr>
       <tr><td>唔夠 1 週</td><td>唔好突然開始高強度；瞓夠重要過臨急抱佛腳</td></tr></table>
       <p class="note">有膝頭或者腳踝舊患、韌帶手術、關節痛或者腰患，先搵專業評估。框架參考台灣運動醫學醫師楊怡強嘅建議。</p>
+    </details>
+  </div>
+  <div class="card" id="sbHome">
+    <details><summary>🏂 單板在家訓練（唔使器械）</summary>
+      <p>出發前 6–8 週開始，每週 2–3 次，同有氧日（跑步、單車、游水約 30 分鐘）交替。先熱身 5–10 分鐘；下面由上到下做一輪，休息 2 分鐘，再做 1–2 輪。㩒動作名就會喺上面 3D 示範。</p>
+      <table><tr><th>部分</th><th>動作</th><th>份量</th></tr>
+      <tr><td>熱身</td><td class="gobtn"><button data-go="wu_squat">徒手深蹲</button><button data-go="hip_9090">90/90 髖轉</button><button data-go="knee_wall">膝頭掂牆</button></td><td>5–10 分鐘</td></tr>
+      <tr><td>騎乘姿勢肌力</td><td class="gobtn"><button data-go="bss">後腳抬高分腿蹲（用椅）</button><button data-go="lateral_lunge">側弓步</button><button data-go="sl_rdl">單腳硬拉</button></td><td>分腿蹲每腳 8 下</td></tr>
+      <tr><td>腳踝・換 edge</td><td class="gobtn"><button data-go="sb_toe_heel">蹲低腳趾／腳跟交替</button><button data-go="tib_raise">脛前肌提腳尖</button><button data-go="soleus_raise">屈膝提踵</button></td><td>交替 15 下</td></tr>
+      <tr><td>爆發同落地</td><td class="gobtn"><button data-go="drop_land">雙腳軟落地（樓梯一級）</button><button data-go="sb_180">180 度蹲跳</button><button data-go="ski_skater_hop">側跳停穩</button></td><td>180 跳正反各 10 下；先練好軟落地</td></tr>
+      <tr><td>核心</td><td class="gobtn"><button data-go="hollow_hold">空心撐</button><button data-go="plank">平板支撐</button><button data-go="side_plank">側平板</button><button data-go="dead_bug">死蟲式</button></td><td>空心撐 30 秒</td></tr>
+      <tr><td>平衡</td><td class="gobtn"><button data-go="ski_sl_stand">閉眼單腿站</button><button data-go="sb_balance">平衡板單板站姿（有板先做）</button></td><td>每邊 30 秒</td></tr></table>
+      <p><b>點解單板咁揀</b></p>
+      <table><tr><th>單板特點</th><th>對應</th></tr>
+      <tr><td>側身半蹲成日咁企，heelside 要坐低撐住</td><td>深蹲、分腿蹲、空心撐</td></tr>
+      <tr><td>換 edge 靠腳踝：toeside 用小腿、heelside 用脛前肌</td><td>腳趾／腳跟交替、脛前肌、提踵</td></tr>
+      <tr><td>Ollie、180、落地都係雙腳一齊</td><td>雙腳軟落地、180 度蹲跳</td></tr>
+      <tr><td>受傷研究：單板最多傷手腕，初學者尤其多，大部分係向後跌；下肢受傷大約 3／4 喺前腳</td><td>兩邊都要練（regular 同 goofy）；學跌法、戴護腕同頭盔，單靠健身防唔到手腕</td></tr></table>
+      <p class="note">跌法：單板 3D 頁「🩹 第一課：點樣跌先唔受傷」有示範：手握拳收埋，向前跌膝頭同前臂著地，向後跌收下巴、屁股同背著地。份量參考 REI 同 Burton 嘅單板訓練文章；有舊患、關節痛先搵專業評估。</p>
     </details>
   </div>
   <div class="card">
@@ -642,6 +662,49 @@ ski_counter_rot: {cat:'ski', name:'上下身分離 Upper-Lower Separation', view
        {name:'郁嘅時候企直', why:'一轉就企高，冇咗滑雪姿勢。保持屈膝屈髖。', d:{standUp:1}, mark:'pelvis', mus:{quads:-1}}],
   ski:'轉彎時雙腳同髖帶動雪板轉向，上半身保持面向山下，避免整個人扭曲。',
   sb:'單板多數係上下身一齊轉（肩膀帶），但呢個練習幫你控制上身唔亂甩，換刃時更穩。'},
+sb_toe_heel: {cat:'ski', name:'蹲低腳趾／腳跟交替 Squat Toe-Heel Rock', view:'side', tempoTxt:'蹲低保持住，腳踭提起 1 秒再放低，腳尖提起 1 秒再放低＝1 下；15 下 × 2–3 組。',
+  refs:[["REI：How to Train for Snowboarding（Squat with Heel/Toe Raise）", "https://www.rei.com/learn/expert-advice/how-to-train-for-snowboarding.html"]],
+  seq:[{p:P({sup:'feet', anchor:'both', t:36, leg:{th:[78,12], sh:[-30,12]}, arm:{ar:[82,8], fa:[86,6]}}), d:1, ph:'iso', say:'蹲到大腿接近同地面平行，背直，望前'},
+       {p:P({sup:'toes', step:0, t:40, leg:{th:[78,12], sh:[-40,12], ft:52}, arm:{ar:[78,8], fa:[84,6]}}), d:.9, ph:'con', say:'腳踭提起（好似 toeside）'},
+       {same:1, d:.7, ph:'iso', say:'停一停'},
+       {same:0, d:.9, ph:'ecc', say:'慢慢放低腳踭'},
+       {p:P({sup:'feet', anchor:'both', t:30, leg:{th:[78,12], sh:[-22,12], ft:116}, arm:{ar:[96,8], fa:[96,6]}}), d:.9, ph:'con', say:'腳尖提起（好似 heelside），手向前平衡'},
+       {same:4, d:.7, ph:'iso', say:'停一停'},
+       {same:0, d:.9, ph:'ecc', say:'慢慢放低腳尖'}],
+  mus:{calves:[3], tib:[3], quads:[2,'iso'], glutes:[2,'iso'], core:[1,'iso']},
+  do:'雙腳同肩寬，蹲到大腿接近同地面平行，背直、望前。蹲住唔好企起身：先提起腳踭再放低，再提起腳尖再放低', dont:'一提腳就企返高、膝頭內塌、腳尖提起嗰陣向後跌', stop:'膝頭前面或者脛骨痛就停', note:'太難就蹲高啲，或者雙手向前伸平衡（REI 嘅簡化做法）。',
+  mis:[{name:'提腳嗰陣企返高', why:'腿一伸直，股四頭肌就唔使撐，亦唔似喺板上蹲住控制 edge。全程保持蹲低。', d:{standUp:1}, mark:'knee', mus:{quads:-1}},
+       {name:'膝頭內塌', why:'膝頭向內跌，膝內側受壓。膝頭跟住腳尖方向。', d:{kneeIn:14}, mark:'knee', view:'front', mus:{abductors:-1}}],
+  ski:'雙板較少用：主要用嚟加強腳踝同小腿控制。',
+  sb:'腳踭提起＝toeside 用小腿壓腳趾邊；腳尖提起＝heelside 用脛前肌拉起腳尖。蹲住做，就係喺騎乘姿勢入面練換 edge 嘅腳踝動作。'},
+sb_180: {cat:'ski', name:'180 度蹲跳 180 Squat Jump', view:'diag', tempoTxt:'跳轉 180 度、軟落地停穩 1 秒，再反方向跳返；frontside 同 backside 各 10 下（Burton 建議）。',
+  refs:[["Burton：Explosive Strength for Snowboarding", "https://www.burton.com/blogs/the-burton-blog/explosive-strength-for-snowboarding"]],
+  seq:[{p:P({sup:'feet', anchor:'both', t:36, leg:{th:[72,10], sh:[-34,10]}, arm:{ar:[-25,14], fa:[-8,12]}}), d:.6, ph:'ecc', say:'蹲低，雙手擺後儲力'},
+       {p:P({sup:'air', t:8, yaw:90, leg:{th:[18,8], sh:[-12,8]}, arm:{ar:[70,24], fa:[75,18]}}), d:.42, ph:'con', say:'跳起，用手帶身轉 180 度'},
+       {p:P({sup:'feet', anchor:'both', t:38, yaw:180, leg:{th:[74,10], sh:[-36,10]}, arm:{ar:[55,14], fa:[70,12]}}), d:.3, ph:'ecc', say:'軟落地：腳踝、膝、髖一齊屈低吸收'},
+       {same:2, d:1, ph:'iso', say:'停穩，膝頭對準腳尖'},
+       {p:P({sup:'feet', anchor:'both', t:36, yaw:180, leg:{th:[72,10], sh:[-34,10]}, arm:{ar:[-25,14], fa:[-8,12]}}), d:.6, ph:'ecc', say:'再蹲低儲力'},
+       {p:P({sup:'air', t:8, yaw:90, leg:{th:[18,8], sh:[-12,8]}, arm:{ar:[70,24], fa:[75,18]}}), d:.42, ph:'con', say:'反方向跳轉返嚟'},
+       {p:P({sup:'feet', anchor:'both', t:38, leg:{th:[74,10], sh:[-36,10]}, arm:{ar:[55,14], fa:[70,12]}}), d:.3, ph:'ecc', say:'軟落地吸收'},
+       {same:6, d:1, ph:'iso', say:'停穩先跳下一下'}],
+  mus:{quads:[3], glutes:[3], calves:[2], core:[2], obliques:[2], hams:[1]},
+  do:'雙腳同肩寬蹲低，手擺後；跳起時用手同肩帶動身體轉 180 度，雙腳一齊軟落地，返到蹲低，停穩先跳返反方向', dont:'落地企直、膝頭內塌、未停穩就連續跳、喺硬地或者窄位做', stop:'膝頭或者腳踝痛；落地開始唔穩就收工', gear:'用具：唔使；喺有空位、唔滑嘅地面做。可以喺地下貼一條膠紙做方向參考。',
+  note:'Burton 原本係落地後即刻接下一下；呢度先停穩 1 秒，落地控制穩咗先加快。熟咗先試細，跳唔使高。',
+  mis:[{name:'企直落地', why:'冇屈膝吸收，衝擊直接去膝頭同腰。落地要冇聲。', d:{standUp:1}, mark:'knee', mus:{quads:-1, glutes:-1}},
+       {name:'膝頭內塌', why:'落地扭緊身，膝頭向內跌，十字韌帶受壓。膝頭對準腳尖。', d:{kneeIn:14}, mark:'knee', view:'front', mus:{abductors:-1}}],
+  ski:'雙板較少用；練落地吸收可以做雙腳軟落地。',
+  sb:'Ollie 同 park 嘅 180：用上身同手帶轉、雙腳一齊落、即刻屈低吸收。正反方向都做，即係 frontside 同 backside。'},
+hollow_hold: {cat:'core', name:'空心撐 Hollow Hold', view:'side', props:['mat'], hold:true, tempoTxt:'撐 30 秒（Burton 建議），休息 30 秒，做 2–3 組；腰全程貼地。',
+  refs:[["Burton：Explosive Strength for Snowboarding", "https://www.burton.com/blogs/the-burton-blog/explosive-strength-for-snowboarding"]],
+  seq:[{p:P({sup:'floor', psi:90, leg:{th:[2,4], sh:[0,4], ft:100}, arm:{ar:[170,8], fa:[172,8]}}), d:1.2, ph:'iso', say:'仰臥，手伸過頭，腳伸直'},
+       {p:P({sup:'floor', psi:90, t:22, leg:{th:[22,4], sh:[0,4], ft:100}, arm:{ar:[160,8], fa:[162,8]}}), d:1, ph:'con', say:'腹肌收緊，膊頭同腳一齊離地少少'},
+       {same:1, d:3, ph:'iso', say:'撐住，下背壓實地面'},
+       {same:0, d:1, ph:'ecc', say:'慢慢放低'}],
+  mus:{core:[3,'iso'], hipflex:[2,'iso'], obliques:[1,'iso']},
+  do:'仰臥，手伸過頭、腳伸直。腹肌收緊，膊頭同腳離地幾 cm，下背壓實地面，撐 30 秒', dont:'下背拱起離地、閉氣、頸用力', stop:'腰痛或者頸痛就停', note:'太難：屈膝，或者手放身邊（Burton 嘅簡化做法）。',
+  mis:[{name:'下背拱起', why:'腳放太低、腹肌撐唔住，腰離地。屈膝或者腳抬高啲，腰貼實先。', d:{archBack:14}, mark:'pelvis', mus:{core:-1, erec:1}}],
+  ski:'核心穩住，上下身先可以分開郁。',
+  sb:'Ollie、跳台、換 edge 時成個身體好似一塊板咁硬淨，力量先傳得到板；跌嗰陣亦唔會散。'},
 sb_balance: {cat:'ski', name:'平衡板單板站姿 Balance Board (Snowboard)', view:'front', props:['bboard'], tempoTxt:'每個方向 2–3 秒；30–45 秒 × 3 組，前腳左右都做一次。',
   seq:[{p:P({sup:'feet', anchor:'both', step:.13, t:30, ty:18, leg:{th:[38,13], sh:[-20,13]}, arm:{ar:[15,38], fa:[25,30]}}), d:1.2, ph:'iso', say:'側身企，望過前膊頭，板保持平'},
        {p:P({sup:'feet', anchor:'both', step:.13, t:38, ty:18, leg:{th:[58,13], sh:[-34,13]}, arm:{ar:[25,38], fa:[35,30]}}), d:1.2, ph:'ecc', say:'細細蹲低，板唔好掂地'},
@@ -694,7 +757,7 @@ ski_sl_squat: {cat:'ski', name:'單腿蹲落凳 Single-Leg Squat to Bench', view
   sb:'前腳或後腳單獨承重（例如落葉飄、單腳推行）時控制屈膝。'}
 };
 const CATS = [['beg','🟢 新手'], ['mid','🟡 中級'], ['adv','🔴 高級']];
-const GROUPS = {"beg": [["熱身・活動度", ["wu_squat", "wu_bridge", "wu_band", "wu_catcow", "knee_wall", "hip_9090", "wu_hip_circle"]], ["器械", ["leg_press", "leg_curl", "chest_press", "lat_pulldown", "seated_row", "shoulder_press", "hip_abduction", "hip_adduction", "calf_raise"]], ["雙腳肌力", ["soleus_raise", "tib_raise", "crab_walk"]], ["平衡", ["ski_stance", "ski_sl_stand", "ankle_edge"]], ["核心・旋轉", ["plank", "dead_bug", "lying_rot", "pallof_press"]]], "mid": [["雙腳肌力", ["spanish_squat", "lateral_lunge"]], ["單腳肌力", ["bss", "step_down", "sl_rdl", "ski_stance_sl"]], ["大腿後側", ["bridge_walk", "ball_curl"]], ["平衡", ["wall_hip_in", "door_lean", "sb_balance"]], ["核心・旋轉", ["side_plank", "pallof_sl", "ski_counter_rot"]], ["跳躍落地", ["drop_land"]]], "adv": [["單腳肌力", ["ski_sl_squat"]], ["大腿前後", ["reverse_nordic"]], ["核心・旋轉", ["copenhagen"]], ["跳躍落地", ["ski_skater_hop"]]]};
+const GROUPS = {"beg": [["熱身・活動度", ["wu_squat", "wu_bridge", "wu_band", "wu_catcow", "knee_wall", "hip_9090", "wu_hip_circle"]], ["器械", ["leg_press", "leg_curl", "chest_press", "lat_pulldown", "seated_row", "shoulder_press", "hip_abduction", "hip_adduction", "calf_raise"]], ["雙腳肌力", ["soleus_raise", "tib_raise", "crab_walk"]], ["平衡", ["ski_stance", "ski_sl_stand", "ankle_edge"]], ["核心・旋轉", ["plank", "dead_bug", "lying_rot", "pallof_press", "hollow_hold"]], ["單板", ["sb_toe_heel"]]], "mid": [["雙腳肌力", ["spanish_squat", "lateral_lunge"]], ["單腳肌力", ["bss", "step_down", "sl_rdl", "ski_stance_sl"]], ["大腿後側", ["bridge_walk", "ball_curl"]], ["平衡", ["wall_hip_in", "door_lean", "sb_balance"]], ["核心・旋轉", ["side_plank", "pallof_sl", "ski_counter_rot"]], ["跳躍落地", ["drop_land"]]], "adv": [["單腳肌力", ["ski_sl_squat"]], ["大腿前後", ["reverse_nordic"]], ["核心・旋轉", ["copenhagen"]], ["跳躍落地", ["ski_skater_hop", "sb_180"]]]};
 const ACL = new Set(["crab_walk", "bss", "step_down", "sl_rdl", "lateral_lunge", "bridge_walk", "ball_curl", "leg_curl", "drop_land", "ski_skater_hop", "ski_sl_squat"]);
 const TIER_OF = {}; Object.entries(GROUPS).forEach(([t, gs]) => gs.forEach(([, ks]) => ks.forEach(k => TIER_OF[k] = t)));
 
@@ -1534,6 +1597,7 @@ function renderMuscles(s){
     return `<tr><td>${MUS[base]}${side ? `（${side === 'L' ? '左' : '右'}）` : ''}${x.role === 'iso' ? '<small>穩定肌：全程撐住</small>' : ''}</td><td><span class="dots">${dots(b)}</span> ${d}</td><td><span class="mode ${ph[1]}">${ph[0]}</span></td></tr>`;
   }).join('');
 }
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { setMove(b.dataset.go); scrollTo({top:0, behavior:'smooth'}); });
 function setMove(id){
   curId = id; cur = MOVES[id]; catKey = TIER_OF[id] || catKey; misIdx = -1; cmpOn = false; pinned = null;
   renderMoves(); renderTempo(); renderMis();

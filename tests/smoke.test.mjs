@@ -7,7 +7,7 @@
 // Checks every language version of the ski and snowboard pages (no JS errors, every level,
 // carving angulation selector, boot flex selector (ski), mistake-flow drill button, no overflow at 390 px), the
 // resort-skills page (every module, lesson and step, Prev/Next, illustration, completion,
-// scenario quiz, language switch), the gym page (every move) and the landing pages.
+// scenario quiz, language switch), the gym page (every move, snowboard home-plan buttons) and the landing pages.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join, extname, dirname, resolve } from 'node:path';
@@ -158,6 +158,10 @@ try {
   for (const t of await pg.$$eval('[data-c]', bs => bs.map(b => b.dataset.c))) {
     await pg.click(`[data-c="${t}"]`); await pg.waitForTimeout(200);
     for (const m of await pg.$$eval('[data-m]', bs => bs.map(b => b.dataset.m))) { await pg.click(`[data-m="${m}"]`); await pg.waitForTimeout(120); }
+  }
+  for (const id of await pg.$$eval('[data-go]', bs => bs.map(b => b.dataset.go))) {   // snowboard home plan buttons open their move
+    const ok = await pg.evaluate(id => { document.querySelector(`[data-go="${id}"]`).click(); return !!document.querySelector(`[data-m="${id}"].on`); }, id);
+    check('gym plan button ' + id, ok, 'move not selected');
   }
   check('gym js errors', !errs.length, errs.slice(0, 2).join('; '));
   check('gym overflow', (await overflow(pg)) <= 1);
