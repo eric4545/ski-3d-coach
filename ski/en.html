@@ -79,6 +79,7 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
 .key{font-weight:600;color:#ffd23f !important;margin-top:10px !important}
 #tabs{margin:12px 0 6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:4px 0}
 #tabs button{padding:9px 4px;font-size:13px}
+#feeCard a{color:#4cc9f0}
 </style>
 </head>
 <body>
@@ -269,6 +270,18 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <div id="exp1"></div>
     <div id="exp2" style="margin-top:12px"></div>
     <p class="note">Simplified: level ground, steady turn, no slope or snow drag. Lean tanθ = v²/(gR); carving radius R ≈ ski R × cos(edge).</p>
+  </div>
+  <div class="card" id="feeCard">
+    <h3 style="margin:0 0 6px">🎟 Carving entry fee: how hard the snow pushes your outside leg, and how strong to get</h3>
+    <div class="slider"><span>Body weight</span><input type="range" id="feeW" min="35" max="120" step="1" value="70"><output id="feeWo"></output></div>
+    <div class="slider"><span>Body lean</span><input type="range" id="feeL" min="10" max="65" step="1" value="45"><output id="feeLo"></output></div>
+    <div class="slider"><span>Slope</span><input type="range" id="feeS" min="0" max="35" step="1" value="15"><output id="feeSo"></output></div>
+    <div class="slider"><span>Outside leg share</span><input type="range" id="feeO" min="60" max="100" step="5" value="85"><output id="feeOo"></output></div>
+    <div class="row" style="margin:6px 0"><button id="feeUse">Use the current 3D lean and slope</button></div>
+    <table id="feeTbl"></table>
+    <p class="note">How it’s calculated: in a steady turn the snow’s total push ≈ body weight × cos(slope) ÷ cos(lean), with lean measured from the snow surface. After the fall line, the downhill pull of gravity adds on, so the end of the turn is heavier (“end of turn, max” in the table). Outside-leg load = total force × outside-leg share.</p>
+    <p class="note">Measured reference: pressure insoles show up to about 1.2 × body weight on the outside foot in normal skiing; but insoles under-read, by 21–54% depending on turn phase, level and slope, so the real value is higher and there’s no exact conversion.</p>
+    <p class="note">⚠️ The gym thresholds are estimates derived from the mechanics, not research-validated. How hard the muscles work also depends on how far the force line passes from the knee: a long, stacked outside leg saves effort; sitting back or bending too deep can multiply the load for the same turn.</p>
   </div>
   <div class="card" id="c4Card">
     <h3 style="margin:0 0 6px">🎚 Four carving quantities: inclination, angulation, edge, pressure</h3>
@@ -1849,6 +1862,31 @@ function applyVis(){
   for (const m of [jacket, pants]){ m.opacity = show.xray ? .32 : 1; m.depthWrite = !show.xray; m.needsUpdate = true; }
   if (Rig.ready) Rig.setOpacity(show.xray ? .42 : 1);
 }
+/* ---------- carving entry fee: snow force on the outside leg -> single-leg strength tier ---------- */
+const GYMURL = 'https://eric4545.github.io/ski-3d-coach/gym/';
+function renderFee(){
+  const $v = id => +document.getElementById(id).value, W = $v('feeW'), th = $v('feeL')*D, al = $v('feeS')*D, sh = $v('feeO')/100;
+  document.getElementById('feeWo').textContent = W + ' kg'; document.getElementById('feeLo').textContent = $v('feeL') + '°';
+  document.getElementById('feeSo').textContent = $v('feeS') + '°'; document.getElementById('feeOo').textContent = $v('feeO') + '%';
+  const n = Math.cos(al)/Math.cos(th), nMax = Math.hypot(Math.cos(al), Math.cos(al)*Math.tan(th) + Math.sin(al));
+  const out = n*sh, outMax = nMax*sh;
+  const tiers = [
+    {lim:1.15, nm:'Minimum', t:'Single-leg squat to about 60° knee bend, controlled, knee not caving, 10 per leg', mv:'ski_sl_squat'},
+    {lim:1.5, nm:'Comfortable', t:'Bulgarian split squat holding {k} kg in total (0.3 × body weight), 8 per leg × 3 sets'.replace('{k}', Math.round(.3*W)), mv:'bss'},
+    {lim:99, nm:'With margin', t:'Bulgarian split squat holding {k} kg in total (0.5 × body weight), or a 30 s single-leg half-squat hold'.replace('{k}', Math.round(.5*W)), mv:'bss'}];
+  const tier = tiers.find(x => outMax <= x.lim);
+  const row = (k, v) => '<tr><td>' + k + '</td><td><b>' + v + '</b></td></tr>';
+  document.getElementById('feeTbl').innerHTML =
+    row('Snow’s total push', '{a} × body weight ({b} kg)'.replace('{a}', n.toFixed(2)).replace('{b}', Math.round(n*W)))
+    + row('Outside leg, average', '{a} kg ({b} × body weight)'.replace('{a}', Math.round(out*W)).replace('{b}', out.toFixed(2)))
+    + row('Outside leg, end of turn max', '{a} kg ({b} × body weight)'.replace('{a}', Math.round(outMax*W)).replace('{b}', outMax.toFixed(2)))
+    + '<tr><td>Entry fee (from the end-of-turn max)</td><td><b style="color:#ffd23f">' + tier.nm + '</b> — ' + tier.t + '<br><a href="' + GYMURL + '#' + tier.mv + '" target="_blank" rel="noopener">See it on the gym page ↗</a></td></tr>';
+}
+['feeW', 'feeL', 'feeS', 'feeO'].forEach(id => document.getElementById(id).oninput = renderFee);
+document.getElementById('feeUse').onclick = () => {
+  document.getElementById('feeL').value = Math.round(clamp(C.phiApex/D, 10, 65)); document.getElementById('feeS').value = Math.round(clamp(cfg.slope, 0, 35)); renderFee();
+};
+renderFee();
 /* ---------- tabs below the 3D view ---------- */
 function setTab(k){
   document.querySelectorAll('[data-pane]').forEach(x => x.hidden = x.dataset.pane !== k);

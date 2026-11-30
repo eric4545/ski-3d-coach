@@ -79,6 +79,7 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
 .key{font-weight:600;color:#ffd23f !important;margin-top:10px !important}
 #tabs{margin:12px 0 6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:4px 0}
 #tabs button{padding:9px 4px;font-size:13px}
+#feeCard a{color:#4cc9f0}
 </style>
 </head>
 <body>
@@ -269,6 +270,18 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <div id="exp1"></div>
     <div id="exp2" style="margin-top:12px"></div>
     <p class="note">简化：平地、稳定转弯、不计坡度和雪阻力。倾斜 tanθ = v²/(gR)；carving 半径 R ≈ 板 R × cos(edge)。</p>
+  </div>
+  <div class="card" id="feeCard">
+    <h3 style="margin:0 0 6px">🎟 Carving 入场费计算器：雪给外脚多大的力，要练到哪里</h3>
+    <div class="slider"><span>体重</span><input type="range" id="feeW" min="35" max="120" step="1" value="70"><output id="feeWo"></output></div>
+    <div class="slider"><span>身体倾斜</span><input type="range" id="feeL" min="10" max="65" step="1" value="45"><output id="feeLo"></output></div>
+    <div class="slider"><span>雪道坡度</span><input type="range" id="feeS" min="0" max="35" step="1" value="15"><output id="feeSo"></output></div>
+    <div class="slider"><span>外脚占</span><input type="range" id="feeO" min="60" max="100" step="5" value="85"><output id="feeOo"></output></div>
+    <div class="row" style="margin:6px 0"><button id="feeUse">使用目前 3D 的倾斜和坡度</button></div>
+    <table id="feeTbl"></table>
+    <p class="note">计算方式：稳定转弯时，雪推回的总力 ≈ 体重 × cos(坡度) ÷ cos(倾斜)，倾斜是相对雪面。过了 fall line 之后，重力沿坡的分量会加上去，所以弯尾会比较重（表中「弯尾最多」）。外脚负荷 = 总力 × 外脚所占比例。</p>
+    <p class="note">实测参考：用压力鞋垫量，一般滑雪外脚最高约 1.2 倍体重；但鞋垫会低估，低估多少（21–54%）视弯的阶段、程度和坡度而定，所以真实数值会更高，没有准确换算。</p>
+    <p class="note">⚠️ 健身门槛是由力学推算的估计，不是研究实证。肌肉要出多少力还要看力线离膝盖多远：外脚站直、骨骼叠好就省力；坐后或屈太深，同一个弯的负担可以大好几倍。</p>
   </div>
   <div class="card" id="c4Card">
     <h3 style="margin:0 0 6px">🎚 Carving 四个量：倾斜、关节角度、Edge、压力</h3>
@@ -1849,6 +1862,31 @@ function applyVis(){
   for (const m of [jacket, pants]){ m.opacity = show.xray ? .32 : 1; m.depthWrite = !show.xray; m.needsUpdate = true; }
   if (Rig.ready) Rig.setOpacity(show.xray ? .42 : 1);
 }
+/* ---------- carving entry fee: snow force on the outside leg -> single-leg strength tier ---------- */
+const GYMURL = 'https://eric4545.github.io/ski-3d-coach/gym/';
+function renderFee(){
+  const $v = id => +document.getElementById(id).value, W = $v('feeW'), th = $v('feeL')*D, al = $v('feeS')*D, sh = $v('feeO')/100;
+  document.getElementById('feeWo').textContent = W + ' kg'; document.getElementById('feeLo').textContent = $v('feeL') + '°';
+  document.getElementById('feeSo').textContent = $v('feeS') + '°'; document.getElementById('feeOo').textContent = $v('feeO') + '%';
+  const n = Math.cos(al)/Math.cos(th), nMax = Math.hypot(Math.cos(al), Math.cos(al)*Math.tan(th) + Math.sin(al));
+  const out = n*sh, outMax = nMax*sh;
+  const tiers = [
+    {lim:1.15, nm:'最低门槛', t:'单脚深蹲到膝盖屈约 60°，控制好、膝盖不内塌，每脚 10 下', mv:'ski_sl_squat'},
+    {lim:1.5, nm:'舒服', t:'保加利亚分腿蹲，手拿总共 {k} kg（0.3 倍体重），每脚 8 下 × 3 组'.replace('{k}', Math.round(.3*W)), mv:'bss'},
+    {lim:99, nm:'有余裕', t:'保加利亚分腿蹲，手拿总共 {k} kg（0.5 倍体重），或单脚半蹲撑 30 秒'.replace('{k}', Math.round(.5*W)), mv:'bss'}];
+  const tier = tiers.find(x => outMax <= x.lim);
+  const row = (k, v) => '<tr><td>' + k + '</td><td><b>' + v + '</b></td></tr>';
+  document.getElementById('feeTbl').innerHTML =
+    row('雪推回的总力', '{a} 倍体重（{b} kg）'.replace('{a}', n.toFixed(2)).replace('{b}', Math.round(n*W)))
+    + row('外脚平均要撑', '{a} kg（{b} 倍体重）'.replace('{a}', Math.round(out*W)).replace('{b}', out.toFixed(2)))
+    + row('外脚弯尾最多', '{a} kg（{b} 倍体重）'.replace('{a}', Math.round(outMax*W)).replace('{b}', outMax.toFixed(2)))
+    + '<tr><td>入场费（按弯尾最多计）</td><td><b style="color:#ffd23f">' + tier.nm + '</b> — ' + tier.t + '<br><a href="' + GYMURL + '#' + tier.mv + '" target="_blank" rel="noopener">在健身页看示范 ↗</a></td></tr>';
+}
+['feeW', 'feeL', 'feeS', 'feeO'].forEach(id => document.getElementById(id).oninput = renderFee);
+document.getElementById('feeUse').onclick = () => {
+  document.getElementById('feeL').value = Math.round(clamp(C.phiApex/D, 10, 65)); document.getElementById('feeS').value = Math.round(clamp(cfg.slope, 0, 35)); renderFee();
+};
+renderFee();
 /* ---------- tabs below the 3D view ---------- */
 function setTab(k){
   document.querySelectorAll('[data-pane]').forEach(x => x.hidden = x.dataset.pane !== k);

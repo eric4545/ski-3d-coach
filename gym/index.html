@@ -1672,7 +1672,7 @@ function frame(now){
 
 /* ================= boot ================= */
 renderMoves();
-setMove('leg_press');
+setMove(MOVES[location.hash.slice(1)] ? location.hash.slice(1) : 'leg_press');   // ../gym/#bss opens that move
 Rig.load('xbot.json', fig, {color:0xb8c4d0}).then(R => {
   setupSkin(R); setupFingers(R);
   Rig.setHeight(1.75);

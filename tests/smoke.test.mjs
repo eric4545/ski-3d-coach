@@ -5,7 +5,7 @@
 //   CHROME=/usr/bin/google-chrome THREE_DIR=/dir/with/three.min.js+GLTFLoader.js npm test   # offline
 //
 // Checks every language version of the ski and snowboard pages (no JS errors, every level,
-// tabs, joint panel, carving angulation selector, boot flex selector (ski), mistake-flow drill button, no overflow at 390 px), the
+// tabs, joint panel, time series, turn phases, experiments, predicted path, entry-fee calculator, carving angulation selector, boot flex selector (ski), mistake-flow drill button, no overflow at 390 px), the
 // resort-skills page (every module, lesson and step, Prev/Next, illustration, completion,
 // scenario quiz, language switch), the gym page (every move, snowboard home-plan buttons) and the landing pages.
 import { createServer } from 'node:http';
@@ -81,7 +81,7 @@ async function coachPage(b, url, name) {
   check(name + ' angulation', e0 && e30 && e0 !== e30, `${e0} vs ${e30}`);
   await pg.selectOption('#anguSel', '');
   if (await pg.$('#eflOut')) {   // ski only: edge force line is green for the model carve and not green at 0° angulation
-    const col = async () => { const seen = new Set(); for (let i = 0; i < 24; i++) { await pg.waitForTimeout(200); seen.add([...(await pg.innerText('#eflOut'))].find(c => '🟢🟡🔴'.includes(c)) || ''); } return [...seen].join(''); };
+    const col = async () => { await pg.waitForTimeout(800); const seen = new Set(); for (let i = 0; i < 24; i++) { await pg.waitForTimeout(200); seen.add([...(await pg.innerText('#eflOut'))].find(c => '🟢🟡🔴'.includes(c)) || ''); } return [...seen].join(''); };
     await pg.selectOption('#anguSel', ''); const cDef = await col();
     await pg.selectOption('#anguSel', '0'); const c0 = await col();
     check(name + ' edge force line', cDef.includes('🟢') && !cDef.includes('🔴') && !c0.includes('🟢'), `default ${cDef} / 0° ${c0}`);
@@ -95,6 +95,25 @@ async function coachPage(b, url, name) {
     check(name + ' boot flex', aS < a0 && a0 < aF, `ankle flex stiff ${aS}° / default ${a0}° / soft ${aF}°`);
     console.log(`  ankle flex: stiff ${aS}° default ${a0}° soft ${aF}°`);
     await pg.selectOption('#flexSel', '');
+  }
+  if (await pg.$('#feeTbl')) {   // ski only: entry-fee calculator goes up a tier as lean grows
+    const tierAt = async lean => { await pg.fill('#feeL', String(lean)); await pg.dispatchEvent('#feeL', 'input'); return (await pg.$eval('#feeTbl a', a => a.getAttribute('href'))) + '|' + (await pg.innerText('#feeTbl')); };
+    const t20 = await tierAt(20), t60 = await tierAt(60);
+    check(name + ' entry fee', t20.includes('#ski_sl_squat') && t60.includes('#bss') && t20 !== t60, `${t20.slice(0, 80)} / ${t60.slice(0, 80)}`);
+  }
+  if (await pg.$('#phaseTbl')) {   // science layer: phases, experiments, predicted path, time series
+    check(name + ' turn phases', (await pg.$$('#phaseTbl tr')).length === 3, await pg.innerText('#phaseTbl'));
+    await pg.click('[data-xp="exp2:1"]');
+    await pg.fill('#exp2S', '20'); await pg.dispatchEvent('#exp2S', 'input'); const lo = await pg.innerText('#exp2R');
+    await pg.fill('#exp2S', '90'); await pg.dispatchEvent('#exp2S', 'input'); const hi = await pg.innerText('#exp2R');
+    check(name + ' experiment', lo.includes('🟢') && hi.includes('🔴'), `${lo} / ${hi}`);
+    await pg.click('[data-tab="watch"]'); await pg.waitForTimeout(300);
+    check(name + ' predicted path', /\d/.test(await pg.innerText('#predInfo')), 'no prediction text');
+    const tsEl = await pg.$('#tsChart'); await tsEl.scrollIntoViewIfNeeded(); await pg.waitForTimeout(200);
+    const box = await tsEl.boundingBox();
+    await pg.mouse.click(box.x + box.width*.75, box.y + box.height*.5); await pg.waitForTimeout(200);
+    const sv = await pg.$eval('#scrub', e => +e.value);
+    check(name + ' time-series click', sv > 600 && sv < 900, 'scrub ' + sv);
   }
   await pg.click('[data-tab="watch"]');
   const st = await pg.evaluate(() => [...document.querySelectorAll('[data-st]')].map(b => b.dataset.st).find(k => k !== 'ok'));
@@ -177,6 +196,9 @@ try {
     check('gym plan button ' + id, ok, 'move not selected');
   }
   check('gym js errors', !errs.length, errs.slice(0, 2).join('; '));
+  { const g2 = await openPage(b, base + 'gym/index.html#bss');
+    check('gym hash opens move', await g2.pg.evaluate(() => document.querySelector('[data-m].on')?.dataset.m) === 'bss', 'gym/#bss');
+    await g2.pg.close(); }
   check('gym overflow', (await overflow(pg)) <= 1);
   await pg.close();
   for (const l of LANGS) {
