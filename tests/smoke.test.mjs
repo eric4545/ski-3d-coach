@@ -72,8 +72,18 @@ async function coachPage(b, url, name) {
   }
   await pg.click('[data-mode="detail"]');
   await pick(pg, 'carve'); await pg.waitForTimeout(600);
-  const jt = await pg.evaluate(() => ['jHt', 'jKt', 'jAt'].map(id => document.getElementById(id).textContent));
-  check(name + ' joint panel', jt.every(t => /\d+°/.test(t)), jt.join(' / '));
+  { // joint panel: every view shows numbers; tapping cycles the views and comes back
+    const titles = [];
+    for (let i = 0; i < 4; i++) {
+      await pg.waitForTimeout(150);
+      const t = await pg.$eval('#joints', e => e.textContent);
+      titles.push(t.split('⟳')[0]);
+      check(`${name} joint view ${i}`, (t.match(/-?\d+°/g) || []).length >= 2, t);
+      await pg.click('#joints');
+    }
+    const n = new Set(titles).size;
+    check(name + ' joint views cycle', n >= 2 && titles[n] === titles[0], titles.join(' | '));
+  }
   await pg.click('[data-tab="why"]');
   const edge = async () => (await pg.innerText('#c4Tbl')).split('\n').filter(l => l.includes('Edge') && l.includes('°')).pop() || '';
   await pg.selectOption('#anguSel', '0'); await pg.waitForTimeout(900); const e0 = await edge();

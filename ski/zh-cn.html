@@ -21,7 +21,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:12px}
 .badge{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#0f1419;color:#fff;border:2px solid #fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .mode{font-size:11px;font-weight:600;padding:0 5px;border-radius:4px;white-space:nowrap}
 .m-con{color:#0f1419;background:var(--con)}.m-ecc{color:#fff;background:var(--ecc)}.m-iso{color:#0f1419;background:var(--iso)}.m-off{color:var(--muted);background:#26303a}
-#joints{position:absolute;top:248px;right:8px;width:110px;height:124px;background:rgba(15,20,25,.84);border:1px solid var(--line);border-radius:8px}
+#joints{position:absolute;top:248px;right:8px;width:110px;height:124px;cursor:pointer;background:rgba(15,20,25,.84);border:1px solid var(--line);border-radius:8px}
 #feet{position:absolute;top:138px;right:8px;width:110px;height:104px;background:rgba(15,20,25,.84);border:1px solid var(--line);border-radius:8px}
 .hint{position:absolute;bottom:8px;right:8px;color:#3b4a58;font-size:10px;pointer-events:none}
 main{padding:12px 16px 28px;max-width:900px;margin:0 auto}
@@ -109,14 +109,7 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <g id="footL"><path d="M0,-30 C10,-30 12,-18 11,-6 C10,8 9,22 6,28 C3,32 -3,32 -6,28 C-9,22 -10,8 -11,-6 C-12,-18 -10,-30 0,-30Z" fill="#26303a" stroke="#5b6b7a"/><circle class="cop" r="5" fill="#ff1946"/><text class="sh" y="44" fill="#e6edf3" font-size="10" text-anchor="middle"></text></g>
     <g id="footR"><path d="M0,-30 C10,-30 12,-18 11,-6 C10,8 9,22 6,28 C3,32 -3,32 -6,28 C-9,22 -10,8 -11,-6 C-12,-18 -10,-30 0,-30Z" fill="#26303a" stroke="#5b6b7a"/><circle class="cop" r="5" fill="#ff1946"/><text class="sh" y="44" fill="#e6edf3" font-size="10" text-anchor="middle"></text></g>
   </svg>
-  <svg id="joints" viewBox="0 0 110 124">
-    <text x="55" y="12" fill="#8b98a5" font-size="10" text-anchor="middle">外脚关节（侧面看）</text>
-    <line x1="6" y1="106" x2="58" y2="106" stroke="#d63c3c" stroke-width="4"/>
-    <polyline id="jLeg" fill="none" stroke="#e0e0e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle id="jA" r="3.5" fill="#4cc9f0"/><circle id="jK" r="3.5" fill="#4cc9f0"/><circle id="jH" r="3.5" fill="#ffd23f"/>
-    <text id="jHt" font-size="9" fill="#e6edf3"></text><text id="jKt" font-size="9" fill="#e6edf3"></text><text id="jAt" font-size="9" fill="#e6edf3"></text>
-    <text x="58" y="119" fill="#5b6b7a" font-size="8" text-anchor="end">板头 →</text>
-  </svg>
+  <svg id="joints" viewBox="0 0 110 124"><text id="jTitle" x="55" y="11" fill="#8b98a5" font-size="9.5" text-anchor="middle"></text><g id="jG"></g></svg>
   <div id="badges"></div>
   <div class="cmpLbl" id="cmpL" style="left:8px">✅ 正确</div>
   <div class="cmpLbl" id="cmpR" style="right:8px"></div>
@@ -303,6 +296,7 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
       <tr><td style="white-space:nowrap">力线</td><td>雪板 edge 切入雪，做出一级台阶。重心经脚掌压到 edge，雪就沿着那条线推回来，这股力就是转弯的向心力。</td></tr>
       <tr><td style="white-space:nowrap">咬不咬得住</td><td>雪板倾斜的角度要跟得上力线倾斜的角度。力线比板底更斜，就会把雪板沿着台阶推出去，也就是打滑；所以 edge 要大于身体倾斜，差距靠 angulation 补。</td></tr>
     </table>
+    <p class="note">在「🔬 详细」模式，点右边的关节小图就切换视角：侧面看弯曲多少；后面看到小腿斜 ≈ Edge ＋ 脚踝侧倾，膝盖没有侧屈；上面看到大腿向内转，以及上身朝哪个方向。</p>
     <p class="note">3D 中：按「Edge 力线」，从外板内侧 edge 沿着身体线拉一条线。🟢 绿 = 板底倾斜足够；🟡 黄 = 刚刚好；🔴 红 = 力线比板底更斜，会打滑。简化模型：把力线当成雪推回的力，没计板弯和雪况。正确 carving 是绿色；改成「0°」关节角度或选错误站位会变黄，也就是没有余裕，稍有变化就会打滑。</p>
   </div>
   <div class="card" id="flexCard">
@@ -1723,14 +1717,32 @@ function applyPose(p){
     placeCuff(skiL.cuff, o.ankleL, o.kneeL, new V(0,0,1).applyQuaternion(J.qSkiL));
     { const S = p.sg > 0 ? 'L' : 'R', a = ankleAngles(o['ankle'+S], o['knee'+S], J['qSki'+S], p.inner);
       ankleText = `外脚脚踝：背屈 ${a.flex.toFixed(0)}°・侧倾 ${a.lat.toFixed(0)}°（往弯内为正）`;
-      { // outer-leg joints seen from the side (the ski's own sagittal plane): 2D points + flexion angles
+      { // outer-leg joints in three views: side (ski's own plane), back (plane across the run, relative to the snow), top
         const q0 = J['qSki'+S], up0 = new V(0,1,0).applyQuaternion(q0), fw0 = new V(0,0,1).applyQuaternion(q0);
-        const an = o['ankle'+S], kn = o['knee'+S], hp = o['hip'+S], tr = new V(0,1,0).applyQuaternion(J.qT);
+        const O = S === 'L' ? 'R' : 'L';
+        const an = o['ankle'+S], kn = o['knee'+S], hp = o['hip'+S], tr = new V(0,1,0).applyQuaternion(J.qT), tf = new V(0,0,1).applyQuaternion(J.qT);
+        const an2 = o['ankle'+O], kn2 = o['knee'+O], hp2 = o['hip'+O];
         const ang = (u, v) => Math.acos(clamp(u.clone().normalize().dot(v.clone().normalize()), -1, 1))/D;
-        const thigh = kn.clone().sub(hp), shin = an.clone().sub(kn);
-        const pt = v => [v.clone().sub(an).dot(fw0), v.clone().sub(an).dot(up0)];
-        jointData = {ankle: a.flex, knee: ang(thigh, shin), hip: 180 - ang(tr, thigh),
-          P: [pt(an), pt(kn), pt(hp), pt(hp.clone().addScaledVector(tr, .5*k))]};
+        const thigh = kn.clone().sub(hp), shin = an.clone().sub(kn), sh = hp.clone().addScaledVector(tr, .5*k);
+        const pS = v => [v.clone().sub(an).dot(fw0), v.clone().sub(an).dot(up0)];
+        // snow-relative frame: n0 = snow normal, fS = ski direction on the snow, lS = across the run, toward the inside of the turn
+        const n0 = new V(0,1,0), fS = fw0.clone().addScaledVector(n0, -fw0.dot(n0)).normalize(), lS = new V().crossVectors(n0, fS);
+        if (lS.dot(p.inner) < 0) lS.negate();
+        const pB = v => [v.clone().sub(an).dot(lS), v.clone().sub(an).dot(n0)];
+        const pT = v => [v.clone().sub(an).dot(lS), v.clone().sub(an).dot(fS)];
+        const skL = new V().crossVectors(up0, fw0).normalize(), base = an.clone().addScaledVector(up0, -.08*k);
+        const inPlane = (v, a1, a2) => Math.atan2(v.dot(a1), v.dot(a2))/D;
+        // knee pointing: from the hip-ankle line to the knee, in the snow plane; + = toward the other leg (thigh turned in)
+        const ha = an.clone().sub(hp), kp = kn.clone().sub(hp.clone().addScaledVector(ha, kn.clone().sub(hp).dot(ha)/ha.lengthSq()));
+        const fwdP = tf.clone().addScaledVector(n0, -tf.dot(n0)).normalize(), med = hp2.clone().sub(hp); med.addScaledVector(n0, -med.dot(n0)); med.addScaledVector(fwdP, -med.dot(fwdP)); med.normalize();
+        const kpP = kp.clone().addScaledVector(n0, -kp.dot(n0));
+        const femRot = Math.atan2(kpP.dot(med), kpP.dot(fwdP))/D, sep = ang(fwdP, fS);
+        jointData = {
+          side: {ankle: a.flex, knee: ang(thigh, shin), hip: 180 - ang(tr, thigh), P: [pS(an), pS(kn), pS(hp), pS(sh)], ski: [pS(an.clone().addScaledVector(fw0, -.45*k).addScaledVector(up0, -.08*k)), pS(an.clone().addScaledVector(fw0, .55*k).addScaledVector(up0, -.08*k))]},
+          back: {edge: ang(up0, n0), shinT: Math.abs(inPlane(an.clone().sub(kn).negate(), lS, n0)), lat: a.lat,
+                 P: [pB(an), pB(kn), pB(hp), pB(sh)], P2: [pB(an2), pB(kn2), pB(hp2)], ski: [pB(base.clone().addScaledVector(skL, -.05*k)), pB(base.clone().addScaledVector(skL, .05*k))]},
+          // top view as a compass: directions only (ski = up), so the angles read directly
+          top: {femRot, sep, trunk: [fwdP.dot(lS), fwdP.dot(fS)], knee: (() => { const u = kpP.clone().normalize(); return [u.dot(lS), u.dot(fS)]; })()}};
       }
       const q = J['qSki'+S], u = new V(0,1,0).applyQuaternion(q), fw = new V(0,0,1).applyQuaternion(q);
       const inl = p.inner.clone().addScaledVector(fw, -p.inner.dot(fw)); inl.addScaledVector(u, -inl.dot(u)); inl.normalize();
@@ -2005,18 +2017,48 @@ function drawBal(p){
 }
 const footEl = {L: document.getElementById('footL'), R: document.getElementById('footR')};
 const jEl = id => document.getElementById(id);
+let jView = 'side', jT = 0;
+const J_VIEWS = ['side', 'back', 'top'];
 function drawJoints(){
   const d = jointData; if (!d) return;
-  // scale so the leg + trunk fits; ankle sits above the ski, toward the tail so forward lean has room
-  const sc = 58/Math.max(.4, d.P[3][1]), X = v => 24 + v[0]*sc, Y = v => 100 - v[1]*sc;
-  const pts = d.P.map(v => [X(v), Y(v)]);
-  jEl('jLeg').setAttribute('points', pts.map(v => v.map(x => x.toFixed(1)).join(',')).join(' '));
-  [['jA', 0], ['jK', 1], ['jH', 2]].forEach(([id, i]) => { jEl(id).setAttribute('cx', pts[i][0].toFixed(1)); jEl(id).setAttribute('cy', pts[i][1].toFixed(1)); });
-  const lab = (id, i, txt) => { const t = jEl(id); t.setAttribute('x', 106); t.setAttribute('y', (pts[i][1] + 3).toFixed(1)); t.setAttribute('text-anchor', 'end'); t.textContent = txt; };
-  lab('jHt', 2, '髋 屈 {n}°'.replace('{n}', d.hip.toFixed(0)));
-  lab('jKt', 1, '膝 屈 {n}°'.replace('{n}', d.knee.toFixed(0)));
-  lab('jAt', 0, '踝 前屈 {n}°'.replace('{n}', d.ankle.toFixed(0)));
+  const now = performance.now(); if (now - jT < 50) return; jT = now;
+  const v = d[jView], L = [], txt = [];
+  const fit = (pts, x0, x1, y0, y1, flipY) => {   // uniform scale into the box
+    let a = Infinity, b = -Infinity, c = Infinity, e = -Infinity; pts.forEach(([x, y]) => { a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); e = Math.max(e, y); });
+    const sc = Math.min((x1 - x0)/Math.max(.05, b - a), (y1 - y0)/Math.max(.05, e - c)), cx = (a + b)/2, cy = (c + e)/2;
+    return ([x, y]) => [((x0 + x1)/2 + (x - cx)*sc).toFixed(1), (flipY ? (y0 + y1)/2 - (y - cy)*sc : (y0 + y1)/2 + (y - cy)*sc).toFixed(1)];
+  };
+  const pl = (pts, M, col, w, dash) => `<polyline points="${pts.map(M).map(q => q.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash ? ' stroke-dasharray="3 3"' : ''}/>`;
+  const dot = (q, M, col) => { const [x, y] = M(q); return `<circle cx="${x}" cy="${y}" r="3.2" fill="${col}"/>`; };
+  const lab = (y, t, col) => `<text x="106" y="${y}" font-size="8.5" fill="${col || '#e6edf3'}" text-anchor="end">${t}</text>`;
+  let g = '';
+  if (jView === 'side'){
+    const M = fit([...v.P, ...v.ski], 6, 58, 18, 108, true);
+    g = pl(v.ski, M, '#d63c3c', 4) + pl(v.P, M, '#e0e0e0', 4) + dot(v.P[0], M, '#4cc9f0') + dot(v.P[1], M, '#4cc9f0') + dot(v.P[2], M, '#ffd23f');
+    const y = i => (+M(v.P[i])[1] + 3).toFixed(1);
+    g += lab(y(2), '髋 屈 {n}°'.replace('{n}', v.hip.toFixed(0))) + lab(y(1), '膝 屈 {n}°'.replace('{n}', v.knee.toFixed(0))) + lab(y(0), '踝 前屈 {n}°'.replace('{n}', v.ankle.toFixed(0)))
+       + `<text x="58" y="120" fill="#5b6b7a" font-size="8" text-anchor="end">板头 →</text>`;
+    jEl('jTitle').textContent = '外脚・侧面　⟳';
+  } else if (jView === 'back'){
+    const M = fit([...v.P, ...v.P2, ...v.ski, [v.P[0][0] - .3, 0], [v.P[0][0] + .3, 0]], 6, 50, 22, 104, true);
+    const snow = [[v.P[0][0] - .35, -.1], [v.P[0][0] + .6, -.1]];
+    g = pl(snow, M, '#3a4654', 1, true) + pl(v.P2, M, '#6b7785', 3) + pl(v.ski, M, '#d63c3c', 4) + pl(v.P, M, '#e0e0e0', 4) + dot(v.P[0], M, '#4cc9f0') + dot(v.P[1], M, '#4cc9f0') + dot(v.P[2], M, '#ffd23f');
+    g += lab(34, 'Edge {n}°'.replace('{n}', v.edge.toFixed(0)), '#ff8fa3') + lab(46, '小腿斜 {n}°'.replace('{n}', v.shinT.toFixed(0))) + lab(58, '踝侧倾 {n}°'.replace('{n}', v.lat.toFixed(0)))
+       + lab(70, '膝：没有侧屈', '#3ddc84') + `<text x="6" y="120" fill="#5b6b7a" font-size="8">弯内 →</text>`;
+    jEl('jTitle').textContent = '外脚・后面　⟳';
+  } else {
+    const cx = 30, cy = 66, r = 34, P = ([x, y], f = 1) => [(cx + x*r*f).toFixed(1), (cy - y*r*f).toFixed(1)];
+    const arrow = (d, col, w) => { const [x, y] = P(d); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="2.6" fill="${col}"/>`; };
+    g = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#2a3440"/>` + `<line x1="${cx}" y1="${cy + r*.35}" x2="${cx}" y2="${cy - r}" stroke="#d63c3c" stroke-width="4" stroke-linecap="round"/>`
+      + arrow(v.trunk, '#4cc9f0', 3) + arrow(v.knee, '#e0e0e0', 3);
+    g += lab(34, '大腿内转 {n}°'.replace('{n}', v.femRot.toFixed(0))) + lab(46, '上身对板 {n}°'.replace('{n}', v.sep.toFixed(0)), '#4cc9f0')
+       + lab(64, '红 = 板', '#ff8fa3') + lab(76, '蓝 = 上身', '#4cc9f0') + lab(88, '白 = 外膝', '#e6edf3')
+       + `<text x="6" y="120" fill="#5b6b7a" font-size="8">弯内 →</text>`;
+    jEl('jTitle').textContent = '外脚・上面　⟳';
+  }
+  jEl('jG').innerHTML = g;
 }
+document.getElementById('joints').onclick = () => { jView = J_VIEWS[(J_VIEWS.indexOf(jView) + 1) % J_VIEWS.length]; jT = 0; drawJoints(); };
 function drawFeet(p){
   const pr = pressure(p);
   for (const S of ['L','R']){
