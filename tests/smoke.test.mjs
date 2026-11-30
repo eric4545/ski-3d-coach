@@ -5,7 +5,7 @@
 //   CHROME=/usr/bin/google-chrome THREE_DIR=/dir/with/three.min.js+GLTFLoader.js npm test   # offline
 //
 // Checks every language version of the ski and snowboard pages (no JS errors, every level,
-// carving angulation selector, boot flex selector (ski), mistake-flow drill button, no overflow at 390 px), the
+// tabs, joint panel, carving angulation selector, boot flex selector (ski), mistake-flow drill button, no overflow at 390 px), the
 // resort-skills page (every module, lesson and step, Prev/Next, illustration, completion,
 // scenario quiz, language switch), the gym page (every move, snowboard home-plan buttons) and the landing pages.
 import { createServer } from 'node:http';
@@ -62,14 +62,26 @@ async function coachPage(b, url, name) {
   const levels = await pg.evaluate(() => [...new Set([...document.querySelectorAll('[data-l]')].map(b => b.dataset.l))]);
   for (const lv of levels) await pick(pg, lv);
   check(name + ' levels', !errs.length, errs.slice(0, 2).join('; '));
+  // tabs: every pane opens, only one shows at a time
+  const tabs = await pg.$$eval('[data-tab]', bs => bs.map(b => b.dataset.tab));
+  check(name + ' tabs', tabs.join() === 'watch,why,learn,set', tabs.join());
+  for (const t of tabs) {
+    await pg.click(`[data-tab="${t}"]`);
+    const vis = await pg.$$eval('[data-pane]', ps => ps.filter(p => !p.hidden).map(p => p.dataset.pane));
+    check(`${name} tab ${t}`, vis.join() === t, vis.join());
+  }
+  await pg.click('[data-mode="detail"]');
   await pick(pg, 'carve'); await pg.waitForTimeout(600);
+  const jt = await pg.evaluate(() => ['jHt', 'jKt', 'jAt'].map(id => document.getElementById(id).textContent));
+  check(name + ' joint panel', jt.every(t => /\d+°/.test(t)), jt.join(' / '));
+  await pg.click('[data-tab="why"]');
   const edge = async () => (await pg.innerText('#c4Tbl')).split('\n').filter(l => l.includes('Edge') && l.includes('°')).pop() || '';
   await pg.selectOption('#anguSel', '0'); await pg.waitForTimeout(900); const e0 = await edge();
   await pg.selectOption('#anguSel', '30'); await pg.waitForTimeout(900); const e30 = await edge();
   check(name + ' angulation', e0 && e30 && e0 !== e30, `${e0} vs ${e30}`);
   await pg.selectOption('#anguSel', '');
   if (await pg.$('#eflOut')) {   // ski only: edge force line is green for the model carve and not green at 0° angulation
-    const col = async () => { const seen = new Set(); for (let i = 0; i < 8; i++) { await pg.waitForTimeout(250); seen.add([...(await pg.innerText('#eflOut'))].find(c => '🟢🟡🔴'.includes(c)) || ''); } return [...seen].join(''); };
+    const col = async () => { const seen = new Set(); for (let i = 0; i < 24; i++) { await pg.waitForTimeout(200); seen.add([...(await pg.innerText('#eflOut'))].find(c => '🟢🟡🔴'.includes(c)) || ''); } return [...seen].join(''); };
     await pg.selectOption('#anguSel', ''); const cDef = await col();
     await pg.selectOption('#anguSel', '0'); const c0 = await col();
     check(name + ' edge force line', cDef.includes('🟢') && !cDef.includes('🔴') && !c0.includes('🟢'), `default ${cDef} / 0° ${c0}`);
@@ -84,6 +96,7 @@ async function coachPage(b, url, name) {
     console.log(`  ankle flex: stiff ${aS}° default ${a0}° soft ${aF}°`);
     await pg.selectOption('#flexSel', '');
   }
+  await pg.click('[data-tab="watch"]');
   const st = await pg.evaluate(() => [...document.querySelectorAll('[data-st]')].map(b => b.dataset.st).find(k => k !== 'ok'));
   await pg.click(`[data-st="${st}"]`); await pg.waitForTimeout(300);
   const fx = pg.locator('[data-fix]').first(), target = await fx.getAttribute('data-fix');

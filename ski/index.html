@@ -21,6 +21,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:12px}
 .badge{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#0f1419;color:#fff;border:2px solid #fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .mode{font-size:11px;font-weight:600;padding:0 5px;border-radius:4px;white-space:nowrap}
 .m-con{color:#0f1419;background:var(--con)}.m-ecc{color:#fff;background:var(--ecc)}.m-iso{color:#0f1419;background:var(--iso)}.m-off{color:var(--muted);background:#26303a}
+#joints{position:absolute;top:248px;right:8px;width:110px;height:124px;background:rgba(15,20,25,.84);border:1px solid var(--line);border-radius:8px}
 #feet{position:absolute;top:138px;right:8px;width:110px;height:104px;background:rgba(15,20,25,.84);border:1px solid var(--line);border-radius:8px}
 .hint{position:absolute;bottom:8px;right:8px;color:#3b4a58;font-size:10px;pointer-events:none}
 main{padding:12px 16px 28px;max-width:900px;margin:0 auto}
@@ -69,13 +70,15 @@ body.simple .adv{display:none!important}
 .cmpLbl small{display:block;font-weight:400;font-size:11px;color:#c9d3dc;line-height:1.35}
 #cmpDiv{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;opacity:.85;display:none;pointer-events:none}
 body.cmp .cmpLbl,body.cmp #cmpDiv{display:block}
-body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #top3,body.cmp #badges,body.cmp #arcLbl{display:none!important}
+body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,body.cmp #badges,body.cmp #arcLbl{display:none!important}
 #toast{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);background:#ffd23f;color:#0f1419;font-weight:600;font-size:13px;padding:8px 12px;border-radius:10px;max-width:86%;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none}
 #toast.show{opacity:1}
 .qa{margin:6px 0;padding:8px 10px;background:#1f2a35;border-radius:8px}
 .qa button{margin-left:6px;padding:3px 8px;font-size:12px}
 .qa .ans{margin-top:4px;color:#3ddc84}
 .key{font-weight:600;color:#ffd23f !important;margin-top:10px !important}
+#tabs{margin:12px 0 6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:4px 0}
+#tabs button{padding:9px 4px;font-size:13px}
 </style>
 </head>
 <body>
@@ -105,6 +108,14 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #top3,body.cmp #badges,bod
     <g id="footL"><path d="M0,-30 C10,-30 12,-18 11,-6 C10,8 9,22 6,28 C3,32 -3,32 -6,28 C-9,22 -10,8 -11,-6 C-12,-18 -10,-30 0,-30Z" fill="#26303a" stroke="#5b6b7a"/><circle class="cop" r="5" fill="#ff1946"/><text class="sh" y="44" fill="#e6edf3" font-size="10" text-anchor="middle"></text></g>
     <g id="footR"><path d="M0,-30 C10,-30 12,-18 11,-6 C10,8 9,22 6,28 C3,32 -3,32 -6,28 C-9,22 -10,8 -11,-6 C-12,-18 -10,-30 0,-30Z" fill="#26303a" stroke="#5b6b7a"/><circle class="cop" r="5" fill="#ff1946"/><text class="sh" y="44" fill="#e6edf3" font-size="10" text-anchor="middle"></text></g>
   </svg>
+  <svg id="joints" viewBox="0 0 110 124">
+    <text x="55" y="12" fill="#8b98a5" font-size="10" text-anchor="middle">外腳關節（側面睇）</text>
+    <line x1="6" y1="106" x2="58" y2="106" stroke="#d63c3c" stroke-width="4"/>
+    <polyline id="jLeg" fill="none" stroke="#e0e0e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle id="jA" r="3.5" fill="#4cc9f0"/><circle id="jK" r="3.5" fill="#4cc9f0"/><circle id="jH" r="3.5" fill="#ffd23f"/>
+    <text id="jHt" font-size="9" fill="#e6edf3"></text><text id="jKt" font-size="9" fill="#e6edf3"></text><text id="jAt" font-size="9" fill="#e6edf3"></text>
+    <text x="58" y="119" fill="#5b6b7a" font-size="8" text-anchor="end">板頭 →</text>
+  </svg>
   <div id="badges"></div>
   <div class="cmpLbl" id="cmpL" style="left:8px">✅ 正確</div>
   <div class="cmpLbl" id="cmpR" style="right:8px"></div>
@@ -115,39 +126,6 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #top3,body.cmp #badges,bod
 </div>
 
 <main>
-  <div class="card" id="path">
-    <details id="pathD"><summary>🔰 新手由呢度開始（按次序學）</summary>
-      <ol><li data-k="bal"><button data-go="beg" data-k="bal"><b>1</b><span>搵重心<small>你應該感覺到：成個腳掌踩實，脛骨輕輕貼住鞋舌：前後搖，搵最穩嗰點。</small></span></button></li><li data-k="beg"><button data-go="beg" data-k="beg"><b>2</b><span>入門・犁式<small>你應該感覺到：想轉右，就逐步將重量交畀左腳（彎外面嗰隻），兩塊板保持 A 字、雙腳一齊轉；唔好突然踩死，身體亦唔好倒向外腳。</small></span></button></li><li data-k="slip"><button data-go="slip" data-k="slip"><b>3</b><span>Side slip 橫滑<small>你應該感覺到：膝頭同腳踝推向山就停，放鬆少少就滑。</small></span></button></li><li data-k="mid"><button data-go="mid" data-k="mid"><b>4</b><span>中級・平行<small>你應該感覺到：新外腳喺彎一開始已經有壓力，彎轉到夠橫速度自然慢。</small></span></button></li></ol>
-      <p class="note">之後：Carving、短彎、蘑菇、Pivot slip。</p>
-    </details>
-    <p id="feel1"></p>
-    <p class="note">📖 CoM＝身體重心・Edge＝板邊咬住雪・外腳＝彎外面嗰隻腳（通常承受多啲重量，係主要支撐腳；轉彎係兩隻腳一齊立刃、轉向同調節壓力做出嚟）・內腳＝彎裏面嗰隻</p>
-  </div>
-  <div class="card">
-    <details><summary>⛰ 蘑菇進程（由壓雪道到蘑菇）</summary>
-      <table><tr><th>步</th><th>練咩</th><th>示範</th></tr>
-      <tr><td>1</td><td>上身唔郁、淨係腳轉：上身面向下坡，雙板喺身下轉</td><td><button data-l2="pivot">Pivot slip</button></td></tr>
-      <tr><td>2</td><td>短彎節奏＋點杖：每次點杖就換刃，上身唔跟</td><td><button data-l2="short">短彎</button></td></tr>
-      <tr><td>3</td><td>單粒包練習：揀一粒低啲、緩啲嘅包；先睇清入口、包頂、包背同坑；控速接近、吸收、喺易控制嘅位置完成轉彎；停低睇返自己條線，重複幾次先去成條蘑菇道</td><td><button data-l2="mogul">蘑菇</button></td></tr>
-      <tr><td>4</td><td>吸收同伸展：預判地形，雪板沿包上升時提前慢慢屈膝屈髖吸收；落向坑時適度伸腳保持雪板貼雪，唔使每次伸到直。腳好似避震，唔係每粒包都跳</td><td><button data-l2="mogul">蘑菇</button></td></tr>
-      <tr><td>5</td><td>路線：初學先揀較平緩、易控制嘅包肩同包背路線，避開高速撞向陡嘅包面；轉彎位置要按包嘅形狀、距離、雪況同速度調整，冇一條路線係通用</td><td><button data-l2="mogul">蘑菇</button></td></tr>
-      <tr><td>6</td><td>視線同重心：望前面一至兩粒包；落包背時壓返板頭，唔好坐後</td><td><button data-l2="mogul">蘑菇</button></td></tr>
-      <tr><td>7</td><td>熟咗唔同路線、轉彎時機同吸收之後，先試坑底線（zipper line）：佢係較直接、密集嘅路線，重點係準確時機同快腳，先求穩定控速，唔係求快</td><td><button data-l2="mogul">蘑菇</button></td></tr></table>
-      <p class="note">每步喺短啲、緩啲嘅蘑菇道練到穩先去下一步；腳攰就停，蘑菇道最傷膝頭。</p>
-    </details>
-  </div>
-  <div class="card" id="orgCard">
-    <details><summary>🇯🇵 SAJ 日本滑雪教程：級別測驗對照</summary>
-      <p class="note">SAJ（全日本滑雪聯盟）教程 2024 年版。轉彎三要素：加壓・立刃・旋轉。指導順序：入門動作 → 犁式轉彎 → 基礎平行 → 動態平行。</p>
-      <table><tr><th>級</th><th>考咩</th><th>呢頁睇</th></tr>
-      <tr><td>5 級</td><td>犁式轉彎（緩坡）</td><td><button data-l2="beg">入門・犁式</button></td></tr>
-      <tr><td>4 級</td><td>犁式轉彎（節奏變化）</td><td><button data-l2="beg">入門・犁式</button></td></tr>
-      <tr><td>3 級</td><td>基礎平行轉彎、半犁式轉彎</td><td><button data-l2="bpt">基礎</button> <button data-l2="stem">半犁式</button></td></tr>
-      <tr><td>2 級</td><td>基礎平行大彎・小彎、半犁式轉彎</td><td><button data-l2="bpt">大彎</button> <button data-l2="short">小彎</button> <button data-l2="stem">半犁式</button></td></tr>
-      <tr><td>1 級</td><td>平行大彎（陡坡）、基礎小彎、蘑菇小彎、綜合滑行</td><td><button data-l2="dpt">動態</button> <button data-l2="short">小彎</button> <button data-l2="mogul">蘑菇</button></td></tr></table>
-      <p class="note">上下運動嘅分別：基礎 = 換刃伸高、彎中屈低；動態 = 換刃收腳、入彎伸腳。兩級切嚟切去，睇黃色 CoM 線。</p>
-    </details>
-  </div>
   <div class="row">
     <button data-mode="simple" class="on">👀 簡易</button>
     <button data-mode="detail">🔬 詳細</button>
@@ -172,7 +150,6 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #top3,body.cmp #badges,bod
     <div class="tierH">練習</div>
     <div class="row seg"><button data-l="javelin">Javelin turn</button><button data-l="oneski">單板滑 One-ski</button></div>
   </div>
-
   <div class="row">
     <button class="primary" id="play">⏸ 暫停</button>
     <input type="range" id="scrub" min="0" max="1000" value="0">
@@ -183,6 +160,16 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #top3,body.cmp #badges,bod
       <option value="2">2x</option>
     </select>
   </div>
+  <div class="row">
+    <span class="label">鏡頭</span>
+    <button data-v="front">正面</button>
+    <button data-v="side">側面</button>
+    <button data-v="back">後面</button>
+    <button data-v="top">俯視</button>
+    <button data-t="follow">跟方向</button>
+  </div>
+  <div class="seg" id="tabs" style="grid-template-columns:repeat(4,1fr)"><button data-tab="watch">👀 睇動作</button><button data-tab="why">🔬 原理</button><button data-tab="learn">📚 學習</button><button data-tab="set">⚙️ 設定</button></div>
+  <section data-pane="watch">
   <div class="row">
     <span class="label">跳去</span>
     <span id="jumps" style="display:contents"></span>
@@ -198,6 +185,74 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #top3,body.cmp #badges,bod
     <button class="on" data-t="efl">Edge 力線</button>
     <button class="on" id="bendBtn">板彎曲：真實</button>
   </div>
+  <div class="row">
+    <span class="label">站位</span>
+    <button class="on" data-st="ok">正常</button>
+    <button data-st="back">坐後</button>
+    <button data-st="fwd">太前</button>
+    <button data-st="even">雙腳平均</button>
+    <button data-st="look">望住對腳</button>
+    <button data-st="late">重量轉得太遲</button>
+    <button data-st="rot">上身扭板</button>
+    <button data-st="phantom">向後跌硬撐</button>
+  </div>
+  <div class="card" id="guide">
+    <h2>🎯 睇之前諗一諗</h2>
+    <div id="gQs"></div>
+    <p class="key" id="gSum"></p>
+    <p id="gFeel" class="key" hidden></p>
+    <p id="gSnow"></p>
+  </div>
+  <div class="card">
+    <h2>鳥瞰圖：成個動作由開始到完</h2>
+    <canvas id="birdMap" style="width:100%;height:300px;display:block;border-radius:8px;touch-action:manipulation;cursor:pointer"></canvas>
+    <div class="legend" id="mapLegend" style="margin-top:8px"></div>
+    <p class="note" id="mapInfo" style="margin-top:4px"></p>
+    <p class="note">粗線 = CoM 路線（顏色 = 階段，虛線 = 離地），灰線 = 板痕，短灰線 = 板嘅方向，黃點 = 而家位置，綠色「起」→ 紅色「完」。㩒地圖任何一點可以跳去嗰個時刻。</p>
+  </div>
+  <div class="card">
+    <h2 id="phTitle"></h2>
+    <p id="phCue"></p>
+    <div class="legend" style="margin-top:8px">
+      <span><span class="sw" style="background:#ffd23f"></span>CoM</span>
+      <span><span class="sw" style="background:#a855f7"></span>GRF（外腳→CoM）</span><span><span class="sw" style="background:#22c3ee"></span>p 動量</span><span><span class="sw" style="background:#22c55e"></span>Δp</span><span><span class="sw" style="background:#ff8a3d"></span>所需雪力</span>
+      <span><span class="sw" style="background:#3a7bd5"></span>重力</span>
+      <span><span class="sw" style="background:#4cc9f0"></span>受力 edge</span>
+    </div>
+  </div>
+  <div class="card" id="balCard">
+    <h2>⚖️ 重心喺邊？</h2>
+    <p class="note">黃色波 = 重心（CoM），大約喺肚臍後面、盆骨中間。直線 = 重心沿身體傾斜方向（即係雪力應該穿過嘅方向）落到雪面，唔係垂直落地；圓圈係佢踩落嘅位置（綠＝平衡、橙＝開始偏、紅＝偏咗）。所以彎中身體傾入彎，圓圈仍然應該喺雙腳附近。直滑時前後應該喺腳掌中間；入彎、出彎重心會沿住彎移動，唔係固定一點。</p>
+    <svg id="balSvg" viewBox="0 0 300 64"><rect x="10" y="22" width="70" height="14" fill="#ef4444" opacity=".55"/><text x="45" y="50" fill="#c9d3dc" font-size="9" text-anchor="middle">腳跟</text><rect x="80" y="22" width="42" height="14" fill="#f59e0b" opacity=".55"/><rect x="122" y="22" width="112" height="14" fill="#22c55e" opacity=".55"/><text x="178" y="50" fill="#c9d3dc" font-size="9" text-anchor="middle">足弓→前腳掌</text><rect x="234" y="22" width="28" height="14" fill="#f59e0b" opacity=".55"/><rect x="262" y="22" width="28" height="14" fill="#ef4444" opacity=".55"/><text x="276" y="50" fill="#c9d3dc" font-size="9" text-anchor="middle">腳趾</text><text x="10" y="14" fill="#8b98a5" font-size="9">◀ 腳跟</text><text x="290" y="14" fill="#8b98a5" font-size="9" text-anchor="end">腳趾 ▶</text><g id="balMk"><line x1="0" y1="16" x2="0" y2="42" stroke="#ffd23f" stroke-width="2"/><circle cx="0" cy="16" r="5" fill="#ffd23f"/></g><text id="balPct" x="150" y="62" fill="#e6edf3" font-size="9" text-anchor="middle"></text></svg>
+    <div class="row" style="margin:4px 0 0"><span class="label">前後重心</span><input type="range" id="balU" min="-100" max="100" step="5" value="0"><b id="balV" style="min-width:64px;text-align:right">正中</b></div>
+    <p class="note">拉去兩邊試下：公仔、軌跡同肌肉都會跟住變，同上面「站位」掣一樣。</p>
+    <p id="balFeel" class="key"></p>
+    <details><summary>點樣搵到自己嘅重心（屋企／雪上練習）</summary><ol><li>著住雪鞋企定，膝頭腳踝微屈，前後慢慢搖：搖到腳跟或者腳趾都會覺得就快跌；中間最穩嗰點就係啱位（腳掌中間、脛骨輕輕貼住鞋舌）。</li><li>閉埋眼再搖一次，專心感受腳底壓力由腳跟移去腳趾。</li><li>原地輕輕跳一下：落地唔使扶、唔會向後坐，就係重心喺啱位。</li><li>滑行時雙手放喺前面望得到嘅位置；手跌咗去後面，多數即係坐後。</li><li>平地直滑時輕輕提起一隻板尾（板頭仲貼雪）：坐後嘅話提唔到。</li></ol></details>
+  </div>
+  <div class="card">
+    <h2>站位：<span id="stName"></span></h2>
+    <p id="stTxt"></p>
+    <p class="note">右上角腳掌圖：紅點 = 壓力中心（CoP），點愈大 = 嗰隻腳承受愈多體重，下面數字係左右分配。</p>
+  </div>
+  <div class="card">
+    <h2>即時肌肉發力</h2>
+    <div class="legend" style="margin-bottom:6px"><span>放鬆</span><span class="grad"></span><span>最大</span></div>
+    <table class="modes" style="margin-bottom:10px">
+      <tbody>
+        <tr><td><span class="mode m-con">縮短發力</span></td><td>向心 Concentric：肌肉一路縮短一路出力（例如企返起身）</td></tr>
+        <tr><td><span class="mode m-ecc">拉長對抗</span></td><td>離心 Eccentric：肌肉被拉長但仍然出力頂住（例如屈膝吸收壓力）。滑雪大腿「燒」主要係呢種</td></tr>
+        <tr><td><span class="mode m-iso">固定撐住</span></td><td>等長 Isometric：長度唔變，靜止咁撐住姿勢</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>肌肉／作用（㩒一行可以單獨睇）</th><th style="width:27%">左</th><th style="width:27%">右</th></tr></thead>
+      <tbody id="mBody"></tbody>
+    </table>
+    <p class="note" style="margin-top:6px"><b>點解內腳都有發力？</b> ① 內腳仍然承受大約 10–40% 體重（雪況愈硬、edge 愈大，比例愈高）；② 要令內腳收短，股四頭肌就要拉長對抗、慢慢放，唔係完全放鬆；③ 膕繩肌、髖屈肌負責將內腳拉後、拉高，保持兩隻腳前後一致；④ 脛前肌要拉住內腳鞋舌，唔畀內腳坐後；⑤ 關節周圍肌肉共縮，保持膝頭穩定，萬一外腳打滑都撐得住。所以外腳出主力，內腳就負責「調節同保險」。</p>
+    <p class="note" style="margin-top:6px">發力類型係按模型關節角度變化估算出嚟，唔係肌電圖量度：肌肉估計變長而又出緊力 = 拉長對抗，變短 = 縮短發力，差唔多冇變 = 固定撐住。實際用力會隨速度、坡度、雪況改變，關節周圍肌肉亦會一齊收縮。</p>
+  </div>
+  </section>
+  <section data-pane="why">
   <div class="card" id="c4Card">
     <h3 style="margin:0 0 6px">🎚 Carving 四個量：傾斜、關節角度、Edge、壓力</h3>
     <p class="note" style="margin:0 0 6px;color:#ffb020!important">⚠️ 示意模型：參數之間冇動態耦合。改關節角度只會改姿勢同 edge；板彎、壓力、重心路線同 3D 路線都唔會重新計算。</p>
@@ -248,87 +303,41 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #top3,body.cmp #badges,bod
     <p class="note" id="lpWhy" style="margin:8px 0 4px;font-size:13px;color:var(--text)"></p>
     <p class="note">簡化：當成成個人沿住板嘅路線行。轉彎要嘅向心力，腳生唔出，只可以嚟自雪：F·Δt = Δp。人只係俾輸入（傾、壓、扭），塊板嘅 sidecut 決定弧線，雪推返嘅力改變動量，身體再對位去承受呢股力，而身體位置又變成下一個輸入。3D 入面：<b style="color:#22c3ee">青 = p 動量</b>、<b style="color:#22c55e">綠 = Δp（¼ 秒）</b>、<b style="color:#ff8a3d">橙 = 物理要求嘅雪力</b>、<b style="color:#a855f7">紫 = 身體排列</b>；橙紫重疊 = 平衡。</p>
   </div>
-  <div class="row">
-    <span class="label">站位</span>
-    <button class="on" data-st="ok">正常</button>
-    <button data-st="back">坐後</button>
-    <button data-st="fwd">太前</button>
-    <button data-st="even">雙腳平均</button>
-    <button data-st="look">望住對腳</button>
-    <button data-st="late">重量轉得太遲</button>
-    <button data-st="rot">上身扭板</button>
-    <button data-st="phantom">向後跌硬撐</button>
+  </section>
+  <section data-pane="learn">
+  <div class="card" id="path">
+    <details id="pathD"><summary>🔰 新手由呢度開始（按次序學）</summary>
+      <ol><li data-k="bal"><button data-go="beg" data-k="bal"><b>1</b><span>搵重心<small>你應該感覺到：成個腳掌踩實，脛骨輕輕貼住鞋舌：前後搖，搵最穩嗰點。</small></span></button></li><li data-k="beg"><button data-go="beg" data-k="beg"><b>2</b><span>入門・犁式<small>你應該感覺到：想轉右，就逐步將重量交畀左腳（彎外面嗰隻），兩塊板保持 A 字、雙腳一齊轉；唔好突然踩死，身體亦唔好倒向外腳。</small></span></button></li><li data-k="slip"><button data-go="slip" data-k="slip"><b>3</b><span>Side slip 橫滑<small>你應該感覺到：膝頭同腳踝推向山就停，放鬆少少就滑。</small></span></button></li><li data-k="mid"><button data-go="mid" data-k="mid"><b>4</b><span>中級・平行<small>你應該感覺到：新外腳喺彎一開始已經有壓力，彎轉到夠橫速度自然慢。</small></span></button></li></ol>
+      <p class="note">之後：Carving、短彎、蘑菇、Pivot slip。</p>
+    </details>
+    <p id="feel1"></p>
+    <p class="note">📖 CoM＝身體重心・Edge＝板邊咬住雪・外腳＝彎外面嗰隻腳（通常承受多啲重量，係主要支撐腳；轉彎係兩隻腳一齊立刃、轉向同調節壓力做出嚟）・內腳＝彎裏面嗰隻</p>
   </div>
-  <div class="row">
-    <span class="label">鏡頭</span>
-    <button data-v="front">正面</button>
-    <button data-v="side">側面</button>
-    <button data-v="back">後面</button>
-    <button data-v="top">俯視</button>
-    <button data-t="follow">跟方向</button>
-  </div>
-
-  <div class="card" id="guide">
-    <h2>🎯 睇之前諗一諗</h2>
-    <div id="gQs"></div>
-    <p class="key" id="gSum"></p>
-    <p id="gFeel" class="key" hidden></p>
-    <p id="gSnow"></p>
-  </div>
-
   <div class="card">
-    <h2>鳥瞰圖：成個動作由開始到完</h2>
-    <canvas id="birdMap" style="width:100%;height:300px;display:block;border-radius:8px;touch-action:manipulation;cursor:pointer"></canvas>
-    <div class="legend" id="mapLegend" style="margin-top:8px"></div>
-    <p class="note" id="mapInfo" style="margin-top:4px"></p>
-    <p class="note">粗線 = CoM 路線（顏色 = 階段，虛線 = 離地），灰線 = 板痕，短灰線 = 板嘅方向，黃點 = 而家位置，綠色「起」→ 紅色「完」。㩒地圖任何一點可以跳去嗰個時刻。</p>
+    <details><summary>⛰ 蘑菇進程（由壓雪道到蘑菇）</summary>
+      <table><tr><th>步</th><th>練咩</th><th>示範</th></tr>
+      <tr><td>1</td><td>上身唔郁、淨係腳轉：上身面向下坡，雙板喺身下轉</td><td><button data-l2="pivot">Pivot slip</button></td></tr>
+      <tr><td>2</td><td>短彎節奏＋點杖：每次點杖就換刃，上身唔跟</td><td><button data-l2="short">短彎</button></td></tr>
+      <tr><td>3</td><td>單粒包練習：揀一粒低啲、緩啲嘅包；先睇清入口、包頂、包背同坑；控速接近、吸收、喺易控制嘅位置完成轉彎；停低睇返自己條線，重複幾次先去成條蘑菇道</td><td><button data-l2="mogul">蘑菇</button></td></tr>
+      <tr><td>4</td><td>吸收同伸展：預判地形，雪板沿包上升時提前慢慢屈膝屈髖吸收；落向坑時適度伸腳保持雪板貼雪，唔使每次伸到直。腳好似避震，唔係每粒包都跳</td><td><button data-l2="mogul">蘑菇</button></td></tr>
+      <tr><td>5</td><td>路線：初學先揀較平緩、易控制嘅包肩同包背路線，避開高速撞向陡嘅包面；轉彎位置要按包嘅形狀、距離、雪況同速度調整，冇一條路線係通用</td><td><button data-l2="mogul">蘑菇</button></td></tr>
+      <tr><td>6</td><td>視線同重心：望前面一至兩粒包；落包背時壓返板頭，唔好坐後</td><td><button data-l2="mogul">蘑菇</button></td></tr>
+      <tr><td>7</td><td>熟咗唔同路線、轉彎時機同吸收之後，先試坑底線（zipper line）：佢係較直接、密集嘅路線，重點係準確時機同快腳，先求穩定控速，唔係求快</td><td><button data-l2="mogul">蘑菇</button></td></tr></table>
+      <p class="note">每步喺短啲、緩啲嘅蘑菇道練到穩先去下一步；腳攰就停，蘑菇道最傷膝頭。</p>
+    </details>
   </div>
-
-  <div class="card">
-    <h2 id="phTitle"></h2>
-    <p id="phCue"></p>
-    <div class="legend" style="margin-top:8px">
-      <span><span class="sw" style="background:#ffd23f"></span>CoM</span>
-      <span><span class="sw" style="background:#a855f7"></span>GRF（外腳→CoM）</span><span><span class="sw" style="background:#22c3ee"></span>p 動量</span><span><span class="sw" style="background:#22c55e"></span>Δp</span><span><span class="sw" style="background:#ff8a3d"></span>所需雪力</span>
-      <span><span class="sw" style="background:#3a7bd5"></span>重力</span>
-      <span><span class="sw" style="background:#4cc9f0"></span>受力 edge</span>
-    </div>
+  <div class="card" id="orgCard">
+    <details><summary>🇯🇵 SAJ 日本滑雪教程：級別測驗對照</summary>
+      <p class="note">SAJ（全日本滑雪聯盟）教程 2024 年版。轉彎三要素：加壓・立刃・旋轉。指導順序：入門動作 → 犁式轉彎 → 基礎平行 → 動態平行。</p>
+      <table><tr><th>級</th><th>考咩</th><th>呢頁睇</th></tr>
+      <tr><td>5 級</td><td>犁式轉彎（緩坡）</td><td><button data-l2="beg">入門・犁式</button></td></tr>
+      <tr><td>4 級</td><td>犁式轉彎（節奏變化）</td><td><button data-l2="beg">入門・犁式</button></td></tr>
+      <tr><td>3 級</td><td>基礎平行轉彎、半犁式轉彎</td><td><button data-l2="bpt">基礎</button> <button data-l2="stem">半犁式</button></td></tr>
+      <tr><td>2 級</td><td>基礎平行大彎・小彎、半犁式轉彎</td><td><button data-l2="bpt">大彎</button> <button data-l2="short">小彎</button> <button data-l2="stem">半犁式</button></td></tr>
+      <tr><td>1 級</td><td>平行大彎（陡坡）、基礎小彎、蘑菇小彎、綜合滑行</td><td><button data-l2="dpt">動態</button> <button data-l2="short">小彎</button> <button data-l2="mogul">蘑菇</button></td></tr></table>
+      <p class="note">上下運動嘅分別：基礎 = 換刃伸高、彎中屈低；動態 = 換刃收腳、入彎伸腳。兩級切嚟切去，睇黃色 CoM 線。</p>
+    </details>
   </div>
-
-  <div class="card" id="balCard">
-    <h2>⚖️ 重心喺邊？</h2>
-    <p class="note">黃色波 = 重心（CoM），大約喺肚臍後面、盆骨中間。直線 = 重心沿身體傾斜方向（即係雪力應該穿過嘅方向）落到雪面，唔係垂直落地；圓圈係佢踩落嘅位置（綠＝平衡、橙＝開始偏、紅＝偏咗）。所以彎中身體傾入彎，圓圈仍然應該喺雙腳附近。直滑時前後應該喺腳掌中間；入彎、出彎重心會沿住彎移動，唔係固定一點。</p>
-    <svg id="balSvg" viewBox="0 0 300 64"><rect x="10" y="22" width="70" height="14" fill="#ef4444" opacity=".55"/><text x="45" y="50" fill="#c9d3dc" font-size="9" text-anchor="middle">腳跟</text><rect x="80" y="22" width="42" height="14" fill="#f59e0b" opacity=".55"/><rect x="122" y="22" width="112" height="14" fill="#22c55e" opacity=".55"/><text x="178" y="50" fill="#c9d3dc" font-size="9" text-anchor="middle">足弓→前腳掌</text><rect x="234" y="22" width="28" height="14" fill="#f59e0b" opacity=".55"/><rect x="262" y="22" width="28" height="14" fill="#ef4444" opacity=".55"/><text x="276" y="50" fill="#c9d3dc" font-size="9" text-anchor="middle">腳趾</text><text x="10" y="14" fill="#8b98a5" font-size="9">◀ 腳跟</text><text x="290" y="14" fill="#8b98a5" font-size="9" text-anchor="end">腳趾 ▶</text><g id="balMk"><line x1="0" y1="16" x2="0" y2="42" stroke="#ffd23f" stroke-width="2"/><circle cx="0" cy="16" r="5" fill="#ffd23f"/></g><text id="balPct" x="150" y="62" fill="#e6edf3" font-size="9" text-anchor="middle"></text></svg>
-    <div class="row" style="margin:4px 0 0"><span class="label">前後重心</span><input type="range" id="balU" min="-100" max="100" step="5" value="0"><b id="balV" style="min-width:64px;text-align:right">正中</b></div>
-    <p class="note">拉去兩邊試下：公仔、軌跡同肌肉都會跟住變，同上面「站位」掣一樣。</p>
-    <p id="balFeel" class="key"></p>
-    <details><summary>點樣搵到自己嘅重心（屋企／雪上練習）</summary><ol><li>著住雪鞋企定，膝頭腳踝微屈，前後慢慢搖：搖到腳跟或者腳趾都會覺得就快跌；中間最穩嗰點就係啱位（腳掌中間、脛骨輕輕貼住鞋舌）。</li><li>閉埋眼再搖一次，專心感受腳底壓力由腳跟移去腳趾。</li><li>原地輕輕跳一下：落地唔使扶、唔會向後坐，就係重心喺啱位。</li><li>滑行時雙手放喺前面望得到嘅位置；手跌咗去後面，多數即係坐後。</li><li>平地直滑時輕輕提起一隻板尾（板頭仲貼雪）：坐後嘅話提唔到。</li></ol></details>
-  </div>
-
-  <div class="card">
-    <h2>站位：<span id="stName"></span></h2>
-    <p id="stTxt"></p>
-    <p class="note">右上角腳掌圖：紅點 = 壓力中心（CoP），點愈大 = 嗰隻腳承受愈多體重，下面數字係左右分配。</p>
-  </div>
-
-  <div class="card">
-    <h2>即時肌肉發力</h2>
-    <div class="legend" style="margin-bottom:6px"><span>放鬆</span><span class="grad"></span><span>最大</span></div>
-    <table class="modes" style="margin-bottom:10px">
-      <tbody>
-        <tr><td><span class="mode m-con">縮短發力</span></td><td>向心 Concentric：肌肉一路縮短一路出力（例如企返起身）</td></tr>
-        <tr><td><span class="mode m-ecc">拉長對抗</span></td><td>離心 Eccentric：肌肉被拉長但仍然出力頂住（例如屈膝吸收壓力）。滑雪大腿「燒」主要係呢種</td></tr>
-        <tr><td><span class="mode m-iso">固定撐住</span></td><td>等長 Isometric：長度唔變，靜止咁撐住姿勢</td></tr>
-      </tbody>
-    </table>
-    <table>
-      <thead><tr><th>肌肉／作用（㩒一行可以單獨睇）</th><th style="width:27%">左</th><th style="width:27%">右</th></tr></thead>
-      <tbody id="mBody"></tbody>
-    </table>
-    <p class="note" style="margin-top:6px"><b>點解內腳都有發力？</b> ① 內腳仍然承受大約 10–40% 體重（雪況愈硬、edge 愈大，比例愈高）；② 要令內腳收短，股四頭肌就要拉長對抗、慢慢放，唔係完全放鬆；③ 膕繩肌、髖屈肌負責將內腳拉後、拉高，保持兩隻腳前後一致；④ 脛前肌要拉住內腳鞋舌，唔畀內腳坐後；⑤ 關節周圍肌肉共縮，保持膝頭穩定，萬一外腳打滑都撐得住。所以外腳出主力，內腳就負責「調節同保險」。</p>
-    <p class="note" style="margin-top:6px">發力類型係按模型關節角度變化估算出嚟，唔係肌電圖量度：肌肉估計變長而又出緊力 = 拉長對抗，變短 = 縮短發力，差唔多冇變 = 固定撐住。實際用力會隨速度、坡度、雪況改變，關節周圍肌肉亦會一齊收縮。</p>
-  </div>
-
   <div class="card">
     <h2>應該睇咩（<span id="watchLv"></span>）</h2>
     <table>
@@ -336,7 +345,8 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #top3,body.cmp #badges,bod
       <tbody id="watch"></tbody>
     </table>
   </div>
-
+  </section>
+  <section data-pane="set">
   <div class="card">
     <h2>Spec 設定</h2>
     <div class="slider"><span>身高</span><input type="range" id="H" min="145" max="200" step="1"><output id="oH"></output></div>
@@ -352,8 +362,8 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #top3,body.cmp #badges,bod
     <div id="warn"></div>
     <p class="note" style="margin-top:6px">板 R = sidecut radius（板身寫住嘅 R 數字）。Carving 時彎半徑 ≈ R × cos(edge angle)，傾斜角由 tan θ = v² / (g·r) 計出嚟，所以速度、R、edge 三樣係互相扣住。呢個係理想化公式，實際上板會彎得更深、雪會被壓實，所以真實可以 carve 得快少少。建議範圍係一般經驗值，唔係硬性規定。</p>
   </div>
-
   <p class="note">⚠️ 肌肉發力係根據滑雪生物力學文獻同 force chain 原理整嘅示意模型（相對值），唔係實測 EMG。動作係程序生成嘅理想化示範，用嚟理解因果關係，唔係度數標準。</p>
+  </section>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1451,7 +1461,7 @@ skiR.cuff = makeCuff(0x2563eb); skiL.cuff = makeCuff(0x2563eb);
 const eflGeo = new THREE.BufferGeometry().setFromPoints([new V(), new V()]);
 const eflMat = new THREE.LineBasicMaterial({color:0x22c55e, depthTest:false, transparent:true, opacity:.95});
 const eflLine = new THREE.Line(eflGeo, eflMat); eflLine.renderOrder = 10; eflLine.visible = false;
-let eflText = '', eflT = 0;
+let eflText = '', eflT = 0, jointData = null;
 const comBall = new THREE.Mesh(new THREE.SphereGeometry(.085,18,12), new THREE.MeshBasicMaterial({color:0xffd23f, depthTest:false, transparent:true}));
 comBall.renderOrder = 10; slopeG.add(comBall);
 const balGeo = new THREE.BufferGeometry().setFromPoints([new V(), new V()]);
@@ -1542,16 +1552,26 @@ function applyPose(p){
     placeCuff(skiL.cuff, o.ankleL, o.kneeL, new V(0,0,1).applyQuaternion(J.qSkiL));
     { const S = p.sg > 0 ? 'L' : 'R', a = ankleAngles(o['ankle'+S], o['knee'+S], J['qSki'+S], p.inner);
       ankleText = `外腳腳踝：前屈 ${a.flex.toFixed(0)}°・側傾 ${a.lat.toFixed(0)}°（向彎內為正）`;
+      { // outer-leg joints seen from the side (the ski's own sagittal plane): 2D points + flexion angles
+        const q0 = J['qSki'+S], up0 = new V(0,1,0).applyQuaternion(q0), fw0 = new V(0,0,1).applyQuaternion(q0);
+        const an = o['ankle'+S], kn = o['knee'+S], hp = o['hip'+S], tr = new V(0,1,0).applyQuaternion(J.qT);
+        const ang = (u, v) => Math.acos(clamp(u.clone().normalize().dot(v.clone().normalize()), -1, 1))/D;
+        const thigh = kn.clone().sub(hp), shin = an.clone().sub(kn);
+        const pt = v => [v.clone().sub(an).dot(fw0), v.clone().sub(an).dot(up0)];
+        jointData = {ankle: a.flex, knee: ang(thigh, shin), hip: 180 - ang(tr, thigh),
+          P: [pt(an), pt(kn), pt(hp), pt(hp.clone().addScaledVector(tr, .5*k))]};
+      }
       const q = J['qSki'+S], u = new V(0,1,0).applyQuaternion(q), fw = new V(0,0,1).applyQuaternion(q);
       const inl = p.inner.clone().addScaledVector(fw, -p.inner.dot(fw)); inl.addScaledVector(u, -inl.dot(u)); inl.normalize();
       const ePt = (S === 'R' ? p.footR : p.footL).clone().addScaledVector(u, -.08*k).addScaledVector(inl, .035*k);
       // the force line runs along the body line (balance = the snow's push lines up with it), drawn from the edge up to CoM height
       const L = p.upLean.clone(); L.addScaledVector(fw, -L.dot(fw));
       const top = ePt.clone().addScaledVector(p.upLean, Math.max(.3*k, (p.com.y - ePt.y)/Math.max(.2, p.upLean.y)));
-      const beta = Math.atan2(L.dot(inl), L.dot(u))/D, eDeg = Math.abs(p['edge'+S])/D, on = turnish() && eDeg > 3 && p.nsh > .15;
-      eflGeo.setFromPoints([ePt, top]); eflMat.color.set(beta > 2 ? 0xef4444 : beta > -2 ? 0xfacc15 : 0x22c55e);
+      const eDeg = Math.abs(p['edge'+S])/D, beta = Math.abs(p.phi)/D - eDeg,   // body (force) line lean minus the ski's edge angle; positive = the line leans past the base
+       on = turnish() && eDeg > 8 && p.nsh > .15;
+      eflGeo.setFromPoints([ePt, top]); eflMat.color.set(beta > 2 ? 0xef4444 : beta > -1.5 ? 0xfacc15 : 0x22c55e);
       eflLine.visible = show.efl && on;
-      eflText = on ? (beta > 0 ? 'Edge 力線：比板底多斜 {n}°' : 'Edge 力線：比板底少斜 {n}°').replace('{n}', Math.abs(beta).toFixed(0)) + '・' + (beta > 2 ? '🔴 斜過板底，會將塊板推出去（打滑）' : beta > -2 ? '🟡 啱啱好，冇餘地' : '🟢 板底斜得夠，edge 咬得住') : 'Edge 力線：而家唔係轉彎緊或者 edge 太細，冇顯示'; }
+      eflText = on ? (beta > 0 ? 'Edge 力線：比板底多斜 {n}°' : 'Edge 力線：比板底少斜 {n}°').replace('{n}', Math.abs(beta).toFixed(0)) + '・' + (beta > 2 ? '🔴 斜過板底，會將塊板推出去（打滑）' : beta > -1.5 ? '🟡 啱啱好，冇餘地' : '🟢 板底斜得夠，edge 咬得住') : 'Edge 力線：而家唔係轉彎緊或者 edge 太細，冇顯示'; }
   }
 
   comBall.position.copy(p.com);
@@ -1671,6 +1691,15 @@ function applyVis(){
   for (const m of [jacket, pants]){ m.opacity = show.xray ? .32 : 1; m.depthWrite = !show.xray; m.needsUpdate = true; }
   if (Rig.ready) Rig.setOpacity(show.xray ? .42 : 1);
 }
+/* ---------- tabs below the 3D view ---------- */
+function setTab(k){
+  document.querySelectorAll('[data-pane]').forEach(x => x.hidden = x.dataset.pane !== k);
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === k));
+  try { localStorage.setItem('tab-ski', k); } catch(e){}
+  window.dispatchEvent(new Event('resize'));   // canvases in a pane that was hidden need their size again
+}
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+{ let t = 'watch'; try { t = localStorage.getItem('tab-ski') || t; } catch(e){} setTab(document.querySelector(`[data-pane="${t}"]`) ? t : 'watch'); }
 document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
   const k = b.dataset.t; show[k] = !show[k]; b.classList.toggle('on', show[k]); applyVis();
 });
@@ -1779,6 +1808,19 @@ function drawBal(p){
   if (f !== lastFeel){ document.getElementById('balFeel').textContent = f; lastFeel = f; }
 }
 const footEl = {L: document.getElementById('footL'), R: document.getElementById('footR')};
+const jEl = id => document.getElementById(id);
+function drawJoints(){
+  const d = jointData; if (!d) return;
+  // scale so the leg + trunk fits; ankle sits above the ski, toward the tail so forward lean has room
+  const sc = 58/Math.max(.4, d.P[3][1]), X = v => 24 + v[0]*sc, Y = v => 100 - v[1]*sc;
+  const pts = d.P.map(v => [X(v), Y(v)]);
+  jEl('jLeg').setAttribute('points', pts.map(v => v.map(x => x.toFixed(1)).join(',')).join(' '));
+  [['jA', 0], ['jK', 1], ['jH', 2]].forEach(([id, i]) => { jEl(id).setAttribute('cx', pts[i][0].toFixed(1)); jEl(id).setAttribute('cy', pts[i][1].toFixed(1)); });
+  const lab = (id, i, txt) => { const t = jEl(id); t.setAttribute('x', 106); t.setAttribute('y', (pts[i][1] + 3).toFixed(1)); t.setAttribute('text-anchor', 'end'); t.textContent = txt; };
+  lab('jHt', 2, '髖 屈 {n}°'.replace('{n}', d.hip.toFixed(0)));
+  lab('jKt', 1, '膝 屈 {n}°'.replace('{n}', d.knee.toFixed(0)));
+  lab('jAt', 0, '踝 前屈 {n}°'.replace('{n}', d.ankle.toFixed(0)));
+}
 function drawFeet(p){
   const pr = pressure(p);
   for (const S of ['L','R']){
@@ -1916,7 +1958,7 @@ function updateUI(p, act, md, now){
     b.style.display = 'flex'; b.style.left = ((v.x+1)/2*w)+'px'; b.style.top = ((1-v.y)/2*h)+'px';
     b.style.borderColor = x.m === 'ecc' ? '#ff4d6d' : x.m === 'con' ? '#3ddc84' : '#4cc9f0';
   });
-  drawFeet(p); drawBal(p);
+  drawFeet(p); drawBal(p); drawJoints();
   if (now - tableT > 150){ updateTable(act, md); tableT = now; }
   if (document.body.classList.contains('simple')) hud.innerHTML = hud.innerHTML.split('<br>')[0];
   if (show.bp && bpText) hud.innerHTML += `<br><span style="color:#ff6b8a">${bpText}</span>`;
@@ -1970,7 +2012,7 @@ function setCmp(on){
 }
 document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
 document.getElementById('cmpBtn').onclick = () => setCmp(!cmpOn);
-['gauge','feet','top3','badges','arcLbl'].forEach(id => { const e = document.getElementById(id); if (e) e.classList.add('adv'); });
+['gauge','feet','joints','top3','badges','arcLbl'].forEach(id => { const e = document.getElementById(id); if (e) e.classList.add('adv'); });
 ['mBody','spec','watch'].forEach(id => { const e = document.getElementById(id); if (e) e.closest('.card').classList.add('adv'); });
 document.querySelector('[data-t="muscle"]').closest('.row').classList.add('adv');
 
@@ -2017,7 +2059,7 @@ let firstVisit = false; try { firstVisit = !localStorage.getItem('seen'); localS
 setLevel('carve'); setStance('ok'); setMode('simple');
 if (firstVisit){
   setLevel('beg'); document.getElementById('pathD').open = true;
-  setTimeout(() => showToast('第一次嚟？跟住「🔰 新手由呢度開始」一步步做；想睇錯誤做法就㩒「⇆ 正確 vs 錯誤」。'), 1500);
+  setTimeout(() => showToast('第一次嚟？去下面「📚 學習」，跟住「🔰 新手由呢度開始」一步步做；想睇錯誤做法就㩒「⇆ 正確 vs 錯誤」。'), 1500);
 }
 Rig.load('xbot.json', slopeG, {color:0x7fa6cf, jointColor:0x2b3442}).then(() => {
   limbs.forEach(g => { g.children[0].visible = g.children[1].visible = false; });
