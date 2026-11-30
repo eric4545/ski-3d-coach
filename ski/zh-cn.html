@@ -174,7 +174,7 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
   <div class="card" id="tsCard">
     <h2>📈 随时间变化（一个循环）</h2>
     <canvas id="tsChart" style="width:100%;height:250px;display:block;border-radius:8px;touch-action:manipulation;cursor:pointer"></canvas>
-    <p class="note">点图就跳到那一刻，3D 和其他图会一起动。灰色直线 = 换刃（edge 归零）。Edge 和倾斜之间的空隙 = 关节角度（angulation）余量；CoM 曲线过 0 = 重心横越双板。</p>
+    <p class="note">点图就跳到那一刻，3D 和其他图会一起动。灰色直线 = 换刃（edge 归零）。Edge 和倾斜之间的空隙 = 角差（示意：Edge 减倾斜，不是解剖学关节角度）；CoM 曲线过 0 = 重心横越双板。</p>
   </div>
   <div class="row">
     <span class="label">跳到</span>
@@ -756,7 +756,7 @@ function renderPhases(){
   const f = x => x.toFixed(1);
   const row = (nm, def, what, val, bad) => `<tr><td><b>${nm}</b> — ${def}<br>量：${what} = <b style="color:#ffd23f">${val}</b><br><span style="color:#ff8fa3">出错：${bad}</span></td></tr>`;
   el.innerHTML = row('入弯', 'edge 释放、归零，CoM 横越双板', 'CoM 横移速度', f(vLat) + ' m/s', 'CoM 过得太早或太快，还没有新 edge 撑住，跌入弯内')
-    + row('控制段', 'edge 创建，雪的力提供向心力 mv²/R', 'Edge − 倾斜（angulation 余量）', '最少 {a}°・平均 {b}°'.replace('{a}', f(mMin)).replace('{b}', f(mAvg)), '余量变负，也就是 edge 小于倾斜：力线比板底更斜，打滑')
+    + row('控制段', 'edge 创建，雪的力提供向心力 mv²/R', 'Edge − 倾斜（角差，示意）', '最少 {a}°・平均 {b}°'.replace('{a}', f(mMin)).replace('{b}', f(mAvg)), '余量变负，也就是 edge 小于倾斜：力线比板底更斜，打滑')
     + row('出弯', '压力释放，速度方向已经转了', '入弯和出弯速度方向夹角', f(dH) + '°', '压力放得太晚，弯转过头、失速；放得太早，弯还没转完');
 }
 const EXP = {};
@@ -782,7 +782,7 @@ function renderExps(){
       return `<table><tr><td>需要的倾斜</td><td><b>${th.toFixed(1)}°</b></td></tr><tr><td>tanθ</td><td>${(v*v/(G*R)).toFixed(2)}</td></tr><tr><td>半径 ${(R*2)} m 时</td><td>${(Math.atan(v*v/(G*R*2))/D).toFixed(1)}°</td></tr></table>`; });
   const E = 45, Rc = cfg.R*Math.cos(E*D);
   expBlock('exp2', '实验 2：板 R {r} m、edge 45°，也就是 carving 半径固定 {c} m。速度加倍，tanθ 会变几倍？'.replace('{r}', cfg.R).replace('{c}', Rc.toFixed(1)),
-    ['×2', '×4', '×8'], 1, 'tanθ 跟 v² 变：速度 ×2，tanθ ×4。把速度拉高，看倾斜何时超过 edge 45°：那一刻开始由绿变红，也就是打滑临界。',
+    ['×2', '×4', '×8'], 1, 'tanθ 跟 v² 变：速度 ×2，tanθ ×4。把速度拉高，看倾斜何时追上 edge 45°：余量小于 1.5° 就进入黄区（没有余裕），倾斜再超过 edge 2° 以上就变红（打滑）。',
     {lab:'速度', min:10, max:90, step:1, v:cfg.v, unit:' km/h'},
     kmh => { const vv = kmh/3.6, th = Math.atan(vv*vv/(G*Rc))/D, mg = E - th;
       const st = mg > 1.5 ? '🟢 edge 大于倾斜，咬得住' : mg > -2 ? '🟡 刚刚好，没有余裕' : '🔴 倾斜大于 edge：打滑';

@@ -182,7 +182,7 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
   <div class="card" id="tsCard">
     <h2>📈 隨時間變化（一個循環）</h2>
     <canvas id="tsChart" style="width:100%;height:250px;display:block;border-radius:8px;touch-action:manipulation;cursor:pointer"></canvas>
-    <p class="note">㩒圖就跳去嗰一刻，3D 同其他圖會一齊郁。灰色直線 = 換刃（edge 歸零）。Edge 同傾斜之間嘅空位 = 關節角度（angulation）餘量；CoM 曲線過 0 = 重心橫過塊板。</p>
+    <p class="note">㩒圖就跳去嗰一刻，3D 同其他圖會一齊郁。灰色直線 = 換刃（edge 歸零）。Edge 同傾斜之間嘅空位 = 角差（示意：Edge 減傾斜，唔係解剖學關節角度）；CoM 曲線過 0 = 重心橫過塊板。</p>
   </div>
   <div class="row">
     <span class="label">跳去</span>
@@ -714,7 +714,7 @@ function renderPhases(){
   const f = x => x.toFixed(1);
   const row = (nm, def, what, val, bad) => `<tr><td><b>${nm}</b> — ${def}<br>量：${what} = <b style="color:#ffd23f">${val}</b><br><span style="color:#ff8fa3">出錯：${bad}</span></td></tr>`;
   el.innerHTML = row('入彎', 'edge 釋放、塊板放平，CoM 橫過塊板', 'CoM 橫移速度', f(vLat) + ' m/s', 'CoM 過得太早或者太快，新 edge 未立好，跌入彎內或者勾刃')
-    + row('控制段', 'edge 建立，雪力提供向心力 mv²/R', 'Edge − 傾斜（angulation 餘量）', '最少 {a}°・平均 {b}°'.replace('{a}', f(mMin)).replace('{b}', f(mAvg)), '餘量變負，即係 edge 細過傾斜：力線斜過板底，打滑')
+    + row('控制段', 'edge 建立，雪力提供向心力 mv²/R', 'Edge − 傾斜（角差，示意）', '最少 {a}°・平均 {b}°'.replace('{a}', f(mMin)).replace('{b}', f(mAvg)), '餘量變負，即係 edge 細過傾斜：力線斜過板底，打滑')
     + row('出彎', '壓力釋放，速度方向已經轉咗', '入彎同出彎速度方向夾角', f(dH) + '°', '壓力放得太遲，彎轉過頭、失速；放得太早，彎未轉完');
 }
 const EXP = {};
@@ -740,7 +740,7 @@ function renderExps(){
       return `<table><tr><td>要嘅傾斜</td><td><b>${th.toFixed(1)}°</b></td></tr><tr><td>tanθ</td><td>${(v*v/(G*R)).toFixed(2)}</td></tr><tr><td>半徑 ${(R*2)} m 嗰陣</td><td>${(Math.atan(v*v/(G*R*2))/D).toFixed(1)}°</td></tr></table>`; });
   const E = 45, Rc = cfg.R*Math.cos(E*D);
   expBlock('exp2', '實驗 2：單板 R {r} m、edge 45°，即係 carving 半徑固定 {c} m。速度加倍，tanθ 會變幾多倍？'.replace('{r}', cfg.R).replace('{c}', Rc.toFixed(1)),
-    ['×2', '×4', '×8'], 1, 'tanθ 跟 v² 變：速度 ×2，tanθ ×4。拉高速度，睇傾斜幾時追過 edge 45°：嗰一刻開始由綠變紅，即係打滑臨界。',
+    ['×2', '×4', '×8'], 1, 'tanθ 跟 v² 變：速度 ×2，tanθ ×4。拉高速度，睇傾斜幾時追過 edge 45°：餘量細過 1.5° 就入黃區（冇餘地），傾斜再大過 edge 2° 以上就變紅（打滑）。',
     {lab:'速度', min:10, max:90, step:1, v:cfg.v, unit:' km/h'},
     kmh => { const vv = kmh/3.6, th = Math.atan(vv*vv/(G*Rc))/D, mg = E - th;
       const st = mg > 1.5 ? '🟢 edge 大過傾斜，咬得住' : mg > -2 ? '🟡 啱啱好，冇餘地' : '🔴 傾斜大過 edge：打滑';

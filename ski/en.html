@@ -174,7 +174,7 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
   <div class="card" id="tsCard">
     <h2>📈 Over time (one cycle)</h2>
     <canvas id="tsChart" style="width:100%;height:250px;display:block;border-radius:8px;touch-action:manipulation;cursor:pointer"></canvas>
-    <p class="note">Tap the chart to jump to that moment; the 3D view and other charts move with it. Grey vertical line = edge change (edge passes zero). The gap between edge and lean = angulation margin; the CoM curve crossing 0 = CoM crossing over the skis.</p>
+    <p class="note">Tap the chart to jump to that moment; the 3D view and other charts move with it. Grey vertical line = edge change (edge passes zero). The gap between edge and lean = angle gap (schematic: edge minus lean, not the anatomical joint angle); the CoM curve crossing 0 = CoM crossing over the skis.</p>
   </div>
   <div class="row">
     <span class="label">Jump to</span>
@@ -756,7 +756,7 @@ function renderPhases(){
   const f = x => x.toFixed(1);
   const row = (nm, def, what, val, bad) => `<tr><td><b>${nm}</b> — ${def}<br>Measure: ${what} = <b style="color:#ffd23f">${val}</b><br><span style="color:#ff8fa3">If wrong: ${bad}</span></td></tr>`;
   el.innerHTML = row('Initiation', 'edge released to zero, CoM crosses over the skis', 'CoM sideways speed', f(vLat) + ' m/s', 'CoM crosses too early or too fast, before a new edge can hold it: you fall into the turn')
-    + row('Control', 'edge built, the snow’s push supplies the centripetal force mv²/R', 'Edge − lean (angulation margin)', 'min {a}° · avg {b}°'.replace('{a}', f(mMin)).replace('{b}', f(mAvg)), 'Margin goes negative, i.e. edge smaller than lean: the force line leans past the base and the ski skids')
+    + row('Control', 'edge built, the snow’s push supplies the centripetal force mv²/R', 'Edge − lean (angle gap, schematic)', 'min {a}° · avg {b}°'.replace('{a}', f(mMin)).replace('{b}', f(mAvg)), 'Margin goes negative, i.e. edge smaller than lean: the force line leans past the base and the ski skids')
     + row('Completion', 'pressure released, velocity direction has turned', 'angle between entry and exit velocity', f(dH) + '°', 'Release too late and the turn goes too far, losing speed; too early and the turn isn’t finished');
 }
 const EXP = {};
@@ -782,7 +782,7 @@ function renderExps(){
       return `<table><tr><td>Lean needed</td><td><b>${th.toFixed(1)}°</b></td></tr><tr><td>tanθ</td><td>${(v*v/(G*R)).toFixed(2)}</td></tr><tr><td>At radius ${(R*2)} m</td><td>${(Math.atan(v*v/(G*R*2))/D).toFixed(1)}°</td></tr></table>`; });
   const E = 45, Rc = cfg.R*Math.cos(E*D);
   expBlock('exp2', 'Experiment 2: ski R {r} m at 45° edge, so the carving radius is fixed at {c} m. Double the speed: by how much does tanθ change?'.replace('{r}', cfg.R).replace('{c}', Rc.toFixed(1)),
-    ['×2', '×4', '×8'], 1, 'tanθ goes with v²: speed ×2, tanθ ×4. Slide the speed up and see when the lean passes the 45° edge: from that moment green turns red, the skid threshold.',
+    ['×2', '×4', '×8'], 1, 'tanθ goes with v²: speed ×2, tanθ ×4. Slide the speed up and watch the lean approach the 45° edge: once the margin drops below 1.5° it turns yellow (no margin), and once the lean exceeds the edge by more than 2° it turns red (skid).',
     {lab:'Speed', min:10, max:90, step:1, v:cfg.v, unit:' km/h'},
     kmh => { const vv = kmh/3.6, th = Math.atan(vv*vv/(G*Rc))/D, mg = E - th;
       const st = mg > 1.5 ? '🟢 edge exceeds lean, it holds' : mg > -2 ? '🟡 Just enough, no margin' : '🔴 lean exceeds edge: skid';
