@@ -179,6 +179,11 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
   </div>
   <div class="seg" id="tabs" style="grid-template-columns:repeat(4,1fr)"><button data-tab="watch">👀 Watch</button><button data-tab="why">🔬 Why</button><button data-tab="learn">📚 Learn</button><button data-tab="set">⚙️ Settings</button></div>
   <section data-pane="watch">
+  <div class="card" id="tsCard">
+    <h2>📈 Over time (one cycle)</h2>
+    <canvas id="tsChart" style="width:100%;height:250px;display:block;border-radius:8px;touch-action:manipulation;cursor:pointer"></canvas>
+    <p class="note">Tap the chart to jump to that moment; the 3D view and other charts move with it. Grey vertical line = edge change (edge passes zero). The gap between edge and lean = angulation margin; the CoM curve crossing 0 = CoM crossing over the board.</p>
+  </div>
   <div class="row">
     <span class="label">Jump to</span>
     <span id="jumps" style="display:contents"></span>
@@ -214,6 +219,7 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <canvas id="birdMap" style="width:100%;height:300px;display:block;border-radius:8px;touch-action:manipulation;cursor:pointer"></canvas>
     <div class="legend" id="mapLegend" style="margin-top:8px"></div>
     <p class="note" id="mapInfo" style="margin-top:4px"></p>
+    <p class="note" id="predInfo"></p>
     <p class="note">Thick line = CoM path (colour = phase, dashed = airborne), grey line = ski track, short grey lines = ski direction, yellow dot = current position, green ’S’ → red ’E’. Tap anywhere on the map to jump to that moment.</p>
   </div>
   <div class="card">
@@ -259,6 +265,17 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
   </div>
   </section>
   <section data-pane="why">
+  <div class="card" id="phaseCard">
+    <h3 style="margin:0 0 6px">✂️ A turn in three phases: defined by physics, measured phase by phase</h3>
+    <p class="note" style="margin:0 0 6px">Numbers come from the model for the current level (schematic, not measured). Change level, speed or stance and they change too.</p>
+    <table id="phaseTbl"></table>
+  </div>
+  <div class="card" id="expCard">
+    <h3 style="margin:0 0 6px">🧪 One-variable experiments: predict, slide, check</h3>
+    <div id="exp1"></div>
+    <div id="exp2" style="margin-top:12px"></div>
+    <p class="note">Simplified: level ground, steady turn, no slope or snow drag. Lean tanθ = v²/(gR); carving radius R ≈ ski R × cos(edge).</p>
+  </div>
   <div class="card" id="c4Card">
     <h3 style="margin:0 0 6px">🎚 Snowboard carving: edge side, front/back foot, inclination, edge angle, pressure</h3>
     <p class="note" style="margin:0 0 6px;color:#ffb020!important">⚠️ Illustrative model: parameters are not dynamically coupled. Changing angulation only changes the pose and edge angle; ski bend, pressure, the CoM path and the 3D path are not recalculated.</p>
@@ -511,7 +528,10 @@ const PHC = ['#4cc9f0','#3ddc84','#ff1946','#ffb020','#a855f7','#eb6e46','#9aa5b
 function buildMap(c){
   mapS = []; mapPh = [];
   for (let i = 0; i <= 240; i++){
-    const m = mapSample(pose(c + i/240)); m.s = i/240;
+    const pp = pose(c + i/240), m = mapSample(pp); m.s = i/240;
+    { const rx = Math.cos(m.yaw), rz = -Math.sin(m.yaw);
+      const sgT = Math.sign(pp.phi) || 1; m.e = sgT*Math.abs(pp.edge || 0)/D; m.lean = (pp.phi || 0)/D; /* edge signed by the turn it serves */
+      m.lat = (m.c[0] - m.at[0])*rx + (m.c[1] - m.at[1])*rz; m.shL = weightF(pp); }
     if (!mapPh.includes(m.ph)) mapPh.push(m.ph);
     m.pi = mapPh.indexOf(m.ph); mapS.push(m);
   }
@@ -522,11 +542,14 @@ function buildMap(c){
   const lg = document.getElementById('mapLegend');
   if (lg) lg.innerHTML = mapPh.map((ph, i) => `<span><span class="sw" style="background:${PHC[i % PHC.length]}"></span>${mapName(ph)}</span>`).join('')
     + `<span><span class="sw" style="background:#7f93a8"></span>${mapTrackName()}</span>`;
+  buildPred(); renderPhases(); renderExps();
+  const pd = document.getElementById('predInfo');
+  if (pd) pd.textContent = mapPred && predR ? 'White dashes = the pure-carve path predicted for each turn’s control phase from the sidecut formula R ≈ ski R × cos(edge). Average control-phase radius: simulated {a} m, predicted {p} m (difference {q}%); largest gap at the end of a phase {d} m. The bigger the gap, the less the ski is cutting along its sidecut: simulated tighter than predicted = turning by steering the skis (skid); simulated wider than predicted = the ski isn’t fully gripping and slides out. The model is simplified, so even a pure carve differs a little.'.replace('{a}', predR.act.toFixed(1)).replace('{p}', predR.pred.toFixed(1)).replace('{q}', Math.round(100*(predR.act - predR.pred)/predR.pred)).replace('{d}', predDev.toFixed(1)) : '';
   const inf = document.getElementById('mapInfo');
   if (inf) inf.textContent = `One cycle: ${(z1-z0).toFixed(1)} m downhill・${(x1-x0).toFixed(1)} m across・${dist.toFixed(1)} m travelled・${C.period.toFixed(1)} s`;
 }
 function drawMap(p){
-  const cv = document.getElementById('birdMap'); if (!cv || !mapBox) return;
+  const cv = document.getElementById('birdMap'); if (!cv || !mapBox || !cv.clientWidth) return;
   const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
   if (cv.width !== Math.round(w*dpr)){ cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); }
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -566,6 +589,11 @@ function drawMap(p){
     g.beginPath(); g.moveTo(X(a.c[0]), Y(a.c[1])); g.lineTo(X(b.c[0]), Y(b.c[1])); g.stroke();
   }
   g.setLineDash([]);
+  if (mapPred){   // predicted pure-carve arcs from the sidecut formula, one per control phase
+    g.strokeStyle = '#e6edf3'; g.lineWidth = 1.8; g.setLineDash([3, 4]);
+    mapPred.forEach(line => { g.beginPath(); line.forEach(([x, z], i) => i ? g.lineTo(X(x), Y(z)) : g.moveTo(X(x), Y(z))); g.stroke(); });
+    g.setLineDash([]);
+  }
   // start / end
   const st = mapS[0].c, en = mapS[mapS.length-1].c;
   g.fillStyle = '#3ddc84'; g.beginPath(); g.arc(X(st[0]), Y(st[1]), 7, 0, Math.PI*2); g.fill();
@@ -588,6 +616,136 @@ function drawMap(p){
   g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(X(m.at[0]-ox)-dx, Y(m.at[1]-oz)-dz); g.lineTo(X(m.at[0]-ox)+dx, Y(m.at[1]-oz)+dz); g.stroke();
   g.fillStyle = '#ffd23f'; g.strokeStyle = '#0f1419'; g.lineWidth = 2;
   g.beginPath(); g.arc(px, pz, 6, 0, Math.PI*2); g.fill(); g.stroke();
+}
+/* ---------- science layer: time series, predicted sidecut path, turn phases, experiments ---------- */
+let mapPred = null, predDev = 0, predR = null;
+// prediction per turn: from the start of the control phase (|edge| ≥ 60% of the turn's max), keep turning with the sidecut radius R ≈ R_sidecut × cos(edge)
+function buildPred(){
+  mapPred = null; predDev = 0; predR = null;
+  const n = mapS.length; if (!turnish() || n < 3 || !mapS.some(m => Math.abs(m.e) > 5)) return;
+  const hd = i => { const j = Math.min(i, n - 2); return Math.atan2(mapS[j+1].at[0] - mapS[j].at[0], mapS[j+1].at[1] - mapS[j].at[1]); };
+  const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+  let im = 1; for (let i = 1; i < n - 2; i++) if (Math.abs(mapS[i].e) > Math.abs(mapS[im].e)) im = i;
+  const sgn = Math.sign(wrap(hd(im) - hd(im - 1))*mapS[im].e) || 1;
+  const cut = [0, ...crossings(), n - 1];
+  mapPred = []; let sAct = 0, sPred = 0, cnt = 0;
+  for (let t = 0; t + 1 < cut.length; t++){
+    const seg = []; for (let i = cut[t]; i <= cut[t+1]; i++) seg.push(i);
+    const eMax = Math.max(...seg.map(i => Math.abs(mapS[i].e))); if (eMax < 5) continue;
+    const ctl = seg.filter(i => Math.abs(mapS[i].e) >= .6*eMax); if (ctl.length < 3) continue;
+    const i0 = ctl[0], i1 = ctl[ctl.length - 1];
+    let x = mapS[i0].at[0], z = mapS[i0].at[1], h = hd(i0), arc = 0; const line = [[x, z]];
+    for (let i = i0 + 1; i <= i1; i++){
+      const ds = Math.hypot(mapS[i].at[0] - mapS[i-1].at[0], mapS[i].at[1] - mapS[i-1].at[1]), e = mapS[i].e;
+      const Rp = cfg.R*Math.cos(Math.min(80, Math.abs(e))*D);
+      h += sgn*Math.sign(e)*ds/Rp; x += Math.sin(h)*ds; z += Math.cos(h)*ds; arc += ds; line.push([x, z]);
+      sPred += ds/Rp;
+    }
+    sAct += Math.abs(wrap(hd(i1) - hd(i0))); cnt += arc;
+    predDev = Math.max(predDev, Math.hypot(x - mapS[i1].at[0], z - mapS[i1].at[1]));
+    mapPred.push(line);
+  }
+  if (!mapPred.length){ mapPred = null; return; }
+  predR = {act: cnt/Math.max(1e-6, sAct), pred: cnt/Math.max(1e-6, sPred)};   // average radius over the control phases
+}
+function crossings(){   // edge passes through zero (one sample of exactly 0 counts once)
+  const r = []; let last = -99;
+  for (let i = 1; i < mapS.length; i++){ const a = mapS[i-1].e, b = mapS[i].e;
+    if (((a > 0 && b <= 0) || (a < 0 && b >= 0)) && i - last > 5){ r.push(i); last = i; } }
+  return r;
+}
+function drawTS(p){
+  const cv = document.getElementById('tsChart'); if (!cv || !mapS.length || !cv.clientWidth) return;
+  const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (cv.width !== Math.round(w*dpr)){ cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = '#0f1620'; g.fillRect(0, 0, w, h);
+  const L = 44, Rp = 8, n = mapS.length - 1, X = i => L + (w - L - Rp)*i/n;
+  const rows = [
+    {t:'Edge / lean (°)', ser:[['lean', '#ffd23f', 'Lean'], ['e', '#ff4d6d', 'Edge']], sym:true},
+    {t:'CoM relative to board (cm)', ser:[['lat100', '#4cc9f0', 'CoM']], sym:true},
+    {t:'Front-foot pressure (%)', ser:[['shL100', '#3ddc84', 'Front foot ']], lo:0, hi:100, mid:50}];
+  mapS.forEach(m => { m.lat100 = m.lat*100; m.shL100 = m.shL*100; });
+  const rh = (h - 18)/rows.length;
+  const cr = crossings();
+  rows.forEach((r, k) => {
+    const y0 = 6 + k*rh, y1 = y0 + rh - 14;
+    let lo = r.lo, hi = r.hi;
+    if (lo === undefined){ let mx = 1; r.ser.forEach(([key]) => mapS.forEach(m => mx = Math.max(mx, Math.abs(m[key])))); mx = Math.ceil(mx/5)*5; lo = -mx; hi = mx; }
+    const Y = v => y1 - (v - lo)/(hi - lo)*(y1 - y0);
+    g.strokeStyle = '#2a3440'; g.lineWidth = 1; g.strokeRect(L, y0, w - L - Rp, y1 - y0);
+    const zl = r.mid !== undefined ? r.mid : 0; g.strokeStyle = '#3a4654'; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(L, Y(zl)); g.lineTo(w - Rp, Y(zl)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#8b98a5'; g.font = '10px sans-serif'; g.textAlign = 'right'; g.fillText(String(hi), L - 4, y0 + 8); g.fillText(String(lo), L - 4, y1);
+    g.textAlign = 'left'; g.fillText(r.t, L + 4, y0 + 10);
+    let lx = w - Rp - 4; g.textAlign = 'right';
+    [...r.ser].reverse().forEach(([key, col, nm]) => { g.fillStyle = col; g.fillText(nm, lx, y0 + 10); lx -= g.measureText(nm).width + 8; });
+    if (k === 0){   // angulation margin: shade between |edge| and |lean|
+      g.fillStyle = 'rgba(61,220,132,.16)'; g.beginPath();
+      mapS.forEach((m, i) => i ? g.lineTo(X(i), Y(m.e)) : g.moveTo(X(i), Y(m.e)));
+      for (let i = n; i >= 0; i--) g.lineTo(X(i), Y(mapS[i].lean)); g.closePath(); g.fill();
+    }
+    r.ser.forEach(([key, col]) => { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); mapS.forEach((m, i) => i ? g.lineTo(X(i), Y(m[key])) : g.moveTo(X(i), Y(m[key]))); g.stroke(); });
+    g.strokeStyle = 'rgba(200,210,220,.45)'; g.lineWidth = 1; cr.forEach(i => { g.beginPath(); g.moveTo(X(i), y0); g.lineTo(X(i), y1); g.stroke(); });
+  });
+  g.fillStyle = '#8b98a5'; g.font = '10px sans-serif'; g.textAlign = 'left'; g.fillText('0 s', L, h - 4);
+  g.textAlign = 'right'; g.fillText(C.period.toFixed(1) + ' s', w - Rp, h - 4);
+  if (cr.length){ g.textAlign = 'center'; g.fillStyle = '#c8d2dc'; cr.forEach(i => g.fillText('Edge change', X(i), h - 4)); }
+  const u = ((p.s % 1) + 1) % 1;
+  g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(X(u*n), 4); g.lineTo(X(u*n), h - 14); g.stroke();
+  cv._ts = {L, Rp, w};
+}
+function tsClick(e){
+  const cv = e.currentTarget, t = cv._ts; if (!t) return;
+  const r = cv.getBoundingClientRect(), u = clamp((e.clientX - r.left - t.L)/(t.w - t.L - t.Rp), 0, .999);
+  jump(u);
+}
+function renderPhases(){
+  const el = document.getElementById('phaseTbl'); if (!el) return;
+  const cr = crossings(), dt = C.period/(mapS.length - 1);
+  if (!cr.length || !turnish()){ el.innerHTML = '<tr><td>This drill has no linked edge changes, so there are no phases. Pick a turn level.</td></tr>'; return; }
+  const i0 = cr[0], a = Math.max(1, i0 - 1), b = Math.min(mapS.length - 1, i0 + 1);
+  const vLat = Math.abs((mapS[b].lat - mapS[a].lat)/((b - a)*dt));
+  const i1 = cr[1] || cr[0] + Math.round((mapS.length - 1)/2), seg = mapS.slice(i0, Math.min(i1, mapS.length - 1) + 1);
+  const eMax = Math.max(...seg.map(m => Math.abs(m.e)));
+  const ctl = seg.filter(m => Math.abs(m.e) >= .6*eMax), mg = ctl.map(m => Math.abs(m.e) - Math.abs(m.lean));
+  const mMin = Math.min(...mg), mAvg = mg.reduce((x, y) => x + y, 0)/mg.length;
+  const hd = i => Math.atan2(mapS[Math.min(i+1, mapS.length-1)].c[0] - mapS[i].c[0], mapS[Math.min(i+1, mapS.length-1)].c[1] - mapS[i].c[1]);
+  let dH = (hd(Math.min(i1, mapS.length - 2)) - hd(i0))/D; dH = Math.abs(((dH + 540) % 360) - 180);
+  const f = x => x.toFixed(1);
+  const row = (nm, def, what, val, bad) => `<tr><td><b>${nm}</b> — ${def}<br>Measure: ${what} = <b style="color:#ffd23f">${val}</b><br><span style="color:#ff8fa3">If wrong: ${bad}</span></td></tr>`;
+  el.innerHTML = row('Initiation', 'edge released, board flattens, CoM crosses over the board', 'CoM sideways speed', f(vLat) + ' m/s', 'CoM crosses too early or too fast before the new edge is set: you fall into the turn or catch an edge')
+    + row('Control', 'edge built, the snow’s push supplies the centripetal force mv²/R', 'Edge − lean (angulation margin)', 'min {a}° · avg {b}°'.replace('{a}', f(mMin)).replace('{b}', f(mAvg)), 'Margin goes negative, i.e. edge smaller than lean: the force line leans past the base and the ski skids')
+    + row('Completion', 'pressure released, velocity direction has turned', 'angle between entry and exit velocity', f(dH) + '°', 'Release too late and the turn goes too far, losing speed; too early and the turn isn’t finished');
+}
+const EXP = {};
+function expBlock(id, q, opts, right, why, slider, calc){
+  const el = document.getElementById(id); if (!el) return;
+  if (!EXP[id]) EXP[id] = {pick: null};
+  const st = EXP[id];
+  el.innerHTML = `<p style="margin:0 0 4px"><b>${q}</b></p><div class="row" style="gap:6px;flex-wrap:wrap">`
+    + opts.map((o, i) => `<button data-xp="${id}:${i}" class="${st.pick === i ? 'on' : ''}">${o}</button>`).join('') + '</div>'
+    + (st.pick === null ? '<p class="note">Pick your prediction first, then you can slide.</p>'
+      : `<div class="slider"><span>${slider.lab}</span><input type="range" id="${id}S" min="${slider.min}" max="${slider.max}" step="${slider.step}" value="${st.v ?? slider.v}"><output id="${id}O"></output></div><div id="${id}R"></div>`
+        + `<p class="note">${st.pick === right ? '✅ Correct.' : '❌ Not quite.'}${why}</p>`);
+  el.querySelectorAll('[data-xp]').forEach(b => b.onclick = () => { st.pick = +b.dataset.xp.split(':')[1]; expBlock(id, q, opts, right, why, slider, calc); });
+  const sl = document.getElementById(id + 'S');
+  if (sl){ const upd = () => { st.v = +sl.value; document.getElementById(id + 'O').textContent = sl.value + slider.unit; document.getElementById(id + 'R').innerHTML = calc(+sl.value); }; sl.oninput = upd; upd(); }
+}
+function renderExps(){
+  const v = cfg.v/3.6;
+  expBlock('exp1', 'Experiment 1: speed fixed at {v} km/h, turn radius halved. By how much does tanθ (tangent of the lean) change?'.replace('{v}', cfg.v),
+    ['No change', '×2', '×4'], 1, 'tanθ = v²/(gR): halve R and tanθ doubles. Slide the radius down and watch the lean forced up.',
+    {lab:'Turn radius', min:4, max:40, step:1, v:20, unit:' m'},
+    R => { const th = Math.atan(v*v/(G*R))/D;
+      return `<table><tr><td>Lean needed</td><td><b>${th.toFixed(1)}°</b></td></tr><tr><td>tanθ</td><td>${(v*v/(G*R)).toFixed(2)}</td></tr><tr><td>At radius ${(R*2)} m</td><td>${(Math.atan(v*v/(G*R*2))/D).toFixed(1)}°</td></tr></table>`; });
+  const E = 45, Rc = cfg.R*Math.cos(E*D);
+  expBlock('exp2', 'Experiment 2: board R {r} m at 45° edge, so the carving radius is fixed at {c} m. Double the speed: by how much does tanθ change?'.replace('{r}', cfg.R).replace('{c}', Rc.toFixed(1)),
+    ['×2', '×4', '×8'], 1, 'tanθ goes with v²: speed ×2, tanθ ×4. Slide the speed up and see when the lean passes the 45° edge: from that moment green turns red, the skid threshold.',
+    {lab:'Speed', min:10, max:90, step:1, v:cfg.v, unit:' km/h'},
+    kmh => { const vv = kmh/3.6, th = Math.atan(vv*vv/(G*Rc))/D, mg = E - th;
+      const st = mg > 1.5 ? '🟢 edge exceeds lean, it holds' : mg > -2 ? '🟡 Just enough, no margin' : '🔴 lean exceeds edge: skid';
+      const vc = Math.sqrt(G*Rc*Math.tan(E*D))*3.6;
+      return `<table><tr><td>Lean needed</td><td><b>${th.toFixed(1)}°</b></td></tr><tr><td>Edge − lean</td><td>${mg.toFixed(1)}°</td></tr><tr><td>Result</td><td>${st}</td></tr><tr><td>Threshold speed</td><td>${vc.toFixed(0)} km/h</td></tr></table>`; });
 }
 function mapClick(e){
   const cv = e.currentTarget, r = cv.getBoundingClientRect(); if (!cv._map) return;
@@ -1802,7 +1960,7 @@ function sideName(key, side){
 }
 let tableT = 0;
 function updateUI(p, act, md, now){
-  if (now - mapT > 60){ drawMap(p); mapT = now; }
+  if (now - mapT > 60){ drawMap(p); drawTS(p); mapT = now; }
   const ph = phaseOf(p), P = PH[cfg.level][ph];
   const tt = p.nsh < .05 ? '' : (p.toeLean > 0 ? 'Toeside' : 'Heelside');
   const kd = kindOf();
@@ -1930,6 +2088,7 @@ new ResizeObserver(resize).observe(stage); resize();
 
 /* ---------- loop ---------- */
 document.getElementById('birdMap').onclick = mapClick;
+document.getElementById('tsChart').onclick = tsClick;
 const FEEL1 = {"basicC": "Rise at the edge change, sink mid-turn.", "dynC": "Retract at the edge change, extend into the turn.", "jturn": "Glide two seconds, steer the nose uphill with the front foot, and you’ll stop by yourself.", "eroll": "At the flat moment: weight even, knees soft.", "pencil": "Look back at your track: only a pencil line is a carve.", "ffs": "The front foot sets the direction first; the back foot follows in coordination.", "swb": "Everything mirrored; the new front foot leads.", "slip": "Lift your toes (heel slip) to stop, relax a little to slide.", "leaf": "Press the foot on the side you want to go.", "trav": "Eyes on where you’re going, front foot leading.", "beg": "Flatten the board first when switching sides, then ease onto the new edge.", "mid": "Sink and press into the turn, rise and release when switching edges.", "carve": "Load the edge and let the board turn itself; don’t twist your upper body.", "euro": "You can get lower than the board without falling only because speed holds you up; don’t try it slowly.", "ollie": "Load the tail first, then pop and pull your feet up.", "butter": "Press the nose (or tail) and lead the spin with your upper body."};
 let pathDone = {}; try { pathDone = JSON.parse(localStorage.getItem('pathDone') || '{}'); } catch(e){}
 function renderPath(curK){
