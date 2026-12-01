@@ -88,15 +88,23 @@ ol.how{margin:4px 0 6px 18px;padding:0}ol.how li{margin:3px 0;color:#c9d3dc}
   <div class="card">
     <details><summary>📅 出發前 6 週計劃（每週 3 次）</summary>
       <table><tr><th>週</th><th>重點</th><th>做邊啲</th></tr>
-      <tr><td>1–2</td><td>打底：學識動作，暫時唔跳</td><td>🟢 新手全部，加 🟡 中級嘅肌力動作</td></tr>
-      <tr><td>3–4</td><td>加量：加單腳跳同負重（手拎水樽 0.5–2 kg 或者孭 5–10 kg 背囊）</td><td>🟡 中級全部</td></tr>
-      <tr><td>5</td><td>專項：加側向台階跳（15–20 cm）</td><td>🔴 高級</td></tr>
+      <tr><td>1–2</td><td>打底：學識動作，暫時唔跳</td><td>🟢 新手全部，加 🟡 中級嘅肌力動作<br><span class="gobtn"><button data-go="reverse_lunge">後退弓步</button><button data-go="sl_bridge">單腳臀橋</button></span></td></tr>
+      <tr><td>3–4</td><td>加量：加單腳跳同負重（手拎水樽 0.5–2 kg 或者孭 5–10 kg 背囊）</td><td>🟡 中級全部<br><span class="gobtn"><button data-go="lateral_lunge">側弓步（捧重物）</button><button data-go="nordic_curl">北歐挺</button></span></td></tr>
+      <tr><td>5</td><td>專項：加側向台階跳（15–20 cm）</td><td>🔴 高級<br><span class="gobtn"><button data-go="skater_bound">連續側跳</button></span></td></tr>
       <tr><td>6</td><td>減量：份量減半、停跳，等身體恢復</td><td>🟢 新手＋🟡 中級（輕量）</td></tr></table>
       <p><b>趕出發版</b></p>
       <table><tr><th>剩幾耐</th><th>做咩</th></tr>
       <tr><td>3–4 週</td><td>單腳肌力＋落地控制優先</td></tr>
       <tr><td>1–2 週</td><td>只做低強度肌力同動作控制</td></tr>
       <tr><td>唔夠 1 週</td><td>唔好突然開始高強度；瞓夠重要過臨急抱佛腳</td></tr></table>
+      <p><b>下星期就去：一週版</b></p>
+      <p>目的係令身體記得動作，唔係練肌力。做 2 次，最後一次至少喺滑雪前 2 日；每次 15–20 分鐘，全部低強度，唔好練到肌肉酸痛（DOMS）先上雪。</p>
+      <table><tr><th>動作</th><th>份量</th></tr>
+      <tr><td class="gobtn"><button data-go="lateral_lunge">側弓步（徒手）</button></td><td>每邊 2 × 6</td></tr>
+      <tr><td class="gobtn"><button data-go="ski_skater_hop">側跳停穩</button></td><td>每邊 3 下</td></tr>
+      <tr><td class="gobtn"><button data-go="wu_bridge">臀橋</button></td><td>2 × 10</td></tr>
+      <tr><td class="gobtn"><button data-go="ski_sl_stand">閉眼單腿站</button></td><td>每邊 30 秒</td></tr></table>
+      <p class="note">唔做：負重、180 跳、連續跳、北歐挺。臨急做高強度，會帶住肌肉酸痛上雪，落地控制反而差。</p>
       <p class="note">有膝頭或者腳踝舊患、韌帶手術、關節痛或者腰患，先搵專業評估。框架參考台灣運動醫學醫師楊怡強嘅建議。</p>
     </details>
   </div>
@@ -105,10 +113,11 @@ ol.how{margin:4px 0 6px 18px;padding:0}ol.how li{margin:3px 0;color:#c9d3dc}
       <p>出發前 6–8 週開始，每週 2–3 次，同有氧日（跑步、單車、游水約 30 分鐘）交替。先熱身 5–10 分鐘；下面由上到下做一輪，休息 2 分鐘，再做 1–2 輪。㩒動作名就會喺上面 3D 示範。</p>
       <table><tr><th>部分</th><th>動作</th><th>份量</th></tr>
       <tr><td>熱身</td><td class="gobtn"><button data-go="wu_squat">徒手深蹲</button><button data-go="hip_9090">90/90 髖轉</button><button data-go="knee_wall">膝頭掂牆</button></td><td>5–10 分鐘</td></tr>
-      <tr><td>騎乘姿勢肌力</td><td class="gobtn"><button data-go="bss">後腳抬高分腿蹲（用椅）</button><button data-go="lateral_lunge">側弓步</button><button data-go="sl_rdl">單腳硬拉</button></td><td>分腿蹲每腳 8 下</td></tr>
+      <tr><td>騎乘姿勢肌力</td><td class="gobtn"><button data-go="reverse_lunge">後退弓步（入門）</button><button data-go="bss">後腳抬高分腿蹲（用椅）</button><button data-go="lateral_lunge">側弓步</button><button data-go="sl_rdl">單腳硬拉</button></td><td>分腿蹲每腳 8 下</td></tr>
       <tr><td>腳踝・換 edge</td><td class="gobtn"><button data-go="sb_toe_heel">蹲低腳趾／腳跟交替</button><button data-go="tib_raise">脛前肌提腳尖</button><button data-go="soleus_raise">屈膝提踵</button></td><td>交替 15 下</td></tr>
-      <tr><td>爆發同落地</td><td class="gobtn"><button data-go="drop_land">雙腳軟落地（樓梯一級）</button><button data-go="sb_180">180 度蹲跳</button><button data-go="ski_skater_hop">側跳停穩</button></td><td>跟上面 6 週計劃：第 1–2 週唔做呢行；第 3–4 週加軟落地，同 180 跳正反各 5 下起步；第 5 週落地穩先加側跳，180 跳加到各 10 下；第 6 週停跳</td></tr>
+      <tr><td>爆發同落地</td><td class="gobtn"><button data-go="drop_land">雙腳軟落地（樓梯一級）</button><button data-go="sb_180">180 度蹲跳</button><button data-go="ski_skater_hop">側跳停穩</button><button data-go="skater_bound">連續側跳（第 5 週）</button></td><td>跟上面 6 週計劃：第 1–2 週唔做呢行；第 3–4 週加軟落地，同 180 跳正反各 5 下起步；第 5 週落地穩先加側跳，180 跳加到各 10 下；第 6 週停跳</td></tr>
       <tr><td>核心</td><td class="gobtn"><button data-go="hollow_hold">空心撐</button><button data-go="plank">平板支撐</button><button data-go="side_plank">側平板</button><button data-go="dead_bug">死蟲式</button></td><td>空心撐 30 秒</td></tr>
+      <tr><td>後鏈</td><td class="gobtn"><button data-go="sl_bridge">單腳臀橋</button><button data-go="nordic_curl">北歐挺（第 3 週起）</button></td><td>臀橋每腳 8–10 下；北歐挺 3–5 下</td></tr>
       <tr><td>平衡</td><td class="gobtn"><button data-go="ski_sl_stand">閉眼單腿站</button><button data-go="sb_balance">平衡板單板站姿（有板先做）</button></td><td>每邊 30 秒</td></tr></table>
       <p><b>點解單板咁揀</b></p>
       <table><tr><th>單板特點</th><th>對應</th></tr>
@@ -500,7 +509,7 @@ sl_rdl: {cat:'str', name:'單腳羅馬尼亞硬拉 Single-Leg RDL', view:'side',
        {name:'盆骨向外打開', why:'後腳嗰邊盆骨翻起，臀中肌冇撐住。兩邊盆骨保持水平向地。', d:{hipYaw:16, lean:6}, mark:'pelvis', view:'back', mus:{abductors_L:-1}}],
   ski:'強化腿後腱同臀部，幫你企返喺雪板中間而唔係坐後；腿後腱亦保護膝頭。單腳企唔穩，雪上就會自動坐後補償。',
   sb:'後鏈有力，heelside 推髖向前、唔坐馬桶；單腳平衡亦有幫助。'},
-lateral_lunge: {cat:'str', name:'側弓步 Lateral Lunge', view:'front', startB:true, tempoD:{up:1.2, hold:.4, down:2, rest:.4}, tempoTxt:'坐落去 2 秒、推返起身；每邊 3 組 × 6 下，左右交替。',
+lateral_lunge: {cat:'str', name:'側弓步 Lateral Lunge', view:'front', startB:true, tempoD:{up:1.2, hold:.4, down:2, rest:.4}, tempoTxt:'坐落去 2 秒、推返起身；每邊 3 組 × 6 下，左右交替。進階：做得穩之後，心口捧住啞鈴、裝滿水嘅水樽或者背囊（goblet）再做。',
   A: P({sup:'feet', anchor:'both', t:32, L:{th:[60,20], sh:[-25,20]}, R:{th:[8,48], sh:[8,48]}, arm:{ar:[75,8], fa:[85,6]}}),
   B: P({sup:'feet', anchor:'both', t:4, L:{th:[0,33], sh:[0,33]}, R:{th:[0,33], sh:[0,33]}, arm:{ar:[70,8], fa:[80,6]}}),
   mus:{quads_L:[3], glutes_L:[3], adductors_L:[2], adductors_R:[2], abductors_L:[1,'iso'], core:[1,'iso']},
@@ -705,6 +714,52 @@ hollow_hold: {cat:'core', name:'空心撐 Hollow Hold', view:'side', props:['mat
   mis:[{name:'下背拱起', why:'腳放太低、腹肌撐唔住，腰離地。屈膝或者腳抬高啲，腰貼實先。', d:{archBack:14}, mark:'pelvis', mus:{core:-1, erec:1}}],
   ski:'核心穩住，上下身先可以分開郁。',
   sb:'Ollie、跳台、換 edge 時成個身體好似一塊板咁硬淨，力量先傳得到板；跌嗰陣亦唔會散。'},
+sl_bridge: {cat:'str', name:'單腳臀橋 Single-Leg Glute Bridge', view:'side', props:['mat'], tempoD:{up:1, hold:1, down:2, rest:.5}, tempoTxt:'頂上去 1 秒、停 1 秒、慢慢放低 2 秒；每腳 3 組 × 8–10 下。',
+  A: P({sup:'floor', psi:90, L:{th:[50,8], sh:[-62,8], ft:0}, R:{th:[50,4], sh:[0,4], ft:90}, arm:{ar:[0,14], fa:[0,14]}}),
+  B: P({sup:'floor', psi:90, t:-30, pt:-6, L:{th:[20,8], sh:[-75,8], ft:0}, R:{th:[18,4], sh:[0,4], ft:90}, arm:{ar:[0,14], fa:[0,14]}}),
+  mus:{glutes_L:[3], hams_L:[2], abductors_L:[1,'iso'], core:[2,'iso'], erec:[1,'iso']},
+  do:'仰臥，一隻腳屈膝踩實，另一隻腳伸直提起。用踩地嗰邊嘅臀部將髖頂高，盆骨保持水平，頂部停 1 秒再慢慢放低', dont:'盆骨向無力嗰邊跌、用腰拱起', stop:'腰痛或者大腿後側抽筋就停', note:'太難：先做雙腳臀橋；進階：踩地隻腳放喺凳上。',
+  mis:[{name:'盆骨側跌', why:'臀中肌未撐住，盆骨向提起嗰邊跌。頂起時兩邊髖保持同一高度。', d:{hipDrop:12}, mark:'pelvis', mus:{abductors_L:-1}},
+       {name:'用腰拱起', why:'頂得太高，下背代替臀部。頂到肩膊到膝一直線就夠。', d:{archBack:16}, mark:'pelvis', mus:{glutes_L:-1, erec:2}}],
+  ski:'單腳嘅後鏈（臀部同大腿後側）：外腳屈膝受力時，佢哋同股四頭肌一齊撐住膝頭。',
+  sb:'heelside 推髖向前、唔坐低，主要靠臀部；單腳做，前後腳分開練。'},
+reverse_lunge: {cat:'str', name:'後退弓步 Reverse Lunge', view:'side', tempoTxt:'向後踏 1 秒、慢慢落 2 秒、前腳推返起身；每腳 3 組 × 8 下。',
+  seq:[{p:P({sup:'feet', anchor:'both', t:4, leg:{th:[2,8], sh:[-2,8]}, arm:{ar:[0,10], fa:[10,10]}}), d:.8, ph:'iso', say:'企直，雙腳同髖寬'},
+       {p:P({sup:'feet', anchor:'L', t:14, L:{th:[40,5], sh:[-12,5]}, R:{aw:[-.13,.04,-.62]}, arm:{ar:[0,10], fa:[10,10]}}), d:1, ph:'ecc', say:'右腳向後踏一大步'},
+       {p:P({sup:'feet', anchor:'L', t:18, L:{th:[82,5], sh:[-22,5]}, R:{aw:[-.13,.04,-.7]}, arm:{ar:[0,10], fa:[10,10]}}), d:2, ph:'ecc', say:'慢慢垂直落，後膝輕輕接近地面'},
+       {same:0, d:1.2, ph:'con', say:'前腳發力推返企直'}],
+  mus:{quads_L:[3], glutes_L:[3], adductors_L:[2], abductors_L:[2,'iso'], hams_L:[1], core:[1,'iso']},
+  do:'企直，一隻腳向後踏一大步，身垂直慢慢落，前膝對準腳尖，落到前大腿接近水平，再用前腳推返企直', dont:'前膝內塌、上身塌落去、後膝撞地', stop:'膝頭前側痛就縮細幅度', note:'比前弓步易控制：向後踏，前腳嘅膝頭唔會被向前衝。進階：雙手拎啞鈴或者水樽，再進階做後腳抬高分腿蹲。',
+  mis:[{name:'前膝內塌', why:'臀中肌冇撐住。膝頭對準第二隻腳趾。', d:{kneeIn:14}, mark:'knee', mus:{abductors_L:-1}},
+       {name:'上身塌落去', why:'重心跌向前，變咗用腰。胸口保持向前，身垂直落。', d:{hinge:30}, mark:'pelvis', mus:{glutes_L:1, erec:1}}],
+  ski:'冇凳嘅單腳肌力入門；做穩咗先轉做後腳抬高分腿蹲。',
+  sb:'前後腳各自承重，練單腳屈膝控制。'},
+skater_bound: {cat:'ski', name:'連續側跳 Skater Bound', view:'front', props:['marks'], tempoTxt:'左右連續跳，每次落地停半秒；每邊 6–8 下 × 2–3 組。第 5 週先加。',
+  seq:[{p:P({sup:'feet', anchor:'R', off:[0,0,-.6], t:42, R:{th:[64,10], sh:[-32,10]}, L:{th:[14,-20], sh:[-66,-20]}, aL:{ar:[55,-18], fa:[75,-28]}, aR:{ar:[-35,16], fa:[-15,16]}}), d:.25, ph:'ecc', say:'右腳落地吸收'},
+       {same:0, d:.45, ph:'iso', say:'停半秒，膝頭對準腳尖'},
+       {p:P({sup:'feet', anchor:'R', off:[0,0,-.6], t:46, roll:-6, R:{th:[78,8], sh:[-36,8]}, L:{th:[20,-8], sh:[-55,-8]}, aL:{ar:[-20,15], fa:[-5,15]}, aR:{ar:[35,-12], fa:[55,-20]}}), d:.3, ph:'ecc', say:'蹲低儲力'},
+       {p:P({sup:'air', t:28, roll:16, R:{th:[-2,28], sh:[-18,28]}, L:{th:[48,16], sh:[-8,16]}, aR:{ar:[50,-14], fa:[70,-24]}, aL:{ar:[-30,20], fa:[-12,20]}}), d:.32, ph:'con', say:'向左蹬出去'},
+       {mirrorOf:0, d:.25, ph:'ecc', say:'左腳落地吸收'},
+       {same:4, d:.45, ph:'iso', say:'停半秒'},
+       {mirrorOf:2, d:.3, ph:'ecc', say:'蹲低儲力'},
+       {mirrorOf:3, d:.32, ph:'con', say:'向右蹬出去'}],
+  mus:{quads:[3], glutes:[3], abductors:[2], calves:[2], adductors:[1], core:[1,'iso']},
+  do:'側跳停穩做得穩（左右各 5 下都停得住 3 秒）先做。左右連續跳，有節奏，每次落地膝頭對準腳尖、屈膝吸收，停半秒先跳', dont:'未學識停穩就連續跳、落地膝頭內塌、疲勞咗仲做', stop:'膝頭或者腳踝痛；落地開始唔穩就收工', gear:'用具：唔使；可以用一嚿瑜伽磚或者膠紙做中間標記，要喺唔滑嘅地面做。',
+  note:'呢個係側跳停穩嘅進階：停嘅時間由 3 秒縮到半秒，練節奏同心肺。6 週計劃入面第 5 週先加。',
+  mis:[{name:'落地膝蓋內塌', why:'一快就容易內塌，膝頭韌帶受壓。做慢返啲。', d:{kneeIn:15}, mark:'knee', mus:{abductors:-1}},
+       {name:'企直落地', why:'冇屈膝吸收，衝擊直接去關節。', d:{standUp:1}, mark:'knee', mus:{quads:-1, glutes:-1}}],
+  ski:'連續短彎：重心喺左右腳之間有節奏咁交換，每次都要喺外腳上面接住。',
+  sb:'連續換刃同落地吸收嘅節奏。'},
+nordic_curl: {cat:'str', name:'北歐挺 Nordic Hamstring Curl', view:'side', props:['mat'], startB:true, tempoD:{up:1, hold:.3, down:4, rest:.8}, tempoTxt:'向前傾 3–5 秒（離心），控制唔到就用手接住，再推返起身；2–3 組 × 3–5 下。',
+  A: P({sup:'floor', t:48, leg:{th:[-48,8], sh:[-90,8], ft:-90}, arm:{ar:[70,14], fa:[78,10]}}),
+  B: P({sup:'floor', t:2, leg:{th:[-2,8], sh:[-90,8], ft:-90}, arm:{ar:[20,14], fa:[40,10]}}),
+  mus:{hams:[3], glutes:[2,'iso'], core:[2,'iso'], calves:[1,'iso']},
+  do:'跪喺墊上，腳踭勾住梳化底或者請人壓住。膝頭到頭成一直線，夾臀收肚，慢慢向前傾，用大腿後側頂住，頂唔住就用手接住地面，再推返起身', dont:'屈髖（屁股向後坐）、一開始就跌落去', stop:'大腿後側抽筋或者刺痛就停；第一次每組 2–3 下就夠，翌日痠兩日係正常',
+  note:'證據：包含北歐挺嘅預防計劃，令大腿後側拉傷大約減半（主要係足球等運動嘅研究，唔係滑雪）。滑雪用佢係因為大腿後側同前十字韌帶一齊防止小腿向前移。',
+  mis:[{name:'屈髖、屁股向後坐', why:'一屈髖，大腿後側就唔使拉長受力。夾臀，膝頭到頭保持一直線。', d:{hinge:30}, mark:'pelvis', mus:{hams:-1}},
+       {name:'跌落去冇控制', why:'冇離心控制等於冇練到。只傾到自己頂得住嘅角度，之後用手接。', d:{fast:true}, mark:null}],
+  ski:'大腿後側將小腿向後拉，分擔前十字韌帶嘅工作；跌倒或者坐後時尤其重要。',
+  sb:'落地同 heelside 屈膝時，大腿後側同股四頭肌一齊穩定膝頭。'},
 sb_balance: {cat:'ski', name:'平衡板單板站姿 Balance Board (Snowboard)', view:'front', props:['bboard'], tempoTxt:'每個方向 2–3 秒；30–45 秒 × 3 組，前腳左右都做一次。',
   seq:[{p:P({sup:'feet', anchor:'both', step:.13, t:30, ty:18, leg:{th:[38,13], sh:[-20,13]}, arm:{ar:[15,38], fa:[25,30]}}), d:1.2, ph:'iso', say:'側身企，望過前膊頭，板保持平'},
        {p:P({sup:'feet', anchor:'both', step:.13, t:38, ty:18, leg:{th:[58,13], sh:[-34,13]}, arm:{ar:[25,38], fa:[35,30]}}), d:1.2, ph:'ecc', say:'細細蹲低，板唔好掂地'},
@@ -757,8 +812,8 @@ ski_sl_squat: {cat:'ski', name:'單腿蹲落凳 Single-Leg Squat to Bench', view
   sb:'前腳或後腳單獨承重（例如落葉飄、單腳推行）時控制屈膝。'}
 };
 const CATS = [['beg','🟢 新手'], ['mid','🟡 中級'], ['adv','🔴 高級']];
-const GROUPS = {"beg": [["熱身・活動度", ["wu_squat", "wu_bridge", "wu_band", "wu_catcow", "knee_wall", "hip_9090", "wu_hip_circle"]], ["器械", ["leg_press", "leg_curl", "chest_press", "lat_pulldown", "seated_row", "shoulder_press", "hip_abduction", "hip_adduction", "calf_raise"]], ["雙腳肌力", ["soleus_raise", "tib_raise", "crab_walk"]], ["平衡", ["ski_stance", "ski_sl_stand", "ankle_edge"]], ["核心・旋轉", ["plank", "dead_bug", "lying_rot", "pallof_press", "hollow_hold"]], ["單板", ["sb_toe_heel"]]], "mid": [["雙腳肌力", ["spanish_squat", "lateral_lunge"]], ["單腳肌力", ["bss", "step_down", "sl_rdl", "ski_stance_sl"]], ["大腿後側", ["bridge_walk", "ball_curl"]], ["平衡", ["wall_hip_in", "door_lean", "sb_balance"]], ["核心・旋轉", ["side_plank", "pallof_sl", "ski_counter_rot"]], ["跳躍落地", ["drop_land"]]], "adv": [["單腳肌力", ["ski_sl_squat"]], ["大腿前後", ["reverse_nordic"]], ["核心・旋轉", ["copenhagen"]], ["跳躍落地", ["ski_skater_hop", "sb_180"]]]};
-const ACL = new Set(["crab_walk", "bss", "step_down", "sl_rdl", "lateral_lunge", "bridge_walk", "ball_curl", "leg_curl", "drop_land", "ski_skater_hop", "ski_sl_squat"]);
+const GROUPS = {"beg": [["熱身・活動度", ["wu_squat", "wu_bridge", "wu_band", "wu_catcow", "knee_wall", "hip_9090", "wu_hip_circle"]], ["器械", ["leg_press", "leg_curl", "chest_press", "lat_pulldown", "seated_row", "shoulder_press", "hip_abduction", "hip_adduction", "calf_raise"]], ["雙腳肌力", ["soleus_raise", "tib_raise", "crab_walk"]], ["單腳入門", ["reverse_lunge", "sl_bridge"]], ["平衡", ["ski_stance", "ski_sl_stand", "ankle_edge"]], ["核心・旋轉", ["plank", "dead_bug", "lying_rot", "pallof_press", "hollow_hold"]], ["單板", ["sb_toe_heel"]]], "mid": [["雙腳肌力", ["spanish_squat", "lateral_lunge"]], ["單腳肌力", ["bss", "step_down", "sl_rdl", "ski_stance_sl"]], ["大腿後側", ["bridge_walk", "ball_curl"]], ["平衡", ["wall_hip_in", "door_lean", "sb_balance"]], ["核心・旋轉", ["side_plank", "pallof_sl", "ski_counter_rot"]], ["跳躍落地", ["drop_land"]]], "adv": [["單腳肌力", ["ski_sl_squat"]], ["大腿前後", ["reverse_nordic", "nordic_curl"]], ["核心・旋轉", ["copenhagen"]], ["跳躍落地", ["ski_skater_hop", "skater_bound", "sb_180"]]]};
+const ACL = new Set(["nordic_curl", "sl_bridge", "crab_walk", "bss", "step_down", "sl_rdl", "lateral_lunge", "bridge_walk", "ball_curl", "leg_curl", "drop_land", "ski_skater_hop", "ski_sl_squat"]);
 const TIER_OF = {}; Object.entries(GROUPS).forEach(([t, gs]) => gs.forEach(([, ks]) => ks.forEach(k => TIER_OF[k] = t)));
 
 /* ================= renderer / scene ================= */
@@ -1673,6 +1728,7 @@ function frame(now){
 /* ================= boot ================= */
 renderMoves();
 setMove(MOVES[location.hash.slice(1)] ? location.hash.slice(1) : 'leg_press');   // ../gym/#bss opens that move
+window.addEventListener('hashchange', () => { const k = location.hash.slice(1); if (MOVES[k]) { setMove(k); scrollTo({top:0, behavior:'smooth'}); } });
 Rig.load('xbot.json', fig, {color:0xb8c4d0}).then(R => {
   setupSkin(R); setupFingers(R);
   Rig.setHeight(1.75);
