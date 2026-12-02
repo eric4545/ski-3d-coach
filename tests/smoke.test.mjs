@@ -7,7 +7,7 @@
 // Checks every language version of the ski and snowboard pages (no JS errors, every level,
 // tabs, joint panel, time series, turn phases, experiments, predicted path, entry-fee calculator, carving angulation selector, boot flex selector (ski), mistake-flow drill button, no overflow at 390 px), the
 // resort-skills page (every module, lesson and step, Prev/Next, illustration, completion,
-// scenario quiz, language switch), the gym page (every move, snowboard home-plan buttons) and the landing pages.
+// scenario quiz, language switch), the gym page (every move, snowboard home-plan buttons, follow-along player) and the landing pages.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join, extname, dirname, resolve } from 'node:path';
@@ -210,6 +210,20 @@ try {
   for (const id of await pg.$$eval('[data-go]', bs => bs.map(b => b.dataset.go))) {   // snowboard home plan buttons open their move
     const ok = await pg.evaluate(id => { document.querySelector(`[data-go="${id}"]`).click(); return !!document.querySelector(`[data-m="${id}"].on`); }, id);
     check('gym plan button ' + id, ok, 'move not selected');
+  }
+  { // snowboard follow-along player: starts, shows a counter, skips, steps back, exits
+    await pg.evaluate(() => document.querySelector('#sbHome details').open = true);
+    await pg.click('[data-cw="3"]'); await pg.click('[data-cr="1"]');
+    check('gym coach estimate', /\d+/.test(await pg.innerText('#cEst')), await pg.innerText('#cEst'));
+    await pg.click('#cGo'); await pg.waitForTimeout(300);
+    const t0 = await pg.innerText('#coach');
+    await pg.click('#cSkip'); await pg.waitForTimeout(300);
+    const t1 = await pg.innerText('#cCount');
+    await pg.click('#cSkip'); await pg.click('#cSkip'); await pg.click('#cPrev'); await pg.waitForTimeout(200);
+    const name = await pg.innerText('#cName');
+    check('gym coach player', !(await pg.$eval('#coach', e => e.hidden)) && t0.includes('0:1') && /^0 \/ \d+$/.test(t1) && name.length > 0, `${t0.slice(0, 40)} / ${t1} / ${name}`);
+    await pg.click('#cExit');
+    check('gym coach exit', await pg.$eval('#coach', e => e.hidden), 'still visible');
   }
   check('gym js errors', !errs.length, errs.slice(0, 2).join('; '));
   { const g2 = await openPage(b, base + 'gym/index.html#bss');
