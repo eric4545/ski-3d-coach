@@ -299,6 +299,23 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note">在「🔬 详细」模式，点右边的关节小图就切换视角：侧面看弯曲多少；后面看到小腿斜 ≈ Edge ＋ 脚踝侧倾，膝盖没有侧屈；上面看到大腿向内转，以及上身朝哪个方向。</p>
     <p class="note">3D 中：按「Edge 力线」，从外板内侧 edge 沿着身体线拉一条线。🟢 绿 = 板底倾斜足够；🟡 黄 = 刚刚好；🔴 红 = 力线比板底更斜，会打滑。简化模型：把力线当成雪推回的力，没计板弯和雪况。正确 carving 是绿色；改成「0°」关节角度或选错误站位会变黄，也就是没有余裕，稍有变化就会打滑。</p>
   </div>
+  <div class="card" id="cueCard">
+    <h3 style="margin:0 0 6px">🔍 口令拆解：「弯低身，手伸向下坡那边的膝盖」</h3>
+    <p class="note" style="margin:0 0 6px">常见教法：斜滑降或横滑时雪板「嘟嘟嘟」地震、咬不住雪，就叫你弯低身、手伸向下坡膝盖。在缓坡真的马上见效，但它是一个姿势口令，不是原理。下面拆开它在物理上改变了什么。</p>
+    <table>
+      <tr><th>输入</th><th>这个口令有没有改变它</th></tr>
+      <tr><td>倾侧（edge）</td><td>✅ 有：上身向下坡折，髋和上身之间多了角差，edge 升高，但重心没有再跌入弯内</td></tr>
+      <tr><td>压力</td><td>✅ 有：更多重量落到下坡板（斜滑时的外板）</td></tr>
+      <tr><td>重心前后</td><td>❌ 没有：坐后的话，伸手摸膝盖不会把重心推回前面</td></tr>
+    </table>
+    <table style="margin-top:6px">
+      <tr><th>做对</th><th>做歪</th></tr>
+      <tr><td>在髋部折：骨盆留在上坡，上身向下坡</td><td>在腰部折：头和肩膀跌向下坡，髋没动，edge 没升，上身还扭了</td></tr>
+    </table>
+    <p class="note" style="margin-top:6px">治不了的情况：如果震动是因为坐后（板头轻，edge 前半段咬不进），要做的是脚踝前屈、胫骨压住鞋舌，不是上身动作。适用范围：缓坡、慢速，需要的 edge 和压力小；陡一点、快一点就要整套髋部 angulation 加上身体倾斜。</p>
+    <p class="note">怎么用：当作 drill，让新手马上感受「咬住了」的那一下，再分开练 edge、压力和重心位置。</p>
+    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:4px"><button data-cue="trav">▶ 看斜滑降</button><button data-cue="slip">▶ 看横滑</button><button data-cue="trav" data-cue-st="back">▶ 斜滑降＋坐后（治不了的情况）</button></div>
+  </div>
   <div class="card" id="flexCard">
     <h3 style="margin:0 0 6px">🥾 雪鞋 Flex：雪鞋硬度如何影响姿势</h3>
     <p class="note" style="margin:0 0 6px;color:#ffb020!important">⚠️ 示意模型：只改 3D 姿势和压力分布，不改路线。真实效果还要看你的脚踝活动度、体重、温度和扣多紧。</p>
@@ -1899,6 +1916,7 @@ document.getElementById('feeUse').onclick = () => {
   document.getElementById('feeL').value = Math.round(clamp(C.phiApex/D, 10, 65)); document.getElementById('feeS').value = Math.round(clamp(cfg.slope, 0, 35)); renderFee();
 };
 renderFee();
+document.querySelectorAll('[data-cue]').forEach(b => b.onclick = () => { setLevel(b.dataset.cue); setStance(b.dataset.cueSt || 'ok'); scrollTo({top:0, behavior:'smooth'}); });
 /* ---------- tabs below the 3D view ---------- */
 function setTab(k){
   document.querySelectorAll('[data-pane]').forEach(x => x.hidden = x.dataset.pane !== k);

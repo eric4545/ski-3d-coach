@@ -299,6 +299,23 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note">In “🔬 Detail” mode, tap the joint panel on the right to switch views: side shows how much each joint bends; back shows shin tilt ≈ edge + ankle roll, with no sideways bend at the knee; top shows the thigh turned in and where the upper body faces.</p>
     <p class="note">In 3D: tap “Edge force line” to draw a line from the outer ski’s inside edge along the body line. 🟢 green = the base is tipped far enough; 🟡 yellow = just enough; 🔴 red = the line leans further than the base, so the ski skids. Simplified model: the line is treated as the snow’s push; ski bend and snow conditions are ignored. Correct carving shows green; setting angulation to “0°” or picking a mistake stance turns it yellow, meaning no margin: a small change and the ski skids.</p>
   </div>
+  <div class="card" id="cueCard">
+    <h3 style="margin:0 0 6px">🔍 Cue breakdown: “bend down and reach for your downhill knee”</h3>
+    <p class="note" style="margin:0 0 6px">A common fix: when the skis chatter and won’t grip while traversing or side-slipping, you’re told to bend down and reach for the downhill knee. On gentle slopes it really works at once, but it is a posture cue, not a principle. Below is what it actually changes physically.</p>
+    <table>
+      <tr><th>Input</th><th>Does the cue change it?</th></tr>
+      <tr><td>Tilt (edge)</td><td>✅ Yes: the upper body folds downhill, adding angle between hips and upper body, so the edge goes up without the CoM falling further inside</td></tr>
+      <tr><td>Pressure</td><td>✅ Yes: more weight onto the downhill ski (the outside ski in a traverse)</td></tr>
+      <tr><td>Fore-aft CoM</td><td>❌ No: if you’re in the back seat, reaching for the knee won’t bring your CoM forward</td></tr>
+    </table>
+    <table style="margin-top:6px">
+      <tr><th>Done right</th><th>Done wrong</th></tr>
+      <tr><td>Fold at the hips: pelvis stays uphill, upper body goes downhill</td><td>Fold at the waist: head and shoulders drop downhill, hips don’t move, the edge doesn’t rise, and the upper body twists</td></tr>
+    </table>
+    <p class="note" style="margin-top:6px">What it can’t fix: if the chatter comes from sitting back (light tips, the front half of the edge won’t bite), the fix is ankle flex with the shin pressing the tongue, not an upper-body move. Where it works: gentle slopes, low speed, small edge and pressure needs; steeper and faster needs full hip angulation plus body lean.</p>
+    <p class="note">How to use it: as a drill so a beginner feels the moment the edge bites, then train edge, pressure and CoM position separately.</p>
+    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:4px"><button data-cue="trav">▶ Watch traverse</button><button data-cue="slip">▶ Watch side slip</button><button data-cue="trav" data-cue-st="back">▶ Traverse + back seat (what it can’t fix)</button></div>
+  </div>
   <div class="card" id="flexCard">
     <h3 style="margin:0 0 6px">🥾 Boot flex: how boot stiffness changes your stance</h3>
     <p class="note" style="margin:0 0 6px;color:#ffb020!important">⚠️ Schematic model: only the 3D pose and pressure distribution change, not the path. Real effects also depend on your ankle mobility, body weight, temperature and how tight the buckles are.</p>
@@ -1899,6 +1916,7 @@ document.getElementById('feeUse').onclick = () => {
   document.getElementById('feeL').value = Math.round(clamp(C.phiApex/D, 10, 65)); document.getElementById('feeS').value = Math.round(clamp(cfg.slope, 0, 35)); renderFee();
 };
 renderFee();
+document.querySelectorAll('[data-cue]').forEach(b => b.onclick = () => { setLevel(b.dataset.cue); setStance(b.dataset.cueSt || 'ok'); scrollTo({top:0, behavior:'smooth'}); });
 /* ---------- tabs below the 3D view ---------- */
 function setTab(k){
   document.querySelectorAll('[data-pane]').forEach(x => x.hidden = x.dataset.pane !== k);

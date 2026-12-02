@@ -106,6 +106,12 @@ async function coachPage(b, url, name) {
     console.log(`  ankle flex: stiff ${aS}° default ${a0}° soft ${aF}°`);
     await pg.selectOption('#flexSel', '');
   }
+  if (await pg.$('[data-cue]')) {   // ski only: cue breakdown buttons open the level and stance
+    await pg.click('[data-cue-st="back"]'); await pg.waitForTimeout(300);
+    const st = await pg.evaluate(() => [document.querySelector('[data-l].on')?.dataset.l, document.querySelector('[data-st].on')?.dataset.st]);
+    check(name + ' cue buttons', st[0] === 'trav' && st[1] === 'back', st.join());
+    await pg.click('[data-tab="watch"]'); await pg.click('[data-st="ok"]'); await pick(pg, 'carve'); await pg.click('[data-tab="why"]');
+  }
   if (await pg.$('#feeTbl')) {   // ski only: entry-fee calculator goes up a tier as lean grows
     const tierAt = async lean => { await pg.fill('#feeL', String(lean)); await pg.dispatchEvent('#feeL', 'input'); return (await pg.$eval('#feeTbl a', a => a.getAttribute('href'))) + '|' + (await pg.innerText('#feeTbl')); };
     const t20 = await tierAt(20), t60 = await tierAt(60);
