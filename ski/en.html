@@ -300,7 +300,16 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note">In 3D: tap “Edge force line” to draw a line from the outer ski’s inside edge along the body line. 🟢 green = the base is tipped far enough; 🟡 yellow = just enough; 🔴 red = the line leans further than the base, so the ski skids. Simplified model: the line is treated as the snow’s push; ski bend and snow conditions are ignored. Correct carving shows green; setting angulation to “0°” or picking a mistake stance turns it yellow, meaning no margin: a small change and the ski skids.</p>
   </div>
   <div class="card" id="cueCard">
-    <h3 style="margin:0 0 6px">🔍 Cue breakdown: “bend down and reach for your downhill knee”</h3>
+    <h3 style="margin:0 0 6px">⚠️ Cues can teach you the wrong thing: break them down first</h3>
+    <p style="margin:0 0 6px">A cue compresses several physical quantities into one posture. It can work at once, but you may only be copying the shape: you don’t notice when it goes wrong, you use it when the cause is different, and it stops working on another slope or at another speed. So don’t use cues blindly; ask four questions first:</p>
+    <table>
+      <tr><td>1</td><td>Which quantity does it change? (edge, pressure, fore-aft CoM, rotation)</td></tr>
+      <tr><td>2</td><td>Which does it not change? Is your problem exactly there?</td></tr>
+      <tr><td>3</td><td>How does it most easily go wrong, and what does that turn into?</td></tr>
+      <tr><td>4</td><td>On what slope and at what speed does it apply?</td></tr>
+    </table>
+    <p class="note">If you can’t answer all four, learn the principle first instead of relying on the cue. The “💡 Feel” lines on this site are cues too, which is why each one comes with “Possible causes” and “How you know it’s fixed”.</p>
+    <h3 style="margin:12px 0 6px">Example: “bend down and reach for your downhill knee”</h3>
     <p class="note" style="margin:0 0 6px">A common fix: when the skis chatter and won’t grip while traversing or side-slipping, you’re told to bend down and reach for the downhill knee. On gentle slopes it really works at once, but it is a posture cue, not a principle. Below is what it actually changes physically.</p>
     <table>
       <tr><th>Input</th><th>Does the cue change it?</th></tr>
@@ -1994,7 +2003,7 @@ function setStance(k){
   document.getElementById('stName').textContent = STANCE[k].name;
   const fl = FLOW[k];
   document.getElementById('stTxt').innerHTML = STANCE[k].txt + fxList(STANCE[k].fx) + (fl ? '<table style="margin-top:8px">' +
-    `<tr><td>👀 What you see</td><td>${fl.see}</td></tr><tr><td>🔍 Possible causes</td><td>${fl.why}</td></tr><tr><td>💡 Feel</td><td>${fl.cue}</td></tr>` +
+    `<tr><td>👀 What you see</td><td>${fl.see}</td></tr><tr><td>🔍 Possible causes</td><td>${fl.why}</td></tr><tr><td>💡 Feel</td><td>${fl.cue}<br><span class="note">(Just a prompt: first match it to one of the causes above, then confirm with the check below; don’t just copy the shape.)</span></td></tr>` +
     `<tr><td>🛠 Fix drills</td><td>${fl.drill.map(([l, n]) => `<button data-fix="${l}">${n}</button>`).join(' ')}</td></tr><tr><td>✅ How you know it’s fixed</td><td>${fl.check}</td></tr></table>` : '');
   document.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => { setStance('ok'); setLevel(b.dataset.fix); });
   if (typeof cmpOn !== 'undefined') updCmpLbl();

@@ -1793,7 +1793,7 @@ function setStance(k){
   document.getElementById('stName').textContent = STANCE[k].name;
   const fl = FLOW[k];
   document.getElementById('stTxt').innerHTML = STANCE[k].txt + fxList(STANCE[k].fx) + (fl ? '<table style="margin-top:8px">' +
-    `<tr><td>👀 现象</td><td>${fl.see}</td></tr><tr><td>🔍 可能原因</td><td>${fl.why}</td></tr><tr><td>💡 身体感觉</td><td>${fl.cue}</td></tr>` +
+    `<tr><td>👀 现象</td><td>${fl.see}</td></tr><tr><td>🔍 可能原因</td><td>${fl.why}</td></tr><tr><td>💡 身体感觉</td><td>${fl.cue}<br><span class="note">（只是提示：先对应上面哪个原因，再用下面的检查确认，不要只是照抄形状）</span></td></tr>` +
     `<tr><td>🛠 修正练习</td><td>${fl.drill.map(([l, n]) => `<button data-fix="${l}">${n}</button>`).join(' ')}</td></tr><tr><td>✅ 怎么知道改好了</td><td>${fl.check}</td></tr></table>` : '');
   document.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => { setStance('ok'); setLevel(b.dataset.fix); });
   if (typeof cmpOn !== 'undefined') updCmpLbl();

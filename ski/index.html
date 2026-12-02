@@ -300,7 +300,16 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note">3D 入面：㩒「Edge 力線」，由外板內側 edge 沿住身體線拉一條線。🟢 綠 = 板底斜得夠；🟡 黃 = 啱啱好；🔴 紅 = 力線斜過板底，會打滑。簡化模型：當成力線就係雪推返嘅力，冇計板彎同雪況。正確 carving 係綠色；改做「0°」關節角度或者揀錯誤站位會變黃，即係冇餘地，少少變化就會打滑。</p>
   </div>
   <div class="card" id="cueCard">
-    <h3 style="margin:0 0 6px">🔍 口令拆解：「彎低身，手伸去下坡嗰邊膝頭」</h3>
+    <h3 style="margin:0 0 6px">⚠️ 口令可能令你學錯：用之前先拆開</h3>
+    <p style="margin:0 0 6px">口令係將幾個物理量壓縮成一句姿勢。佢可以即刻見效，但你可能只係抄咗個形：做歪咗唔知、原因唔同都照用、換咗坡度速度就唔再啱。所以唔好亂用口令，用之前問四條問題：</p>
+    <table>
+      <tr><td>1</td><td>佢改咗邊個量？（edge、壓力、重心前後、旋轉）</td></tr>
+      <tr><td>2</td><td>佢冇改到邊個量？你嘅問題係唔係正正喺嗰度？</td></tr>
+      <tr><td>3</td><td>最易點樣做歪？做歪咗會變成乜？</td></tr>
+      <tr><td>4</td><td>喺咩坡度同速度先啱用？</td></tr>
+    </table>
+    <p class="note">答唔到呢四條，就先學原理，唔好靠口令。呢個網站嘅「💡 身體感覺」都係口令，所以每一句都跟住「可能原因」同「點知改好咗」。</p>
+    <h3 style="margin:12px 0 6px">例子：「彎低身，手伸去下坡嗰邊膝頭」</h3>
     <p class="note" style="margin:0 0 6px">常見教法：斜滑降或者橫滑時塊板「嘟嘟嘟」咁震、咬唔住雪，就叫你彎低身、手伸去下坡膝頭。佢喺緩坡真係即刻見效，但係一個姿勢口令，唔係原理。下面拆開佢喺物理上郁咗邊樣。</p>
     <table>
       <tr><th>輸入</th><th>呢個口令有冇郁到</th></tr>
@@ -1994,7 +2003,7 @@ function setStance(k){
   document.getElementById('stName').textContent = STANCE[k].name;
   const fl = FLOW[k];
   document.getElementById('stTxt').innerHTML = STANCE[k].txt + fxList(STANCE[k].fx) + (fl ? '<table style="margin-top:8px">' +
-    `<tr><td>👀 現象</td><td>${fl.see}</td></tr><tr><td>🔍 可能原因</td><td>${fl.why}</td></tr><tr><td>💡 身體感覺</td><td>${fl.cue}</td></tr>` +
+    `<tr><td>👀 現象</td><td>${fl.see}</td></tr><tr><td>🔍 可能原因</td><td>${fl.why}</td></tr><tr><td>💡 身體感覺</td><td>${fl.cue}<br><span class="note">（只係提示：先對返上面邊個原因，再用下面嘅檢查確認，唔好淨係抄個形）</span></td></tr>` +
     `<tr><td>🛠 修正練習</td><td>${fl.drill.map(([l, n]) => `<button data-fix="${l}">${n}</button>`).join(' ')}</td></tr><tr><td>✅ 點知改好咗</td><td>${fl.check}</td></tr></table>` : '');
   document.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => { setStance('ok'); setLevel(b.dataset.fix); });
   if (typeof cmpOn !== 'undefined') updCmpLbl();

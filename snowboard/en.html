@@ -1793,7 +1793,7 @@ function setStance(k){
   document.getElementById('stName').textContent = STANCE[k].name;
   const fl = FLOW[k];
   document.getElementById('stTxt').innerHTML = STANCE[k].txt + fxList(STANCE[k].fx) + (fl ? '<table style="margin-top:8px">' +
-    `<tr><td>👀 What you see</td><td>${fl.see}</td></tr><tr><td>🔍 Possible causes</td><td>${fl.why}</td></tr><tr><td>💡 Feel</td><td>${fl.cue}</td></tr>` +
+    `<tr><td>👀 What you see</td><td>${fl.see}</td></tr><tr><td>🔍 Possible causes</td><td>${fl.why}</td></tr><tr><td>💡 Feel</td><td>${fl.cue}<br><span class="note">(Just a prompt: first match it to one of the causes above, then confirm with the check below; don’t just copy the shape.)</span></td></tr>` +
     `<tr><td>🛠 Fix drills</td><td>${fl.drill.map(([l, n]) => `<button data-fix="${l}">${n}</button>`).join(' ')}</td></tr><tr><td>✅ How you know it’s fixed</td><td>${fl.check}</td></tr></table>` : '');
   document.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => { setStance('ok'); setLevel(b.dataset.fix); });
   if (typeof cmpOn !== 'undefined') updCmpLbl();

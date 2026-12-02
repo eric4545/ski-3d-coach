@@ -300,7 +300,16 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note">3D 中：按「Edge 力線」，從外板內側 edge 沿著身體線拉一條線。🟢 綠 = 板底傾斜足夠；🟡 黃 = 剛剛好；🔴 紅 = 力線比板底更斜，會打滑。簡化模型：把力線當成雪推回的力，沒計板彎和雪況。正確 carving 是綠色；改成「0°」關節角度或選錯誤站位會變黃，也就是沒有餘裕，稍有變化就會打滑。</p>
   </div>
   <div class="card" id="cueCard">
-    <h3 style="margin:0 0 6px">🔍 口令拆解：「彎低身，手伸向下坡那邊的膝蓋」</h3>
+    <h3 style="margin:0 0 6px">⚠️ 口令可能讓你學錯：使用前先拆開</h3>
+    <p style="margin:0 0 6px">口令是把幾個物理量壓縮成一句姿勢。它可以馬上見效，但你可能只是照抄了形狀：做歪了不知道、原因不同也照用、換了坡度速度就不再適用。所以不要亂用口令，使用前先問四個問題：</p>
+    <table>
+      <tr><td>1</td><td>它改變了哪個量？（edge、壓力、重心前後、旋轉）</td></tr>
+      <tr><td>2</td><td>它沒有改變哪個量？你的問題是不是正好在那裡？</td></tr>
+      <tr><td>3</td><td>最容易怎樣做歪？做歪了會變成什麼？</td></tr>
+      <tr><td>4</td><td>在什麼坡度和速度才適用？</td></tr>
+    </table>
+    <p class="note">答不出這四題，就先學原理，不要靠口令。本網站的「💡 身體感覺」也是口令，所以每一句都附有「可能原因」和「怎麼知道改好了」。</p>
+    <h3 style="margin:12px 0 6px">例子：「彎低身，手伸向下坡那邊的膝蓋」</h3>
     <p class="note" style="margin:0 0 6px">常見教法：斜滑降或橫滑時板子「嘟嘟嘟」地震、咬不住雪，就叫你彎低身、手伸向下坡膝蓋。在緩坡真的馬上見效，但它是一個姿勢口令，不是原理。下面拆開它在物理上改變了什麼。</p>
     <table>
       <tr><th>輸入</th><th>這個口令有沒有改變它</th></tr>
@@ -1994,7 +2003,7 @@ function setStance(k){
   document.getElementById('stName').textContent = STANCE[k].name;
   const fl = FLOW[k];
   document.getElementById('stTxt').innerHTML = STANCE[k].txt + fxList(STANCE[k].fx) + (fl ? '<table style="margin-top:8px">' +
-    `<tr><td>👀 現象</td><td>${fl.see}</td></tr><tr><td>🔍 可能原因</td><td>${fl.why}</td></tr><tr><td>💡 身體感覺</td><td>${fl.cue}</td></tr>` +
+    `<tr><td>👀 現象</td><td>${fl.see}</td></tr><tr><td>🔍 可能原因</td><td>${fl.why}</td></tr><tr><td>💡 身體感覺</td><td>${fl.cue}<br><span class="note">（只是提示：先對應上面哪個原因，再用下面的檢查確認，不要只是照抄形狀）</span></td></tr>` +
     `<tr><td>🛠 修正練習</td><td>${fl.drill.map(([l, n]) => `<button data-fix="${l}">${n}</button>`).join(' ')}</td></tr><tr><td>✅ 怎麼知道改好了</td><td>${fl.check}</td></tr></table>` : '');
   document.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => { setStance('ok'); setLevel(b.dataset.fix); });
   if (typeof cmpOn !== 'undefined') updCmpLbl();
