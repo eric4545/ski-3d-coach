@@ -211,19 +211,19 @@ try {
     const ok = await pg.evaluate(id => { document.querySelector(`[data-go="${id}"]`).click(); return !!document.querySelector(`[data-m="${id}"].on`); }, id);
     check('gym plan button ' + id, ok, 'move not selected');
   }
-  { // snowboard follow-along player: starts, shows a counter, skips, steps back, exits
-    await pg.evaluate(() => document.querySelector('#sbHome details').open = true);
-    await pg.click('[data-cw="3"]'); await pg.click('[data-cr="1"]');
-    check('gym coach estimate', /\d+/.test(await pg.innerText('#cEst')), await pg.innerText('#cEst'));
+  for (const sport of ['ski', 'sb']) { // follow-along mode: get-ready -> start now -> counter -> done -> next get-ready -> exit
+    await pg.selectOption('#cSport', sport); await pg.selectOption('#cWeek', '3'); await pg.selectOption('#cRounds', '1');
+    check(`gym coach ${sport} estimate`, /\d+/.test(await pg.innerText('#cEst')), await pg.innerText('#cEst'));
     await pg.click('#cGo'); await pg.waitForTimeout(300);
-    const t0 = await pg.innerText('#coach');
-    await pg.click('#cSkip'); await pg.waitForTimeout(300);
-    const t1 = await pg.innerText('#cCount');
-    await pg.click('#cSkip'); await pg.click('#cSkip'); await pg.click('#cPrev'); await pg.waitForTimeout(200);
-    const name = await pg.innerText('#cName');
-    check('gym coach player', !(await pg.$eval('#coach', e => e.hidden)) && t0.includes('0:1') && /^0 \/ \d+$/.test(t1) && name.length > 0, `${t0.slice(0, 40)} / ${t1} / ${name}`);
+    const prep = await pg.innerText('#cName');
+    await pg.click('#cB'); await pg.waitForTimeout(300);
+    const cnt = await pg.innerText('#cCount'), btns = await pg.$$eval('#coach .cBtns button', bs => bs.map(b => b.textContent).join('|'));
+    await pg.click('#cB'); const paused = await pg.$eval('#coach', e => e.classList.contains('paused')); await pg.click('#cB');
+    await pg.click('#cC'); await pg.waitForTimeout(200);
+    const next = await pg.innerText('#cName');
+    check(`gym coach ${sport} player`, !(await pg.$eval('#coach', e => e.hidden)) && /^0 \/ \d+$/.test(cnt) && paused && next !== prep && next.length > 2, `${prep} / ${cnt} / ${btns} / ${next}`);
     await pg.click('#cExit');
-    check('gym coach exit', await pg.$eval('#coach', e => e.hidden), 'still visible');
+    check(`gym coach ${sport} exit`, await pg.$eval('#coach', e => e.hidden), 'still visible');
   }
   check('gym js errors', !errs.length, errs.slice(0, 2).join('; '));
   { const g2 = await openPage(b, base + 'gym/index.html#bss');

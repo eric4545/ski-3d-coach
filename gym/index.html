@@ -12,19 +12,22 @@ header{padding:12px 16px 8px;max-width:900px;margin:0 auto}
 h1{font-size:17px;margin:0}
 header p{margin:2px 0 0;color:var(--muted);font-size:12px}
 #stage{position:relative;height:58vh;min-height:330px;max-height:640px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#cfdbe6;overflow:hidden}
-#coach{position:absolute;left:8px;right:8px;top:8px;background:rgba(15,20,25,.88);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:#e6edf3;z-index:6}
-#coach .cTop{display:flex;justify-content:space-between;font-size:12px;color:#8b98a5}
-#coach #cName{font-weight:600;font-size:15px;margin:2px 0}
-#coach .cMid{display:flex;align-items:baseline;gap:8px}
-#coach #cCount{font-size:26px;font-weight:700;color:#4cc9f0;font-variant-numeric:tabular-nums}
-#coach #cUnit{font-size:13px;color:#8b98a5}
-#coach .cBar{height:6px;background:#2a3440;border-radius:3px;overflow:hidden;margin:4px 0}
+#coach{position:absolute;left:8px;top:8px;width:min(300px,calc(100% - 16px));background:rgba(15,20,25,.9);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:#e6edf3;z-index:6}
+#coach .cHead{display:flex;align-items:center;gap:6px;font-size:11px;color:#8b98a5}
+#coach .cHead span{flex:1}
+#coach .cHead button{background:none;border:none;color:#8b98a5;font-size:14px;padding:0 2px;cursor:pointer}
+#coach .cBar{height:3px;background:#2a3440;border-radius:2px;overflow:hidden;margin:4px 0 6px}
 #coach .cBar i{display:block;height:100%;background:#4cc9f0;width:0}
-#coach #cNext{font-size:12px;color:#8b98a5;min-height:16px}
-#coach .cBtns{display:flex;gap:6px;margin-top:4px}
-#coach .cBtns button{flex:1;padding:4px 0;font-size:14px}
-body.coaching #hud,body.coaching .hint{display:none}
+#coach .cRow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#coach #cName{font-weight:600;font-size:14px}
+#coach #cCount{font-size:28px;font-weight:700;color:#4cc9f0;font-variant-numeric:tabular-nums;white-space:nowrap}
+#coach #cNext{font-size:12px;color:#8b98a5;min-height:15px;margin-top:2px}
+#coach .cBtns{display:flex;gap:6px;margin-top:6px}
+#coach .cBtns button{flex:1;padding:7px 0;font-size:13px}
+#coach .cBtns button.main{flex:1.4;background:var(--accent);color:#0f1419;font-weight:600;border-color:var(--accent)}
 #coach.rest #cCount{color:#ffd23f}
+#coach.paused #cCount{opacity:.45}
+body.coaching #hud,body.coaching .hint{display:none}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .hud{position:absolute;top:8px;left:8px;z-index:2;background:rgba(15,20,25,.86);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;pointer-events:none;max-width:70%;line-height:1.45}
 .hud b{font-size:14px;color:var(--accent)}
@@ -82,11 +85,11 @@ ol.how{margin:4px 0 6px 18px;padding:0}ol.how li{margin:3px 0;color:#c9d3dc}
   <div id="loading">載入 3D 模型中…</div>
   <div class="hint">拖動旋轉・雙指縮放</div>
   <div id="coach" hidden>
-    <div class="cTop"><span id="cStep"></span><span id="cSide"></span></div>
-    <div class="cMid" style="justify-content:space-between"><span id="cName"></span><span><span id="cCount"></span> <span id="cUnit"></span></span></div>
+    <div class="cHead"><span id="cStep"></span><button id="cSnd" title="聲">🔈</button><button id="cExit" title="結束">✕</button></div>
     <div class="cBar"><i id="cFill"></i></div>
+    <div class="cRow"><span id="cName"></span><span id="cCount"></span></div>
     <div id="cNext"></div>
-    <div class="cBtns"><button id="cPrev">⏮</button><button id="cPause">⏸</button><button id="cSkip">⏭</button><button id="cSnd">🔈</button><button id="cExit">✕</button></div>
+    <div class="cBtns"><button id="cA"></button><button id="cB" class="main"></button><button id="cC"></button></div>
   </div>
 </div>
 
@@ -98,6 +101,17 @@ ol.how{margin:4px 0 6px 18px;padding:0}ol.how li{margin:3px 0;color:#c9d3dc}
   </div>
   <div class="seg" id="views" style="grid-template-columns:repeat(5,1fr)">
     <button data-v="side" class="on">側面</button><button data-v="diag">斜</button><button data-v="front">正面</button><button data-v="back">後面</button><button data-v="top">上面</button>
+  </div>
+
+  <div class="card" id="coachStart">
+    <div class="row" style="justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+      <b>▶ 跟練模式</b>
+      <span class="row" style="gap:6px"><select id="cSport"><option value="ski">雙板</option><option value="sb">單板</option></select>
+      <select id="cWeek"><option value="1">第 1–2 週</option><option value="3">第 3–4 週</option><option value="5">第 5 週</option><option value="6">第 6 週</option></select>
+      <select id="cRounds"><option value="1">1 輪</option><option value="2" selected>2 輪</option><option value="3">3 輪</option></select></span>
+    </div>
+    <div class="row" style="justify-content:space-between;align-items:center;margin-top:6px"><span class="note" id="cEst"></span><button id="cGo" style="padding:8px 16px">▶ 開始</button></div>
+    <p class="note" style="margin:4px 0 0">3D 用真實節奏示範，你跟住做。份量跟 6 週計劃：第 1–2 週唔跳，第 6 週減半、停跳。</p>
   </div>
 
   <div class="card">
@@ -117,6 +131,7 @@ ol.how{margin:4px 0 6px 18px;padding:0}ol.how li{margin:3px 0;color:#c9d3dc}
       <tr><td>3–4 週</td><td>單腳肌力＋落地控制優先</td></tr>
       <tr><td>1–2 週</td><td>只做低強度肌力同動作控制</td></tr>
       <tr><td>唔夠 1 週</td><td>唔好突然開始高強度；瞓夠重要過臨急抱佛腳</td></tr></table>
+      <p><button data-coachgo="ski" style="padding:8px 12px">▶ 用跟練模式做（雙板）</button></p>
       <p><b>下星期就去：一週版</b></p>
       <p>目的係令身體記得動作，唔係練肌力。做 2 次，最後一次至少喺滑雪前 2 日；每次 15–20 分鐘，全部低強度，唔好練到肌肉酸痛（DOMS）先上雪。</p>
       <table><tr><th>動作</th><th>份量</th></tr>
@@ -130,14 +145,7 @@ ol.how{margin:4px 0 6px 18px;padding:0}ol.how li{margin:3px 0;color:#c9d3dc}
   </div>
   <div class="card" id="sbHome">
     <details><summary>🏂 單板在家訓練（唔使器械）</summary>
-      <div id="coachStart" style="background:#0f1620;border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0">
-        <b>▶ 跟住做（3D 帶住你逐個動作數）</b>
-        <div class="seg" id="cWeek" style="grid-template-columns:repeat(4,1fr);margin-top:6px"><button data-cw="1" class="on">第 1–2 週</button><button data-cw="3">第 3–4 週</button><button data-cw="5">第 5 週</button><button data-cw="6">第 6 週</button></div>
-        <div class="seg" id="cRounds" style="grid-template-columns:repeat(3,1fr);margin-top:6px"><button data-cr="1">1 輪</button><button data-cr="2" class="on">2 輪</button><button data-cr="3">3 輪</button></div>
-        <p class="note" id="cEst" style="margin:6px 0"></p>
-        <button id="cGo" style="width:100%;padding:10px;font-size:15px">▶ 開始</button>
-        <p class="note" style="margin:6px 0 0">3D 用真實節奏做，跟住佢一齊做，計數會自動跳。每個動作之間有 15 秒準備，每輪之間休息 2 分鐘。第 1–2 週唔跳；第 6 週份量減半、停跳。</p>
-      </div>
+      <p><button data-coachgo="sb" style="padding:8px 12px">▶ 用跟練模式做呢個計劃</button></p>
       <p>出發前 6–8 週開始，每週 2–3 次，同有氧日（跑步、單車、游水約 30 分鐘）交替。先熱身 5–10 分鐘；下面由上到下做一輪，休息 2 分鐘，再做 1–2 輪。㩒動作名就會喺上面 3D 示範。</p>
       <table><tr><th>部分</th><th>動作</th><th>份量</th></tr>
       <tr><td>熱身</td><td class="gobtn"><button data-go="wu_squat">徒手深蹲</button><button data-go="hip_9090">90/90 髖轉</button><button data-go="knee_wall">膝頭掂牆</button></td><td>5–10 分鐘</td></tr>
@@ -1681,85 +1689,90 @@ function renderMuscles(s){
   }).join('');
 }
 
-/* ================= follow-along player for the snowboard home plan ================= */
-const SB_PLAN = [
-  ['熱身', [{id:'wu_squat', n:10}, {id:'hip_9090', n:6, lab:'左右各 {n} 下'}, {id:'knee_wall', n:10, sides:2}]],
-  ['騎乘姿勢肌力', [{id:'reverse_lunge', n:8, sides:2, w:[1]}, {id:'bss', n:8, sides:2, w:[3, 5, 6]}, {id:'lateral_lunge', n:6, sides:2}]],
-  ['腳踝・換 edge', [{id:'sb_toe_heel', n:15}, {id:'tib_raise', n:15}, {id:'soleus_raise', n:12}]],
-  ['爆發同落地', [{id:'drop_land', n:5, w:[3, 5]}, {id:'sb_180', n:5, lab:'正反各 {n} 下', w:[3]}, {id:'sb_180', n:10, lab:'正反各 {n} 下', w:[5]}, {id:'ski_skater_hop', n:5, lab:'左右各 {n} 下', w:[5]}]],
-  ['核心', [{id:'hollow_hold', secs:30}, {id:'plank', secs:30}, {id:'side_plank', secs:20, sides:2}]],
-  ['後鏈', [{id:'sl_bridge', n:8, sides:2}, {id:'nordic_curl', n:3, w:[3, 5]}]],
-  ['平衡', [{id:'ski_sl_stand', secs:30, sides:2}]]];
-let coach = null, cWeek = 1, cRounds = 2, cSound = true, audio = null, wake = null;
+/* ================= follow-along mode (ski / snowboard home plans) ================= */
+const PLANS = {
+  sb: [
+    ['熱身', [{id:'wu_squat', n:10}, {id:'hip_9090', n:6, lab:'左右各 {n} 下'}, {id:'knee_wall', n:10, sides:2}]],
+    ['騎乘姿勢肌力', [{id:'reverse_lunge', n:8, sides:2, w:[1]}, {id:'bss', n:8, sides:2, w:[3, 5, 6]}, {id:'lateral_lunge', n:6, sides:2}]],
+    ['腳踝・換 edge', [{id:'sb_toe_heel', n:15}, {id:'tib_raise', n:15}, {id:'soleus_raise', n:12}]],
+    ['爆發同落地', [{id:'drop_land', n:5, w:[3, 5]}, {id:'sb_180', n:5, lab:'正反各 {n} 下', w:[3]}, {id:'sb_180', n:10, lab:'正反各 {n} 下', w:[5]}, {id:'ski_skater_hop', n:5, lab:'左右各 {n} 下', w:[5]}]],
+    ['核心', [{id:'hollow_hold', secs:30}, {id:'plank', secs:30}, {id:'side_plank', secs:20, sides:2}]],
+    ['後鏈', [{id:'sl_bridge', n:8, sides:2}, {id:'nordic_curl', n:3, w:[3, 5]}]],
+    ['平衡', [{id:'ski_sl_stand', secs:30, sides:2}]]],
+  ski: [
+    ['熱身', [{id:'wu_squat', n:10}, {id:'hip_9090', n:6, lab:'左右各 {n} 下'}, {id:'knee_wall', n:10, sides:2}]],
+    ['單腳肌力', [{id:'reverse_lunge', n:8, sides:2, w:[1]}, {id:'bss', n:8, sides:2, w:[3, 5, 6]}, {id:'lateral_lunge', n:6, sides:2}, {id:'sl_rdl', n:8, sides:2}, {id:'ski_sl_squat', n:5, sides:2, w:[5]}]],
+    ['腳踝', [{id:'tib_raise', n:15}, {id:'soleus_raise', n:12}]],
+    ['跳躍落地', [{id:'drop_land', n:5, w:[3, 5]}, {id:'ski_skater_hop', n:5, lab:'左右各 {n} 下', w:[3, 5]}]],
+    ['核心・旋轉', [{id:'dead_bug', n:8, lab:'左右各 {n} 下'}, {id:'side_plank', secs:20, sides:2}, {id:'copenhagen', secs:20, sides:2, w:[3, 5]}]],
+    ['後鏈', [{id:'sl_bridge', n:8, sides:2}, {id:'nordic_curl', n:3, w:[3, 5]}]],
+    ['平衡', [{id:'ski_sl_stand', secs:30, sides:2}]]]};
+let coach = null, cSound = true, audio = null, wake = null;
 const durOf = id => buildTimeline(MOVES[id]).dur;
-function coachSteps(week, rounds){
+const cOpt = () => ({sport: $('cSport').value, week: +$('cWeek').value, rounds: +$('cRounds').value});
+function coachSteps({sport, week, rounds}){
   const items = [];
-  SB_PLAN.forEach(([sec, list]) => list.forEach(it => {
+  PLANS[sport].forEach(([sec, list]) => list.forEach(it => {
     if (it.w && !it.w.includes(week)) return;
     const n = it.n ? (week === 6 ? Math.ceil(it.n/2) : it.n) : 0;
-    for (let sd = 0; sd < (it.sides || 1); sd++) items.push({id:it.id, sec, n, secs:it.secs || 0, lab:it.lab, side:it.sides ? (sd ? '另一邊' : '第一邊') : ''});
+    for (let sd = 0; sd < (it.sides || 1); sd++) items.push({id:it.id, sec, n, secs:it.secs || 0, lab:it.lab, side:it.sides ? (sd ? '換另一邊' : '第一邊') : ''});
   }));
   const q = [];
   for (let r = 0; r < rounds; r++){
-    items.forEach((it, i) => {
-      q.push({kind:'prep', secs:15, id:it.id, round:r, nextIt:it});
-      q.push(Object.assign({kind:it.secs ? 'hold' : 'rep', round:r}, it));
-    });
-    if (r < rounds - 1) q.push({kind:'rest', secs:120, id:items[0].id, round:r, nextIt:items[0]});
+    items.forEach(it => { q.push({kind:'prep', secs:10, id:it.id, round:r, it}); q.push(Object.assign({kind:it.secs ? 'hold' : 'rep', round:r}, it)); });
+    if (r < rounds - 1) q.push({kind:'rest', secs:120, id:items[0].id, round:r, it:items[0]});
   }
   return q;
 }
 function coachEstimate(){
-  const q = coachSteps(cWeek, cRounds);
+  const q = coachSteps(cOpt());
   const sec = q.reduce((a, st) => a + (st.kind === 'rep' ? st.n*durOf(st.id) : st.secs), 0);
-  $('cEst').textContent = '大約 {m} 分鐘・{k} 個動作'.replace('{m}', Math.round(sec/60)).replace('{k}', q.filter(x => x.kind === 'rep' || x.kind === 'hold').length);
+  $('cEst').textContent = '大約 {m} 分鐘・{k} 個動作'.replace('{m}', Math.round(sec/60)).replace('{k}', q.filter(x => x.kind === 'rep' || x.kind === 'hold').length/cOpt().rounds);
 }
 function beep(f, ms, n = 1){
-  if (!cSound) return;
+  if (!cSound || !f) return;
   try { audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     for (let i = 0; i < n; i++){ const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i*(ms/1000 + .08);
       o.frequency.value = f; g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + ms/1000); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + ms/1000); } } catch(e){}
 }
+const isWork = st => st.kind === 'rep' || st.kind === 'hold';
 function coachEnter(i){
   if (!coach) return;
   if (i >= coach.q.length){ coachEnd(true); return; }
-  coach.i = Math.max(0, i); coach.el = 0; coach.done = 0;
+  coach.i = Math.max(0, i); coach.el = 0; coach.done = 0; coach.paused = false;
   const st = coach.q[coach.i];
   setMove(st.id);
-  playing = st.kind === 'rep' || st.kind === 'hold'; $('play').textContent = playing ? '⏸ 暫停' : '▶ 播放';
-  coach.paused = false; $('cPause').textContent = '⏸';
-  $('coach').classList.toggle('rest', st.kind === 'prep' || st.kind === 'rest');
-  if (st.kind === 'rep' || st.kind === 'hold') beep(660, 140, 2); else beep(440, 200);
+  playing = isWork(st); $('play').textContent = playing ? '⏸ 暫停' : '▶ 播放';
+  if (isWork(st)) beep(660, 140, 2); else beep(440, 200);
   coachDraw();
 }
+const mm = s => Math.floor(s/60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const shortName = id => MOVES[id].name.split(' ')[0];
+const itemTxt = it => it.secs ? '撐 {n} 秒'.replace('{n}', it.secs) : (it.lab || '{n} 下').replace('{n}', it.n);
 function coachDraw(){
-  const st = coach.q[coach.i], name = MOVES[st.id].name.split(' ')[0];
-  const nMoves = coach.q.filter(x => x.kind === 'rep' || x.kind === 'hold'), idx = coach.q.slice(0, coach.i + 1).filter(x => x.kind === 'rep' || x.kind === 'hold').length;
-  $('cStep').textContent = '第 {r}／{R} 輪・{a}／{b}'.replace('{r}', st.round + 1).replace('{R}', cRounds).replace('{a}', Math.max(1, idx)).replace('{b}', nMoves.length);
-  $('cSide').textContent = st.side || '';
-  const mm = s => Math.floor(s/60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-  let frac = 0;
+  const st = coach.q[coach.i], works = coach.q.filter(isWork), idx = coach.q.slice(0, coach.i + 1).filter(isWork).length + (isWork(st) ? 0 : 1);
+  $('cStep').textContent = '第 {r}／{R} 輪・動作 {a}／{b}'.replace('{r}', st.round + 1).replace('{R}', coach.rounds).replace('{a}', Math.min(idx, works.length)).replace('{b}', works.length);
+  $('cFill').style.width = (100*coach.i/coach.q.length).toFixed(1) + '%';
+  $('coach').classList.toggle('rest', !isWork(st));
+  $('coach').classList.toggle('paused', !!coach.paused);
+  const it = st.it || st, side = it.side ? '（' + it.side + '）' : '';
   if (st.kind === 'rep'){
-    $('cName').textContent = st.sec + '・' + name;
+    $('cName').textContent = shortName(st.id) + side;
     $('cCount').textContent = Math.min(coach.done, st.n) + ' / ' + st.n;
-    $('cUnit').textContent = (st.lab || '{n} 下').replace('{n}', st.n);
-    frac = coach.done/st.n;
-    $('cNext').textContent = MOVES[st.id].tempoTxt.split('；')[0];
+    $('cNext').textContent = coach.paused ? '已暫停' : itemTxt(st) + '・' + MOVES[st.id].tempoTxt.split('；')[0];
   } else if (st.kind === 'hold'){
-    $('cName').textContent = st.sec + '・' + name;
+    $('cName').textContent = shortName(st.id) + side;
     $('cCount').textContent = mm(Math.max(0, st.secs - coach.el));
-    $('cUnit').textContent = '撐 {n} 秒'.replace('{n}', st.secs);
-    frac = coach.el/st.secs;
-    $('cNext').textContent = '正常呼吸，質素跌就停';
+    $('cNext').textContent = coach.paused ? '已暫停' : '撐住，正常呼吸；質素跌就停';
   } else {
-    $('cName').textContent = st.kind === 'rest' ? '休息' : '準備';
+    $('cName').textContent = (st.kind === 'rest' ? '休息・下一個：' : '準備：') + shortName(it.id) + side;
     $('cCount').textContent = mm(Math.max(0, st.secs - coach.el));
-    $('cUnit').textContent = '';
-    frac = coach.el/st.secs;
-    const nx = st.nextIt;
-    $('cNext').textContent = '下一個：{n}'.replace('{n}', MOVES[nx.id].name.split(' ')[0] + (nx.side ? '（' + nx.side + '）' : '') + '・' + (nx.secs ? '撐 {n} 秒'.replace('{n}', nx.secs) : (nx.lab || '{n} 下').replace('{n}', nx.n)));
+    $('cNext').textContent = coach.paused ? '已暫停' : itemTxt(it);
   }
-  $('cFill').style.width = (Math.min(1, frac)*100).toFixed(1) + '%';
+  // context buttons: get-ready -> [+15 s] [start now] [skip move]; working -> [back] [pause] [done]
+  const [A, B, C] = ['cA', 'cB', 'cC'].map($);
+  if (isWork(st)){ A.textContent = '‹ 返轉頭'; B.textContent = coach.paused ? '▶ 繼續' : '⏸ 暫停'; C.textContent = '做完 ›'; }
+  else { A.textContent = '＋15 秒'; B.textContent = coach.paused ? '▶ 繼續' : '▶ 即刻開始'; C.textContent = '跳過呢個'; }
 }
 function coachTick(dt){
   if (!coach || coach.paused) return;
@@ -1770,35 +1783,42 @@ function coachTick(dt){
     if (d > coach.done){ coach.done = d; beep(880, 70); }
     if (coach.done >= st.n){ coachEnter(coach.i + 1); return; }
   } else {
-    if (st.kind === 'hold' && (!playing || curId !== st.id)) return;
+    if (st.kind === 'hold' && curId !== st.id) return;
     const before = Math.ceil(st.secs - coach.el); coach.el += dt; const after = Math.ceil(st.secs - coach.el);
     if (after !== before && after <= 3 && after > 0) beep(st.kind === 'hold' ? 660 : 520, 80);
     if (coach.el >= st.secs){ coachEnter(coach.i + 1); return; }
   }
   coachDraw();
 }
+function coachPause(on){ coach.paused = on; if (isWork(coach.q[coach.i])){ playing = !on; $('play').textContent = playing ? '⏸ 暫停' : '▶ 播放'; } coachDraw(); }
 function coachEnd(finished){
   coach = null; $('coach').hidden = true; document.body.classList.remove('coaching');
   try { wake && wake.release(); } catch(e){} wake = null;
-  if (finished){ beep(880, 160, 3); alertDone(); }
+  if (finished){ beep(880, 160, 3); $('hud').textContent = '✅ 完成！記得拉筋同飲水。'; }
 }
-function alertDone(){ $('hud').textContent = '✅ 完成！記得拉筋同飲水。'; }
-$('cGo').onclick = async () => {
-  beep(0, 1);   // unlock audio on the tap
-  coach = {q: coachSteps(cWeek, cRounds), i:0}; document.body.classList.add('coaching');
-  $('coach').hidden = false;
+async function coachStart(){
+  beep(0, 1);
+  const o = cOpt();
+  coach = {q: coachSteps(o), i:0, rounds:o.rounds};
+  $('coach').hidden = false; document.body.classList.add('coaching');
   try { wake = navigator.wakeLock ? await navigator.wakeLock.request('screen') : null; } catch(e){ wake = null; }
   coachEnter(0); scrollTo({top:0, behavior:'smooth'});
-};
-$('cPause').onclick = () => { if (!coach) return; coach.paused = !coach.paused; const st = coach.q[coach.i];
-  if (st.kind === 'rep' || st.kind === 'hold'){ playing = !coach.paused; $('play').textContent = playing ? '⏸ 暫停' : '▶ 播放'; }
-  $('cPause').textContent = coach.paused ? '▶' : '⏸'; };
-$('cSkip').onclick = () => coach && coachEnter(coach.i + 1);
-$('cPrev').onclick = () => { if (!coach) return; let i = coach.i - 1; while (i > 0 && !['rep', 'hold'].includes(coach.q[i].kind)) i--; coachEnter(Math.max(0, i)); };
+}
+$('cGo').onclick = coachStart;
+$('cA').onclick = () => { if (!coach) return; const st = coach.q[coach.i];
+  if (isWork(st)){   // back: restart this move if under way, otherwise go to the previous move
+    if (coach.done > 0 || coach.el > 3) coachEnter(coach.i);
+    else { let i = coach.i - 1; while (i > 0 && !isWork(coach.q[i])) i--; coachEnter(Math.max(0, i)); }
+  } else { st.secs += 15; coachDraw(); } };
+$('cB').onclick = () => { if (!coach) return; const st = coach.q[coach.i];
+  if (coach.paused) coachPause(false); else if (isWork(st)) coachPause(true); else coachEnter(coach.i + 1); };
+$('cC').onclick = () => { if (!coach) return; const st = coach.q[coach.i];
+  if (isWork(st)) coachEnter(coach.i + 1);                   // done: next get-ready
+  else { let i = coach.i + 1; while (i < coach.q.length && coach.q[i].kind !== 'prep') i++; coachEnter(i); } };   // skip this move entirely
 $('cExit').onclick = () => coachEnd(false);
 $('cSnd').onclick = () => { cSound = !cSound; $('cSnd').textContent = cSound ? '🔈' : '🔇'; };
-document.querySelectorAll('[data-cw]').forEach(b => b.onclick = () => { cWeek = +b.dataset.cw; document.querySelectorAll('[data-cw]').forEach(x => x.classList.toggle('on', x === b)); if (cWeek === 6){ cRounds = 1; document.querySelectorAll('[data-cr]').forEach(x => x.classList.toggle('on', x.dataset.cr === '1')); } coachEstimate(); });
-document.querySelectorAll('[data-cr]').forEach(b => b.onclick = () => { cRounds = +b.dataset.cr; document.querySelectorAll('[data-cr]').forEach(x => x.classList.toggle('on', x === b)); coachEstimate(); });
+['cSport', 'cWeek', 'cRounds'].forEach(id => $(id).onchange = () => { if (id === 'cWeek' && $('cWeek').value === '6') $('cRounds').value = '1'; coachEstimate(); });
+document.querySelectorAll('[data-coachgo]').forEach(b => b.onclick = () => { $('cSport').value = b.dataset.coachgo; coachEstimate(); $('coachStart').scrollIntoView({behavior:'smooth', block:'center'}); });
 coachEstimate();
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { setMove(b.dataset.go); scrollTo({top:0, behavior:'smooth'}); });
 function setMove(id){
