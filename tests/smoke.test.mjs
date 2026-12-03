@@ -71,6 +71,10 @@ async function coachPage(b, url, name) {
     check(`${name} tab ${t}`, vis.join() === t, vis.join());
   }
   await pg.click('[data-mode="detail"]');
+  if (await pg.$('#liftCard')) {   // ski only: lift drill stages open their level
+    await pg.click('[data-tab="learn"]'); await pg.click('#liftCard [data-lv="lift"]'); await pg.waitForTimeout(200);
+    check(name + ' lift drill stages', await pg.evaluate(() => document.querySelector('[data-l].on')?.dataset.l) === 'lift', 'lift not selected');
+  }
   await pick(pg, 'carve'); await pg.waitForTimeout(600);
   { // joint panel: every view shows numbers; tapping cycles the views and comes back
     const titles = [];
@@ -111,6 +115,12 @@ async function coachPage(b, url, name) {
     const st = await pg.evaluate(() => [document.querySelector('[data-l].on')?.dataset.l, document.querySelector('[data-st].on')?.dataset.st]);
     check(name + ' cue buttons', st[0] === 'trav' && st[1] === 'back', st.join());
     await pg.click('[data-tab="watch"]'); await pg.click('[data-st="ok"]'); await pick(pg, 'carve'); await pg.click('[data-tab="why"]');
+  }
+  if (await pg.$('[data-geo]')) {   // ski only: three-joint card opens the back-seat comparison; joint panel shows less ankle flex
+    await pg.click('[data-geo]'); await pg.waitForTimeout(400);
+    const on = await pg.evaluate(() => [document.body.classList.contains('cmp'), document.querySelector('[data-st].on')?.dataset.st]);
+    check(name + ' three-joint compare', on[0] && on[1] === 'back', on.join());
+    await pg.click('#cmpBtn'); await pg.click('[data-tab="watch"]'); await pg.click('[data-st="ok"]'); await pick(pg, 'carve'); await pg.click('[data-tab="why"]');
   }
   if (await pg.$('#feeTbl')) {   // ski only: entry-fee calculator goes up a tier as lean grows
     const tierAt = async lean => { await pg.fill('#feeL', String(lean)); await pg.dispatchEvent('#feeL', 'input'); return (await pg.$eval('#feeTbl a', a => a.getAttribute('href'))) + '|' + (await pg.innerText('#feeTbl')); };
