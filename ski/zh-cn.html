@@ -166,8 +166,8 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
   <section data-pane="watch">
   <div class="card" id="tsCard">
     <h2>📈 随时间变化（一个循环）</h2>
-    <canvas id="tsChart" style="width:100%;height:250px;display:block;border-radius:8px;touch-action:manipulation;cursor:pointer"></canvas>
-    <p class="note">点图就跳到那一刻，3D 和其他图会一起动。灰色直线 = 换刃（edge 归零）。Edge 和倾斜之间的空隙 = 角差（示意：Edge 减倾斜，不是解剖学关节角度）；CoM 曲线过 0 = 重心横越双板。</p>
+    <canvas id="tsChart" style="width:100%;height:310px;display:block;border-radius:8px;touch-action:manipulation;cursor:pointer"></canvas>
+    <p class="note">点图就跳到那一刻，3D 和其他图会一起动。灰色直线 = 换刃（edge 归零）。Edge 和倾斜之间的空隙 = 角差（示意：Edge 减倾斜，不是解剖学关节角度）；CoM 曲线过 0 = 重心横越双板。胫骨 = 脚踝前屈减雪鞋前倾（假设 15°；雪鞋约 11–20°，没有统一标准），低于 0 的红色区 = 胫骨离开鞋舌。这条线是播放时记录的，播完一个循环才完整。</p>
   </div>
   <div class="row">
     <span class="label">跳到</span>
@@ -628,7 +628,7 @@ function buildMap(c){
   const lg = document.getElementById('mapLegend');
   if (lg) lg.innerHTML = mapPh.map((ph, i) => `<span><span class="sw" style="background:${PHC[i % PHC.length]}"></span>${mapName(ph)}</span>`).join('')
     + `<span><span class="sw" style="background:#7f93a8"></span>${mapTrackName()}</span>`;
-  buildPred(); renderPhases(); renderExps();
+  shinBuf = new Array(241).fill(null); buildPred(); renderPhases(); renderExps();
   const inf = document.getElementById('mapInfo');
   const pd = document.getElementById('predInfo');
   if (pd) pd.textContent = mapPred && predR ? '白虚线 = 每个弯的控制段，用 sidecut 公式 R ≈ 板 R × cos(edge) 预测的纯 carve 路线。控制段平均半径：仿真 {a} m，预测 {p} m（差 {q}%）；段尾最远差 {d} m。差得越远，雪板越不是沿 sidecut 切出来：仿真小于预测 = 靠扭板转（skid）；仿真大于预测 = 雪板没有完全咬住、向外滑。模型本身是简化，纯 carve 也会差一点。'.replace('{a}', predR.act.toFixed(1)).replace('{p}', predR.pred.toFixed(1)).replace('{q}', Math.round(100*(predR.act - predR.pred)/predR.pred)).replace('{d}', predDev.toFixed(1)) : '';
@@ -706,6 +706,8 @@ function drawMap(p){
 
 /* ---------- science layer: time series, predicted sidecut path, turn phases, experiments ---------- */
 let mapPred = null, predDev = 0, predR = null;
+const BOOT_LEAN = 15;   // assumed boot cuff forward lean (boots differ, roughly 11–20°)
+let shinBuf = new Array(241).fill(null);
 // prediction per turn: from the start of the control phase (|edge| ≥ 60% of the turn's max), keep turning with the sidecut radius R ≈ R_sidecut × cos(edge)
 function buildPred(){
   mapPred = null; predDev = 0; predR = null;
@@ -751,8 +753,9 @@ function drawTS(p){
   const rows = [
     {t:'Edge／倾斜（°）', ser:[['lean', '#ffd23f', '倾倒'], ['e', '#ff4d6d', 'Edge']], sym:true},
     {t:'CoM 相对双脚（cm）', ser:[['lat100', '#4cc9f0', 'CoM']], sym:true},
-    {t:'左脚压力（%）', ser:[['shL100', '#3ddc84', '左脚']], lo:0, hi:100, mid:50}];
-  mapS.forEach(m => { m.lat100 = m.lat*100; m.shL100 = m.shL*100; });
+    {t:'左脚压力（%）', ser:[['shL100', '#3ddc84', '左脚']], lo:0, hi:100, mid:50},
+    {t:'胫骨贴鞋舌（示意，°）', ser:[['shin', '#c084fc', '胫骨']], lo:-15, hi:25, shin:true}];
+  mapS.forEach((m, i) => { m.lat100 = m.lat*100; m.shL100 = m.shL*100; m.shin = shinBuf[i]; });
   const rh = (h - 18)/rows.length;
   const cr = crossings();
   rows.forEach((r, k) => {
@@ -771,7 +774,13 @@ function drawTS(p){
       mapS.forEach((m, i) => i ? g.lineTo(X(i), Y(m.e)) : g.moveTo(X(i), Y(m.e)));
       for (let i = n; i >= 0; i--) g.lineTo(X(i), Y(mapS[i].lean)); g.closePath(); g.fill();
     }
-    r.ser.forEach(([key, col]) => { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); mapS.forEach((m, i) => i ? g.lineTo(X(i), Y(m[key])) : g.moveTo(X(i), Y(m[key]))); g.stroke(); });
+    if (r.shin){   // red where the shin has left the tongue (below 0); gaps until that part of the cycle has played
+      g.fillStyle = 'rgba(255,77,109,.35)';
+      mapS.forEach((m, i) => { if (m.shin !== null && m.shin < 0 && i < n) g.fillRect(X(i), Y(0), X(i + 1) - X(i) + .5, Y(Math.max(lo, m.shin)) - Y(0)); });
+      if (!mapS.some(m => m.shin !== null)){ g.fillStyle = '#8b98a5'; g.textAlign = 'center'; g.fillText('播放一个循环就会画出来', (L + w - Rp)/2, (y0 + y1)/2 + 4); }
+    }
+    r.ser.forEach(([key, col]) => { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); let pen = false;
+      let lastI = -99; mapS.forEach((m, i) => { const v = m[key]; if (v === null || v === undefined) return; if (i - lastI > 12) pen = false; pen ? g.lineTo(X(i), Y(clamp(v, lo, hi))) : g.moveTo(X(i), Y(clamp(v, lo, hi))); pen = true; lastI = i; }); g.stroke(); });
     g.strokeStyle = 'rgba(200,210,220,.45)'; g.lineWidth = 1; cr.forEach(i => { g.beginPath(); g.moveTo(X(i), y0); g.lineTo(X(i), y1); g.stroke(); });
   });
   g.fillStyle = '#8b98a5'; g.font = '10px sans-serif'; g.textAlign = 'left'; g.fillText('0 s', L, h - 4);
@@ -1768,6 +1777,7 @@ function applyPose(p){
     placeCuff(skiL.cuff, o.ankleL, o.kneeL, new V(0,0,1).applyQuaternion(J.qSkiL));
     { const S = p.sg > 0 ? 'L' : 'R', a = ankleAngles(o['ankle'+S], o['knee'+S], J['qSki'+S], p.inner);
       ankleText = `外脚脚踝：背屈 ${a.flex.toFixed(0)}°・侧倾 ${a.lat.toFixed(0)}°（往弯内为正）`;
+      shinBuf[Math.round((((p.s % 1) + 1) % 1)*240)] = a.flex - BOOT_LEAN;   // shin-to-tongue proxy, filled as the cycle plays
       { // outer-leg joints in three views: side (ski's own plane), back (plane across the run, relative to the snow), top
         const q0 = J['qSki'+S], up0 = new V(0,1,0).applyQuaternion(q0), fw0 = new V(0,0,1).applyQuaternion(q0);
         const O = S === 'L' ? 'R' : 'L';
