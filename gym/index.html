@@ -107,11 +107,12 @@ ol.how{margin:4px 0 6px 18px;padding:0}ol.how li{margin:3px 0;color:#c9d3dc}
     <div class="row" style="justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
       <b>▶ 跟練模式</b>
       <span class="row" style="gap:6px"><select id="cSport"><option value="ski">雙板</option><option value="sb">單板</option></select>
+      <select id="cGear"><option value="none">徒手</option><option value="band">彈力帶</option></select>
       <select id="cWeek"><option value="1">第 1–2 週</option><option value="3">第 3–4 週</option><option value="5">第 5 週</option><option value="6">第 6 週</option></select>
       <select id="cRounds"><option value="1">1 輪</option><option value="2" selected>2 輪</option><option value="3">3 輪</option></select></span>
     </div>
     <div class="row" style="justify-content:space-between;align-items:center;margin-top:6px"><span class="note" id="cEst"></span><button id="cGo" style="padding:8px 16px">▶ 開始</button></div>
-    <p class="note" style="margin:4px 0 0">3D 用真實節奏示範，你跟住做。份量跟 6 週計劃：第 1–2 週唔跳，第 6 週減半、停跳。</p>
+    <p class="note" style="margin:4px 0 0">3D 用真實節奏示範，你跟住做。份量跟 6 週計劃：第 1–2 週唔跳，第 6 週減半、停跳。彈力帶版要一條迷你彈力帶（圈形，套膝頭）同一條長彈力帶（綁門柄或者柱）。</p>
   </div>
 
   <div class="card">
@@ -483,6 +484,7 @@ pallof_press: {cat:'core', grip:true, name:'抗旋轉推舉 Pallof Press', view:
   do:'雙手推直後停 1–2 秒，對抗想扭轉你身體嘅力，核心收緊、身體保持正面', dont:'身體被拉到轉向、腰扭動借力', stop:'下背或肩膀痛', gear:'用具：cable 機或者彈力帶（cable 喺你右邊）',
   mis:[{name:'身體被拉到轉向', why:'cable 將你扭向佢嗰邊，核心冇抗住。推出去之前先收緊肚，胸口對正前面。', d:{twist:-18}, mark:'trunk', mus:{obliques:-1}},
        {name:'腰扭動借力', why:'用腰扭嚟推，唔係抗旋轉。盆骨對正前面，只係手郁。', d:{hipYaw:-14, twist:-6}, mark:'pelvis', mus:{obliques:-1, core:-1}}],
+  note:'冇器械可以用彈力帶：綁喺門柄、柱或者床腳，同胸口一樣高。',
   ski:'下身轉、上身唔轉＝上下身分離所需嘅核心能力。',
   sb:'抗旋轉令你唔會用上身甩轉塊板，轉彎更穩定。'},
 pallof_sl: {cat:'core', grip:true, name:'單腳抗旋轉推舉 Pallof Press（單腳）', view:'front', props:['cable'], tempoD:{up:1, hold:2, down:1.5, rest:.5}, tempoTxt:'推出去 1 秒、停 1–2 秒、慢慢收返；企唔穩就改返雙腳。',
@@ -796,6 +798,24 @@ nordic_curl: {cat:'str', name:'北歐挺 Nordic Hamstring Curl', view:'side', pr
        {name:'跌落去冇控制', why:'冇離心控制等於冇練到。只傾到自己頂得住嘅角度，之後用手接。', d:{fast:true}, mark:null}],
   ski:'大腿後側將小腿向後拉，分擔前十字韌帶嘅工作；跌倒或者坐後時尤其重要。',
   sb:'落地同 heelside 屈膝時，大腿後側同股四頭肌一齊穩定膝頭。'},
+band_squat: {cat:'str', name:'彈力帶深蹲 Mini-Band Squat', view:'front', props:['kneeBand'], startB:true, tempoD:{up:1.4, hold:.6, down:2.2, rest:.4}, tempoTxt:'落 2 秒、起 1.5 秒，膝頭全程向外頂住條帶；3 組 × 10 下。',
+  A: P({sup:'feet', anchor:'both', t:40, leg:{th:[92,14], sh:[-30,14]}, arm:{ar:[85,8], fa:[88,6]}}),
+  B: P({sup:'feet', anchor:'both', t:5, leg:{th:[3,10], sh:[-2,10]}, arm:{ar:[80,8], fa:[85,6]}}),
+  mus:{quads:[3], glutes:[3], abductors:[2,'iso'], adductors:[1], core:[1,'iso']},
+  do:'迷你彈力帶套喺膝頭附近（上面或者下面少少都得）。腳與肩同寬，蹲落去時膝頭向外頂住條帶，膝頭對準腳尖，再企返起身', dont:'膝頭俾條帶拉入去（內塌）、腳踭離地', stop:'膝頭痛就停', gear:'用具：迷你彈力帶（圈形）',
+  note:'條帶將膝頭向內拉，你要用臀部外側頂返出去，等於喺蹲嘅時候練防止膝頭內塌，即係前十字韌帶最常見嘅受傷姿勢。',
+  mis:[{name:'膝頭被拉入去', why:'臀中肌頂唔住條帶，膝頭內塌。換鬆啲嘅帶，或者蹲淺啲。', d:{kneeIn:16}, mark:'knee', mus:{abductors:-1}}],
+  ski:'外腳加壓時膝頭唔好向內跌；同一個控制。',
+  sb:'落地同 heelside 坐低時膝頭穩定。'},
+band_bridge: {cat:'str', name:'彈力帶臀橋 Mini-Band Glute Bridge', view:'front', props:['mat', 'kneeBand'], tempoD:{up:1, hold:1.5, down:2, rest:.5}, tempoTxt:'頂上去 1 秒、膝頭向外撐住停 1–2 秒、慢慢放低 2 秒；3 組 × 10 下。',
+  A: P({sup:'floor', psi:90, leg:{th:[50,12], sh:[-62,12], ft:0}, arm:{ar:[0,14], fa:[0,14]}}),
+  B: P({sup:'floor', psi:90, t:-30, pt:-6, leg:{th:[20,14], sh:[-75,14], ft:0}, arm:{ar:[0,14], fa:[0,14]}}),
+  mus:{glutes:[3], abductors:[2,'iso'], hams:[2], core:[1,'iso'], erec:[1,'iso']},
+  do:'迷你彈力帶套喺膝頭附近，仰臥屈膝。膝頭向外撐住條帶，用臀部將髖頂高，頂部停 1–2 秒，再慢慢放低', dont:'膝頭被條帶拉埋一齊、用腰拱起', stop:'腰痛或者大腿後側抽筋就停', gear:'用具：迷你彈力帶＋墊',
+  mis:[{name:'膝頭被拉埋', why:'臀部外側冇出力。膝頭保持同腳掌同一闊度。', d:{kneeIn:14}, mark:'knee', mus:{abductors:-1}},
+       {name:'用腰拱起', why:'頂得太高，下背代替臀部。頂到肩膊到膝一直線就夠。', d:{archBack:16}, mark:'pelvis', mus:{glutes:-1, erec:2}}],
+  ski:'臀部同大腿後側一齊撐膝頭，加埋外展肌控制膝頭唔內塌。',
+  sb:'heelside 推髖向前要靠臀部；膝頭穩定同落地有關。'},
 sb_balance: {cat:'ski', name:'平衡板單板站姿 Balance Board (Snowboard)', view:'front', props:['bboard'], tempoTxt:'每個方向 2–3 秒；30–45 秒 × 3 組，前腳左右都做一次。',
   seq:[{p:P({sup:'feet', anchor:'both', step:.13, t:30, ty:18, leg:{th:[38,13], sh:[-20,13]}, arm:{ar:[15,38], fa:[25,30]}}), d:1.2, ph:'iso', say:'側身企，望過前膊頭，板保持平'},
        {p:P({sup:'feet', anchor:'both', step:.13, t:38, ty:18, leg:{th:[58,13], sh:[-34,13]}, arm:{ar:[25,38], fa:[35,30]}}), d:1.2, ph:'ecc', say:'細細蹲低，板唔好掂地'},
@@ -848,8 +868,8 @@ ski_sl_squat: {cat:'ski', name:'單腿蹲落凳 Single-Leg Squat to Bench', view
   sb:'前腳或後腳單獨承重（例如落葉飄、單腳推行）時控制屈膝。'}
 };
 const CATS = [['beg','🟢 新手'], ['mid','🟡 中級'], ['adv','🔴 高級']];
-const GROUPS = {"beg": [["熱身・活動度", ["wu_squat", "wu_bridge", "wu_band", "wu_catcow", "knee_wall", "hip_9090", "wu_hip_circle"]], ["器械", ["leg_press", "leg_curl", "chest_press", "lat_pulldown", "seated_row", "shoulder_press", "hip_abduction", "hip_adduction", "calf_raise"]], ["雙腳肌力", ["soleus_raise", "tib_raise", "crab_walk"]], ["單腳入門", ["reverse_lunge", "sl_bridge"]], ["平衡", ["ski_stance", "ski_sl_stand", "ankle_edge"]], ["核心・旋轉", ["plank", "dead_bug", "lying_rot", "pallof_press", "hollow_hold"]], ["單板", ["sb_toe_heel"]]], "mid": [["雙腳肌力", ["spanish_squat", "lateral_lunge"]], ["單腳肌力", ["bss", "step_down", "sl_rdl", "ski_stance_sl"]], ["大腿後側", ["bridge_walk", "ball_curl"]], ["平衡", ["wall_hip_in", "door_lean", "sb_balance"]], ["核心・旋轉", ["side_plank", "pallof_sl", "ski_counter_rot"]], ["跳躍落地", ["drop_land"]]], "adv": [["單腳肌力", ["ski_sl_squat"]], ["大腿前後", ["reverse_nordic", "nordic_curl"]], ["核心・旋轉", ["copenhagen"]], ["跳躍落地", ["ski_skater_hop", "skater_bound", "sb_180"]]]};
-const ACL = new Set(["nordic_curl", "sl_bridge", "crab_walk", "bss", "step_down", "sl_rdl", "lateral_lunge", "bridge_walk", "ball_curl", "leg_curl", "drop_land", "ski_skater_hop", "ski_sl_squat"]);
+const GROUPS = {"beg": [["熱身・活動度", ["wu_squat", "wu_bridge", "wu_band", "wu_catcow", "knee_wall", "hip_9090", "wu_hip_circle"]], ["器械", ["leg_press", "leg_curl", "chest_press", "lat_pulldown", "seated_row", "shoulder_press", "hip_abduction", "hip_adduction", "calf_raise"]], ["雙腳肌力", ["soleus_raise", "tib_raise", "crab_walk"]], ["單腳入門", ["reverse_lunge", "sl_bridge"]], ["彈力帶", ["band_squat", "band_bridge"]], ["平衡", ["ski_stance", "ski_sl_stand", "ankle_edge"]], ["核心・旋轉", ["plank", "dead_bug", "lying_rot", "pallof_press", "hollow_hold"]], ["單板", ["sb_toe_heel"]]], "mid": [["雙腳肌力", ["spanish_squat", "lateral_lunge"]], ["單腳肌力", ["bss", "step_down", "sl_rdl", "ski_stance_sl"]], ["大腿後側", ["bridge_walk", "ball_curl"]], ["平衡", ["wall_hip_in", "door_lean", "sb_balance"]], ["核心・旋轉", ["side_plank", "pallof_sl", "ski_counter_rot"]], ["跳躍落地", ["drop_land"]]], "adv": [["單腳肌力", ["ski_sl_squat"]], ["大腿前後", ["reverse_nordic", "nordic_curl"]], ["核心・旋轉", ["copenhagen"]], ["跳躍落地", ["ski_skater_hop", "skater_bound", "sb_180"]]]};
+const ACL = new Set(["band_squat", "band_bridge", "nordic_curl", "sl_bridge", "crab_walk", "bss", "step_down", "sl_rdl", "lateral_lunge", "bridge_walk", "ball_curl", "leg_curl", "drop_land", "ski_skater_hop", "ski_sl_squat"]);
 const TIER_OF = {}; Object.entries(GROUPS).forEach(([t, gs]) => gs.forEach(([, ks]) => ks.forEach(k => TIER_OF[k] = t)));
 
 /* ================= renderer / scene ================= */
@@ -1707,9 +1727,26 @@ const PLANS = {
     ['核心・旋轉', [{id:'dead_bug', n:8, lab:'左右各 {n} 下'}, {id:'side_plank', secs:20, sides:2}, {id:'copenhagen', secs:20, sides:2, w:[3, 5]}]],
     ['後鏈', [{id:'sl_bridge', n:8, sides:2}, {id:'nordic_curl', n:3, w:[3, 5]}]],
     ['平衡', [{id:'ski_sl_stand', secs:30, sides:2}]]]};
+// band versions: same structure, with band moves added where a band helps
+PLANS.ski_band = [
+  ['熱身', [{id:'wu_squat', n:10}, {id:'wu_band', n:10}, {id:'hip_9090', n:6, lab:'左右各 {n} 下'}, {id:'knee_wall', n:10, sides:2}]],
+  ['單腳肌力', [{id:'band_squat', n:10}, {id:'crab_walk', n:5, lab:'左右各 {n} 個來回'}, {id:'reverse_lunge', n:8, sides:2, w:[1]}, {id:'bss', n:8, sides:2, w:[3, 5, 6]}, {id:'spanish_squat', secs:45, w:[3, 5, 6]}, {id:'sl_rdl', n:8, sides:2}]],
+  ['腳踝', [{id:'tib_raise', n:15}, {id:'soleus_raise', n:12}]],
+  ['跳躍落地', [{id:'drop_land', n:5, w:[3, 5]}, {id:'ski_skater_hop', n:5, lab:'左右各 {n} 下', w:[3, 5]}]],
+  ['核心・旋轉', [{id:'pallof_press', n:8, sides:2}, {id:'side_plank', secs:20, sides:2}]],
+  ['後鏈', [{id:'band_bridge', n:10}, {id:'nordic_curl', n:3, w:[3, 5]}]],
+  ['平衡', [{id:'ski_sl_stand', secs:30, sides:2}]]];
+PLANS.sb_band = [
+  ['熱身', [{id:'wu_squat', n:10}, {id:'wu_band', n:10}, {id:'hip_9090', n:6, lab:'左右各 {n} 下'}, {id:'knee_wall', n:10, sides:2}]],
+  ['騎乘姿勢肌力', [{id:'band_squat', n:10}, {id:'crab_walk', n:5, lab:'左右各 {n} 個來回'}, {id:'reverse_lunge', n:8, sides:2, w:[1]}, {id:'bss', n:8, sides:2, w:[3, 5, 6]}, {id:'spanish_squat', secs:45, w:[3, 5, 6]}]],
+  ['腳踝・換 edge', [{id:'sb_toe_heel', n:15}, {id:'tib_raise', n:15}, {id:'soleus_raise', n:12}]],
+  ['爆發同落地', [{id:'drop_land', n:5, w:[3, 5]}, {id:'sb_180', n:5, lab:'正反各 {n} 下', w:[3]}, {id:'sb_180', n:10, lab:'正反各 {n} 下', w:[5]}]],
+  ['核心・旋轉', [{id:'pallof_press', n:8, sides:2}, {id:'hollow_hold', secs:30}]],
+  ['後鏈', [{id:'band_bridge', n:10}, {id:'nordic_curl', n:3, w:[3, 5]}]],
+  ['平衡', [{id:'ski_sl_stand', secs:30, sides:2}]]];
 let coach = null, cSound = true, audio = null, wake = null;
 const durOf = id => buildTimeline(MOVES[id]).dur;
-const cOpt = () => ({sport: $('cSport').value, week: +$('cWeek').value, rounds: +$('cRounds').value});
+const cOpt = () => ({sport: $('cSport').value + ($('cGear').value === 'band' ? '_band' : ''), week: +$('cWeek').value, rounds: +$('cRounds').value});
 function coachSteps({sport, week, rounds}){
   const items = [];
   PLANS[sport].forEach(([sec, list]) => list.forEach(it => {
@@ -1817,7 +1854,7 @@ $('cC').onclick = () => { if (!coach) return; const st = coach.q[coach.i];
   else { let i = coach.i + 1; while (i < coach.q.length && coach.q[i].kind !== 'prep') i++; coachEnter(i); } };   // skip this move entirely
 $('cExit').onclick = () => coachEnd(false);
 $('cSnd').onclick = () => { cSound = !cSound; $('cSnd').textContent = cSound ? '🔈' : '🔇'; };
-['cSport', 'cWeek', 'cRounds'].forEach(id => $(id).onchange = () => { if (id === 'cWeek' && $('cWeek').value === '6') $('cRounds').value = '1'; coachEstimate(); });
+['cSport', 'cGear', 'cWeek', 'cRounds'].forEach(id => $(id).onchange = () => { if (id === 'cWeek' && $('cWeek').value === '6') $('cRounds').value = '1'; coachEstimate(); });
 document.querySelectorAll('[data-coachgo]').forEach(b => b.onclick = () => { $('cSport').value = b.dataset.coachgo; coachEstimate(); $('coachStart').scrollIntoView({behavior:'smooth', block:'center'}); });
 coachEstimate();
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { setMove(b.dataset.go); scrollTo({top:0, behavior:'smooth'}); });

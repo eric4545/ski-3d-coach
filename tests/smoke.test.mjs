@@ -221,6 +221,13 @@ try {
     const ok = await pg.evaluate(id => { document.querySelector(`[data-go="${id}"]`).click(); return !!document.querySelector(`[data-m="${id}"].on`); }, id);
     check('gym plan button ' + id, ok, 'move not selected');
   }
+  { // band version changes the plan
+    await pg.selectOption('#cSport', 'ski'); await pg.selectOption('#cWeek', '3'); await pg.selectOption('#cGear', 'band');
+    const e1 = await pg.innerText('#cEst'); await pg.click('#cGo'); await pg.waitForTimeout(200);
+    const names = []; for (let i = 0; i < 6; i++) { names.push(await pg.innerText('#cName')); await pg.click('#cC'); await pg.waitForTimeout(100); }
+    await pg.click('#cExit'); await pg.selectOption('#cGear', 'none');
+    check('gym coach band plan', /\d/.test(e1) && names.some(n => n.includes('彈力帶')), names.join(' | '));
+  }
   for (const sport of ['ski', 'sb']) { // follow-along mode: get-ready -> start now -> counter -> done -> next get-ready -> exit
     await pg.selectOption('#cSport', sport); await pg.selectOption('#cWeek', '3'); await pg.selectOption('#cRounds', '1');
     check(`gym coach ${sport} estimate`, /\d+/.test(await pg.innerText('#cEst')), await pg.innerText('#cEst'));
