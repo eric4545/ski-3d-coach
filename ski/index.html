@@ -37,6 +37,8 @@ button.primary{background:var(--accent);color:#0f1419;border-color:var(--accent)
 input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
 .card h2{font-size:15px;margin:0 0 6px}
+.grp{font-size:13px;color:var(--accent);margin:16px 2px 0;font-weight:600}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::after{content:"＋";margin-left:auto;color:var(--accent)}details.fold[open]>summary::after{content:"－"}details.fold>summary h3{margin:0!important;font-size:14px}details.fold[open]>summary{margin-bottom:6px}#moveCard td:first-child{min-width:4.5em}
 #path ol{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:6px}
 #path li button{width:100%;text-align:left;display:flex;gap:8px;align-items:flex-start;white-space:normal;line-height:1.35}
 #path li button b{min-width:22px}#path li button small{display:block;color:#9fb0bf;font-weight:normal}
@@ -254,32 +256,32 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
   </div>
   </section>
   <section data-pane="why">
-  <div class="card" id="phaseCard">
-    <h3 style="margin:0 0 6px">✂️ 轉彎分三段：用物理定義，逐段量</h3>
-    <p class="note" style="margin:0 0 6px">數字由而家呢個級數嘅模型計出嚟（示意，唔係實測）。換級數、速度或者站位，數字會跟住變。</p>
-    <table id="phaseTbl"></table>
-    <p class="note" style="margin-top:6px">診斷：症狀出現喺邊段，病因未必喺同一段。例如每個彎都喺彎尾 skid（板尾掃出去），病因多數喺入彎：換彎起身嗰下脛骨離開鞋舌，板頭冇咗壓力，板頭漂移，到彎尾板尾就掃出去。所以先返去檢查入彎嗰下脛骨仲貼唔貼住。</p>
-  </div>
-  <div class="card" id="expCard">
-    <h3 style="margin:0 0 6px">🧪 單一變量實驗：先預測，再拉，再對答案</h3>
-    <div id="exp1"></div>
-    <div id="exp2" style="margin-top:12px"></div>
-    <p class="note">簡化：平地、穩定轉彎、唔計坡度同雪阻力。傾斜 tanθ = v²/(gR)；carving 半徑 R ≈ 板 R × cos(edge)。</p>
-  </div>
-  <div class="card" id="feeCard">
-    <h3 style="margin:0 0 6px">🎟 Carving 入場費計算器：雪俾外腳幾大力，要練到邊</h3>
-    <div class="slider"><span>體重</span><input type="range" id="feeW" min="35" max="120" step="1" value="70"><output id="feeWo"></output></div>
-    <div class="slider"><span>身體傾斜</span><input type="range" id="feeL" min="10" max="65" step="1" value="45"><output id="feeLo"></output></div>
-    <div class="slider"><span>雪道坡度</span><input type="range" id="feeS" min="0" max="35" step="1" value="15"><output id="feeSo"></output></div>
-    <div class="slider"><span>外腳佔</span><input type="range" id="feeO" min="60" max="100" step="5" value="85"><output id="feeOo"></output></div>
-    <div class="row" style="margin:6px 0"><button id="feeUse">用而家 3D 嘅傾斜同坡度</button></div>
-    <table id="feeTbl"></table>
-    <p class="note">點計：穩定轉彎時，雪推返嘅總力 ≈ 體重 × cos(坡度) ÷ cos(傾斜)，傾斜係相對雪面。過咗 fall line 之後，地心吸力沿坡嘅分量會加落去，所以彎尾會重啲（表入面「彎尾最多」）。外腳負荷 = 總力 × 外腳佔幾多。</p>
-    <p class="note">實測參考：用壓力鞋墊量，一般滑雪外腳最高大約 1.2 倍體重；但鞋墊會低估，低估幾多（21–54%）視乎彎嘅階段、水平同坡度，所以真實數值會高啲，冇一個準確換算。</p>
-    <p class="note">⚠️ 健身門檻係由力學推出嚟嘅估算，唔係研究實證。肌肉要出幾多力仲睇條力線離膝頭幾遠：外腳企得直、骨頭疊好就慳力；坐後或者屈得太深，同一個彎嘅負擔可以大幾倍。</p>
-  </div>
-  <div class="card" id="c4Card">
-    <h3 style="margin:0 0 6px">🎚 Carving 四個量：傾斜、關節角度、Edge、壓力</h3>
+  <p class="note" style="margin:4px 2px 0">㩒標題打開。建議由「🧭 基本」開始讀。</p>
+  <h2 class="grp">🧭 基本：力由邊度嚟</h2>
+  <details class="card fold" id="loopCard"><summary><h3 style="margin:0 0 6px">🔁 第一原理：一個閉環，冇主動被動</h3></summary>
+    <div id="lpRows" style="display:grid;gap:6px;font-size:13px;line-height:1.5"></div>
+    <p class="note" id="lpWhy" style="margin:8px 0 4px;font-size:13px;color:var(--text)"></p>
+    <p class="note">簡化：當成成個人沿住板嘅路線行。轉彎要嘅向心力，腳生唔出，只可以嚟自雪：F·Δt = Δp。人只係俾輸入（傾、壓、扭），塊板嘅 sidecut 決定弧線，雪推返嘅力改變動量，身體再對位去承受呢股力，而身體位置又變成下一個輸入。3D 入面：<b style="color:#22c3ee">青 = p 動量</b>、<b style="color:#22c55e">綠 = Δp（¼ 秒）</b>、<b style="color:#ff8a3d">橙 = 物理要求嘅雪力</b>、<b style="color:#a855f7">紫 = 身體排列</b>；橙紫重疊 = 平衡。</p>
+  </details>
+  <details class="card fold" id="moveCard"><summary><h3 style="margin:0 0 6px">🔩 真正郁嘅係邊度：重心、扭，定係髖？</h3></summary>
+    <p style="margin:0 0 6px">肌肉拉骨係身體入面嘅力，會互相抵銷，改唔到你條路線。改到路線嘅只有身體外面嘅力：重力、風阻同雪推返嚟嘅力。向彎入面推你嘅，只有雪推 edge 嗰股。所以問題係：身體點樣控制雪點推你？</p>
+    <table>
+      <tr><th>你做嘅</th><th>物理上做咗乜</th><th>真正郁嘅關節</th></tr>
+      <tr><td>打側</td><td>Edge 角決定板跟 sidecut 轉幾急，半徑 ≈ R × cos(edge)</td><td>髖：大腿喺髖關節入面轉，加側擺（角差）。膝係鉸鏈，只係傳遞；腳踝喺鞋入面只郁到少少</td></tr>
+      <tr><td>屈伸加壓</td><td>板彎幾多、抓力幾大</td><td>髖、膝、踝一齊屈伸</td></tr>
+      <tr><td>轉板</td><td>抓力細嗰陣改板方向</td><td>大腿喺盆骨下面轉，上身唔跟</td></tr>
+      <tr><td>重心移位</td><td>令板換到刃；撐住傾斜：tan θ = v²/(g·r)</td><td>雙腳屈伸，改變身體同板嘅相對位置</td></tr>
+    </table>
+    <p style="margin:6px 0"><b>重心移位係咪最主要？</b>佢係開關：冇佢，板換唔到刃，傾斜亦撐唔住。但佢自己唔會令你轉，轉你嘅係雪推 edge。</p>
+    <table>
+      <tr><th>情況</th><th>扭上身會點</th></tr>
+      <tr><td>板咬實雪（彎中）</td><td>腳郁唔到，上身扭過去，下身就反方向頂返，條線唔變</td></tr>
+      <tr><td>板平、冇抓力（換刃、pivot、急停開頭）</td><td>上下身反方向轉：下身帶住板轉，板尾甩出去，即係打滑</td></tr>
+    </table>
+    <p class="note">所以「扭」唔係完全錯：短彎、pivot slip 都要轉板。不過郁嘅應該係大腿喺盆骨下面轉，上身做錨保持穩定，唔係用膊頭做摩打。</p>
+    <button data-mv="rot" style="margin-top:4px">⇆ 對照：上身扭板</button>
+  </details>
+  <details class="card fold" id="c4Card"><summary><h3 style="margin:0 0 6px">🎚 Carving 四個量：傾斜、關節角度、Edge、壓力</h3></summary>
     <p class="note" style="margin:0 0 6px;color:#ffb020!important">⚠️ 示意模型：參數之間冇動態耦合。改關節角度只會改姿勢同 edge；板彎、壓力、重心路線同 3D 路線都唔會重新計算。</p>
     <div class="row" style="align-items:center;gap:8px;font-size:13px"><span>關節角度（angulation）</span>
       <select id="anguSel"><option value="">模型預設</option><option value="0">0°（動畫示範：唔加關節角度）</option><option value="10">10°</option><option value="20">20°</option><option value="30">30°</option></select></div>
@@ -287,9 +289,8 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note">傾斜係成個身體相對轉彎嘅傾側，由速度同彎半徑決定（物理要求，唔係你揀）。關節角度（angulation）係身體各段之間嘅相對位置，特別係盆骨、上身同雙腳。關節角度可以幫你控制 edge 同壓力，但唔係簡單喺傾斜上面加一個角度。「0°」只係動畫示範，真人唔會冇關節角度。呢個選單只改 3D 姿勢同 edge，只影響連續轉彎嘅級數；3D 路線唔會跟住變，睇下面「理論 sidecut 半徑」嗰行就知彎會收細幾多。</p>
     <table id="c4R" style="margin-top:6px"></table>
     <p class="note">三個半徑來源唔同，模型冇將三者耦合，所以唔一致係正常：「理想平衡半徑」用 tan(傾斜) = v²/gR 反計；「理論 sidecut 半徑」假設塊板完全彎貼雪面、雪夠硬、冇 skid，初中級通常做唔到；「模擬路線半徑」係量度 3D 動畫路線。三個都唔係真實轉彎半徑嘅預測，真實雪上仲受雪況、板彎、滑移影響。</p>
-  </div>
-  <div class="card" id="eflCard">
-    <h3 style="margin:0 0 6px">🦵 Edge 點嚟？膝頭、髖同力線</h3>
+  </details>
+  <details class="card fold" id="eflCard"><summary><h3 style="margin:0 0 6px">🦵 Edge 點嚟？膝頭、髖同力線</h3></summary>
     <p class="note" id="eflOut" style="color:#22c55e!important;margin:0 0 6px"></p>
     <table>
       <tr><td style="white-space:nowrap">膝頭</td><td>膝頭係鉸鏈：主要只可以屈同伸，左右郁好少，腳伸直嗰陣幾乎郁唔到。所以「唔好用膝頭」意思係唔好硬將膝頭壓向內，唔係唔好屈膝；屈膝係必要嘅。</td></tr>
@@ -300,9 +301,9 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     </table>
     <p class="note">「🔬 詳細」模式右邊嘅關節小圖，㩒一下就轉視角：側面睇屈幾多；後面睇到小腿斜 ≈ Edge ＋ 腳踝側傾，膝頭冇側屈；上面睇到大腿向內轉，同上身對住邊個方向。</p>
     <p class="note">3D 入面：㩒「Edge 力線」，由外板內側 edge 沿住身體線拉一條線。🟢 綠 = 板底斜得夠；🟡 黃 = 啱啱好；🔴 紅 = 力線斜過板底，會打滑。簡化模型：當成力線就係雪推返嘅力，冇計板彎同雪況。正確 carving 係綠色；改做「0°」關節角度或者揀錯誤站位會變黃，即係冇餘地，少少變化就會打滑。</p>
-  </div>
-  <div class="card" id="geoCard">
-    <h3 style="margin:0 0 6px">📐 點解淨係屈膝會坐後</h3>
+  </details>
+  <h2 class="grp">🩺 錯誤點解會發生</h2>
+  <details class="card fold" id="geoCard"><summary><h3 style="margin:0 0 6px">📐 點解淨係屈膝會坐後</h3></summary>
     <p style="margin:0 0 6px">要企得穩，重心要喺腳掌中間上面。身體係三節：小腿、大腿、上身，靠腳踝、膝、髖三個關節連住。加壓（蹲低）嗰陣：</p>
     <table>
       <tr><th>點樣屈</th><th>結果</th></tr>
@@ -312,9 +313,8 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note">所以坐後通常係幾何結果，唔係膽量問題。實用提示：腳趾喺鞋入面微微勾起，脛骨自然貼住鞋舌；唔係鎖死腳踝，腳踝照樣可以屈伸吸震。第二個做法係「收腳」：將雙腳向後拉返入身底，效果一樣（重心相對腳掌向前），特別啱換彎起身嗰下用，因為脛骨最易喺嗰度離開鞋舌。</p>
     <p class="note">點睇：㩒下面個掣，3D 會並排顯示正確同坐後；揀「🔬 詳細」再睇右邊關節小圖（側面），坐後嗰邊腳踝前屈細咗、髖屈多咗。</p>
     <button data-geo="1" style="margin-top:4px">⇆ 對照：三關節一齊屈 vs 坐後</button>
-  </div>
-  <div class="card" id="parCard">
-    <h3 style="margin:0 0 6px">∥ 點解兩隻板會唔平行</h3>
+  </details>
+  <details class="card fold" id="parCard"><summary><h3 style="margin:0 0 6px">∥ 點解兩隻板會唔平行</h3></summary>
     <p style="margin:0 0 6px">每隻板都係一架獨立嘅車，佢點行只係睇三樣嘢：</p>
     <svg viewBox="0 0 300 118" style="width:100%;max-width:420px;display:block;margin:4px auto 6px" aria-label="板平放行直線、打側跟弧線轉、兩隻板唔同刃就分開">
       <g font-size="10" fill="#cfd8dc" text-anchor="middle">
@@ -345,9 +345,8 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
       <tr><td>V 開口向後（板尾分開）</td><td>外板圍住板頭被推轉咗方向，未打側已經指住彎入面；個人冇移過去，所以要靠打滑轉</td></tr>
     </table>
     <button data-par="split" style="margin-top:6px">⇆ 睇：內腳留舊刃</button> <button data-par="stemP">⇆ 睇：推板尾</button>
-  </div>
-  <div class="card" id="cueCard">
-    <h3 style="margin:0 0 6px">⚠️ 口令可能令你學錯：用之前先拆開</h3>
+  </details>
+  <details class="card fold" id="cueCard"><summary><h3 style="margin:0 0 6px">⚠️ 口令可能令你學錯：用之前先拆開</h3></summary>
     <p style="margin:0 0 6px">口令係將幾個物理量壓縮成一句姿勢。佢可以即刻見效，但你可能只係抄咗個形：做歪咗唔知、原因唔同都照用、換咗坡度速度就唔再啱。所以唔好亂用口令，用之前問四條問題：</p>
     <table>
       <tr><td>1</td><td>佢改咗邊個量？（edge、壓力、重心前後、旋轉）</td></tr>
@@ -371,9 +370,31 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note" style="margin-top:6px">治唔到嘅情況：如果震係因為坐後（板頭輕，edge 前半段咬唔入），要做嘅係腳踝前屈、脛骨壓住鞋舌，唔係上身動作。適用範圍：緩坡、慢速，需要嘅 edge 同壓力細；陡啲、快啲就要成套髖 angulation 加埋身體傾斜。</p>
     <p class="note">點用：當成 drill，俾新手即刻感受「咬住咗」嗰下，再分開練 edge、壓力同重心位置。</p>
     <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:4px"><button data-cue="trav">▶ 睇斜滑降</button><button data-cue="slip">▶ 睇橫滑</button><button data-cue="trav" data-cue-st="back">▶ 斜滑降＋坐後（治唔到嘅情況）</button></div>
-  </div>
-  <div class="card" id="flexCard">
-    <h3 style="margin:0 0 6px">🥾 雪鞋 Flex：雪鞋硬度點影響姿勢</h3>
+  </details>
+  <h2 class="grp">📏 量度同實驗</h2>
+  <details class="card fold" id="phaseCard"><summary><h3 style="margin:0 0 6px">✂️ 轉彎分三段：用物理定義，逐段量</h3></summary>
+    <p class="note" style="margin:0 0 6px">數字由而家呢個級數嘅模型計出嚟（示意，唔係實測）。換級數、速度或者站位，數字會跟住變。</p>
+    <table id="phaseTbl"></table>
+    <p class="note" style="margin-top:6px">診斷：症狀出現喺邊段，病因未必喺同一段。例如每個彎都喺彎尾 skid（板尾掃出去），病因多數喺入彎：換彎起身嗰下脛骨離開鞋舌，板頭冇咗壓力，板頭漂移，到彎尾板尾就掃出去。所以先返去檢查入彎嗰下脛骨仲貼唔貼住。</p>
+  </details>
+  <details class="card fold" id="expCard"><summary><h3 style="margin:0 0 6px">🧪 單一變量實驗：先預測，再拉，再對答案</h3></summary>
+    <div id="exp1"></div>
+    <div id="exp2" style="margin-top:12px"></div>
+    <p class="note">簡化：平地、穩定轉彎、唔計坡度同雪阻力。傾斜 tanθ = v²/(gR)；carving 半徑 R ≈ 板 R × cos(edge)。</p>
+  </details>
+  <details class="card fold" id="feeCard"><summary><h3 style="margin:0 0 6px">🎟 Carving 入場費計算器：雪俾外腳幾大力，要練到邊</h3></summary>
+    <div class="slider"><span>體重</span><input type="range" id="feeW" min="35" max="120" step="1" value="70"><output id="feeWo"></output></div>
+    <div class="slider"><span>身體傾斜</span><input type="range" id="feeL" min="10" max="65" step="1" value="45"><output id="feeLo"></output></div>
+    <div class="slider"><span>雪道坡度</span><input type="range" id="feeS" min="0" max="35" step="1" value="15"><output id="feeSo"></output></div>
+    <div class="slider"><span>外腳佔</span><input type="range" id="feeO" min="60" max="100" step="5" value="85"><output id="feeOo"></output></div>
+    <div class="row" style="margin:6px 0"><button id="feeUse">用而家 3D 嘅傾斜同坡度</button></div>
+    <table id="feeTbl"></table>
+    <p class="note">點計：穩定轉彎時，雪推返嘅總力 ≈ 體重 × cos(坡度) ÷ cos(傾斜)，傾斜係相對雪面。過咗 fall line 之後，地心吸力沿坡嘅分量會加落去，所以彎尾會重啲（表入面「彎尾最多」）。外腳負荷 = 總力 × 外腳佔幾多。</p>
+    <p class="note">實測參考：用壓力鞋墊量，一般滑雪外腳最高大約 1.2 倍體重；但鞋墊會低估，低估幾多（21–54%）視乎彎嘅階段、水平同坡度，所以真實數值會高啲，冇一個準確換算。</p>
+    <p class="note">⚠️ 健身門檻係由力學推出嚟嘅估算，唔係研究實證。肌肉要出幾多力仲睇條力線離膝頭幾遠：外腳企得直、骨頭疊好就慳力；坐後或者屈得太深，同一個彎嘅負擔可以大幾倍。</p>
+  </details>
+  <h2 class="grp">🥾 裝備</h2>
+  <details class="card fold" id="flexCard"><summary><h3 style="margin:0 0 6px">🥾 雪鞋 Flex：雪鞋硬度點影響姿勢</h3></summary>
     <p class="note" style="margin:0 0 6px;color:#ffb020!important">⚠️ 示意模型：只改 3D 姿勢同壓力分佈，唔改路線。真實效果仲要睇你腳踝活動度、體重、溫度同扣幾緊。</p>
     <div class="row" style="align-items:center;gap:8px;font-size:13px"><span>雪鞋 flex</span>
       <select id="flexSel"><option value="">啱你（預設）</option><option value="soft">太軟</option><option value="stiff">太硬</option></select></div>
@@ -393,13 +414,7 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
       <li>參考（Salomon 自己嘅範圍）：男 70–90 新手、90–120 有經驗、120–130 高手或者體重大；女 60–90、90–110、110–120。換咗牌子就唔可以直接比。</li>
       <li>自己檢查：著住鞋、扣好，向前屈膝。脛骨壓到鞋舌、鞋會郁、腳跟唔提起，就係壓得落；壓唔落而髖向後走，就係太硬或者扣太緊。</li>
     </ul></details>
-  </div>
-  <div class="card" id="loopCard">
-    <h3 style="margin:0 0 6px">🔁 第一原理：一個閉環，冇主動被動</h3>
-    <div id="lpRows" style="display:grid;gap:6px;font-size:13px;line-height:1.5"></div>
-    <p class="note" id="lpWhy" style="margin:8px 0 4px;font-size:13px;color:var(--text)"></p>
-    <p class="note">簡化：當成成個人沿住板嘅路線行。轉彎要嘅向心力，腳生唔出，只可以嚟自雪：F·Δt = Δp。人只係俾輸入（傾、壓、扭），塊板嘅 sidecut 決定弧線，雪推返嘅力改變動量，身體再對位去承受呢股力，而身體位置又變成下一個輸入。3D 入面：<b style="color:#22c3ee">青 = p 動量</b>、<b style="color:#22c55e">綠 = Δp（¼ 秒）</b>、<b style="color:#ff8a3d">橙 = 物理要求嘅雪力</b>、<b style="color:#a855f7">紫 = 身體排列</b>；橙紫重疊 = 平衡。</p>
-  </div>
+  </details>
   </section>
   <section data-pane="learn">
   <div class="card" id="liftCard">
@@ -2002,6 +2017,7 @@ document.getElementById('feeUse').onclick = () => {
   document.getElementById('feeL').value = Math.round(clamp(C.phiApex/D, 10, 65)); document.getElementById('feeS').value = Math.round(clamp(cfg.slope, 0, 35)); renderFee();
 };
 renderFee();
+document.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { setStance(b.dataset.mv); setCmp(true); scrollTo({top:0, behavior:'smooth'}); });
 document.querySelectorAll('[data-par]').forEach(b => b.onclick = () => { setLevel('mid'); setStance(b.dataset.par); setCmp(true); setView('top'); scrollTo({top:0, behavior:'smooth'}); });
 document.querySelectorAll('[data-geo]').forEach(b => b.onclick = () => { setStance('back'); setCmp(true); scrollTo({top:0, behavior:'smooth'}); });
 document.querySelectorAll('#liftCard [data-lv]').forEach(b => b.onclick = () => { setStance('ok'); setLevel(b.dataset.lv); scrollTo({top:0, behavior:'smooth'}); });

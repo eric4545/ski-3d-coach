@@ -44,6 +44,9 @@ async function openPage(b, url, { webgl = true } = {}) {
   }
   await pg.goto(url);
   await pg.waitForTimeout(webgl ? 3500 : 400);
+  const folds = await pg.evaluate(() => [...document.querySelectorAll('details.fold')].map(d => d.open));   // why-tab cards start folded; open them so later checks can click inside
+  if (folds.some(Boolean)) errs.push('fold open at load');
+  await pg.evaluate(() => document.querySelectorAll('details.fold').forEach(d => d.open = true));
   return { pg, errs };
 }
 const overflow = pg => pg.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -120,6 +123,12 @@ async function coachPage(b, url, name) {
     await pg.click('[data-geo]'); await pg.waitForTimeout(400);
     const on = await pg.evaluate(() => [document.body.classList.contains('cmp'), document.querySelector('[data-st].on')?.dataset.st]);
     check(name + ' three-joint compare', on[0] && on[1] === 'back', on.join());
+    await pg.click('#cmpBtn'); await pg.click('[data-tab="watch"]'); await pg.click('[data-st="ok"]'); await pick(pg, 'carve'); await pg.click('[data-tab="why"]');
+  }
+  if (await pg.$('[data-mv]')) {   // what-actually-moves card opens the upper-body-twist comparison
+    await pg.click('[data-mv]'); await pg.waitForTimeout(400);
+    const on = await pg.evaluate(() => [document.body.classList.contains('cmp'), document.querySelector('[data-st].on')?.dataset.st]);
+    check(name + ' what moves card', on[0] && on[1] === 'rot', on.join());
     await pg.click('#cmpBtn'); await pg.click('[data-tab="watch"]'); await pg.click('[data-st="ok"]'); await pick(pg, 'carve'); await pg.click('[data-tab="why"]');
   }
   if (await pg.$('[data-par]')) {   // ski only: non-parallel card opens each variant in compare; the stance button stays lit and the sub-toggle switches variant

@@ -37,6 +37,8 @@ button.primary{background:var(--accent);color:#0f1419;border-color:var(--accent)
 input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
 .card h2{font-size:15px;margin:0 0 6px}
+.grp{font-size:13px;color:var(--accent);margin:16px 2px 0;font-weight:600}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::after{content:"＋";margin-left:auto;color:var(--accent)}details.fold[open]>summary::after{content:"－"}details.fold>summary h3{margin:0!important;font-size:14px}details.fold[open]>summary{margin-bottom:6px}#moveCard td:first-child{min-width:4.5em}
 #path ol{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:6px}
 #path li button{width:100%;text-align:left;display:flex;gap:8px;align-items:flex-start;white-space:normal;line-height:1.35}
 #path li button b{min-width:22px}#path li button small{display:block;color:#9fb0bf;font-weight:normal}
@@ -254,32 +256,32 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
   </div>
   </section>
   <section data-pane="why">
-  <div class="card" id="phaseCard">
-    <h3 style="margin:0 0 6px">✂️ A turn in three phases: defined by physics, measured phase by phase</h3>
-    <p class="note" style="margin:0 0 6px">Numbers come from the model for the current level (schematic, not measured). Change level, speed or stance and they change too.</p>
-    <table id="phaseTbl"></table>
-    <p class="note" style="margin-top:6px">Diagnosis: the phase where a symptom shows isn’t necessarily where the cause is. If every turn ends in a skid (tails washing out), the cause is usually at the start: as you rise through the edge change the shin leaves the tongue, the tips lose pressure and drift, and by the end of the turn the tails wash out. So first check whether the shin is still on the tongue at the start of the turn.</p>
-  </div>
-  <div class="card" id="expCard">
-    <h3 style="margin:0 0 6px">🧪 One-variable experiments: predict, slide, check</h3>
-    <div id="exp1"></div>
-    <div id="exp2" style="margin-top:12px"></div>
-    <p class="note">Simplified: level ground, steady turn, no slope or snow drag. Lean tanθ = v²/(gR); carving radius R ≈ ski R × cos(edge).</p>
-  </div>
-  <div class="card" id="feeCard">
-    <h3 style="margin:0 0 6px">🎟 Carving entry fee: how hard the snow pushes your outside leg, and how strong to get</h3>
-    <div class="slider"><span>Body weight</span><input type="range" id="feeW" min="35" max="120" step="1" value="70"><output id="feeWo"></output></div>
-    <div class="slider"><span>Body lean</span><input type="range" id="feeL" min="10" max="65" step="1" value="45"><output id="feeLo"></output></div>
-    <div class="slider"><span>Slope</span><input type="range" id="feeS" min="0" max="35" step="1" value="15"><output id="feeSo"></output></div>
-    <div class="slider"><span>Outside leg share</span><input type="range" id="feeO" min="60" max="100" step="5" value="85"><output id="feeOo"></output></div>
-    <div class="row" style="margin:6px 0"><button id="feeUse">Use the current 3D lean and slope</button></div>
-    <table id="feeTbl"></table>
-    <p class="note">How it’s calculated: in a steady turn the snow’s total push ≈ body weight × cos(slope) ÷ cos(lean), with lean measured from the snow surface. After the fall line, the downhill pull of gravity adds on, so the end of the turn is heavier (“end of turn, max” in the table). Outside-leg load = total force × outside-leg share.</p>
-    <p class="note">Measured reference: pressure insoles show up to about 1.2 × body weight on the outside foot in normal skiing; but insoles under-read, by 21–54% depending on turn phase, level and slope, so the real value is higher and there’s no exact conversion.</p>
-    <p class="note">⚠️ The gym thresholds are estimates derived from the mechanics, not research-validated. How hard the muscles work also depends on how far the force line passes from the knee: a long, stacked outside leg saves effort; sitting back or bending too deep can multiply the load for the same turn.</p>
-  </div>
-  <div class="card" id="c4Card">
-    <h3 style="margin:0 0 6px">🎚 Four carving quantities: inclination, angulation, edge, pressure</h3>
+  <p class="note" style="margin:4px 2px 0">Tap a title to open it. Start with “🧭 Basics”.</p>
+  <h2 class="grp">🧭 Basics: where the force comes from</h2>
+  <details class="card fold" id="loopCard"><summary><h3 style="margin:0 0 6px">🔁 First principles: one closed loop, nobody in charge</h3></summary>
+    <div id="lpRows" style="display:grid;gap:6px;font-size:13px;line-height:1.5"></div>
+    <p class="note" id="lpWhy" style="margin:8px 0 4px;font-size:13px;color:var(--text)"></p>
+    <p class="note">Simplification: the whole body is treated as riding the board’s line. The centripetal force a turn needs can’t come from your legs — only from the snow: F·Δt = Δp. You only give inputs (tilt, pressure, twist); the sidecut sets the arc, the snow’s push changes your momentum, the body aligns to bear that force, and that body position becomes the next input. In 3D: <b style="color:#22c3ee">cyan = momentum p</b>、<b style="color:#22c55e">green = Δp (¼ s)</b>、<b style="color:#ff8a3d">orange = the snow force physics requires</b>、<b style="color:#a855f7">purple = body alignment</b>; orange on purple = balanced.</p>
+  </details>
+  <details class="card fold" id="moveCard"><summary><h3 style="margin:0 0 6px">🔩 What actually moves: centre of mass, twisting, or the hips?</h3></summary>
+    <p style="margin:0 0 6px">Muscles pulling on bones are internal forces: they cancel out and can’t change your path. Only external forces can: gravity, air drag and the snow pushing back. The only one pushing you into the turn is the snow pushing on the edge. So the real question is: how does your body control how the snow pushes you?</p>
+    <table>
+      <tr><th>What you do</th><th>What it does physically</th><th>Joints that actually move</th></tr>
+      <tr><td>Tip</td><td>Edge angle sets how tightly the ski follows its sidecut; radius ≈ R × cos(edge)</td><td>Hips: the thigh rotates in the hip socket and moves sideways (the angle gap). The knee is a hinge and only passes it on; the ankle moves only a little inside the boot</td></tr>
+      <tr><td>Flex and extend to load</td><td>How much the ski bends and how much it grips</td><td>Hips, knees and ankles flex and extend together</td></tr>
+      <tr><td>Steer</td><td>Changes the ski’s direction while grip is low</td><td>The thighs turn under the pelvis; the upper body doesn’t follow</td></tr>
+      <tr><td>Move the centre of mass</td><td>Lets the skis change edge; holds the lean: tan θ = v²/(g·r)</td><td>Flexing and extending the legs, changing where the body is relative to the skis</td></tr>
+    </table>
+    <p style="margin:6px 0"><b>Is moving the centre of mass the main thing? </b>It’s the switch: without it the skis can’t change edge and the lean can’t be held. But on its own it doesn’t turn you; the snow pushing on the edge does.</p>
+    <table>
+      <tr><th>Situation</th><th>What twisting the upper body does</th></tr>
+      <tr><td>Skis gripping (mid-turn)</td><td>The feet can’t move; turn the upper body and the lower body pushes back the other way, so the line doesn’t change</td></tr>
+      <tr><td>Skis flat with no grip (edge change, pivot, start of a hockey stop)</td><td>Upper and lower body turn opposite ways: the lower body swings the skis, the tails slide out, and you skid</td></tr>
+    </table>
+    <p class="note">So twisting isn’t all wrong: short turns and pivot slips need the skis steered. But what moves should be the thighs turning under the pelvis, with the upper body as a steady anchor, not the shoulders acting as the motor.</p>
+    <button data-mv="rot" style="margin-top:4px">⇆ Compare: twisting the skis with the upper body</button>
+  </details>
+  <details class="card fold" id="c4Card"><summary><h3 style="margin:0 0 6px">🎚 Four carving quantities: inclination, angulation, edge, pressure</h3></summary>
     <p class="note" style="margin:0 0 6px;color:#ffb020!important">⚠️ Illustrative model: parameters are not dynamically coupled. Changing angulation only changes the pose and edge angle; ski bend, pressure, the CoM path and the 3D path are not recalculated.</p>
     <div class="row" style="align-items:center;gap:8px;font-size:13px"><span>Angulation</span>
       <select id="anguSel"><option value="">Model default</option><option value="0">0° (animation demo: no angulation)</option><option value="10">10°</option><option value="20">20°</option><option value="30">30°</option></select></div>
@@ -287,9 +289,8 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note">Inclination is the whole body leaning relative to the turn, set by speed and turn radius (a physics requirement, not your choice). Angulation is the relative position of body segments, especially pelvis, upper body and legs. Angulation helps you control edge and pressure, but it is not simply an extra angle added on top of inclination. “0°” is only an animation demo; a real skier always has some angulation. This menu only changes the 3D pose and edge, and only affects the linked-turn levels; the 3D path does not change. See the “theoretical sidecut radius” row below for how much tighter the turn would get.</p>
     <table id="c4R" style="margin-top:6px"></table>
     <p class="note">The three radii come from different sources and the model doesn’t couple them, so it’s normal for them to disagree: the ’idealized balance radius’ is back-calculated from tan(inclination) = v²/gR; the ’theoretical sidecut radius’ assumes the ski bends fully onto firm snow with no skid, which beginners and intermediates usually can’t do; the ’simulated path radius’ is measured from the 3D animation. None of them predicts a real turn radius — real snow, ski flex and skidding all matter.</p>
-  </div>
-  <div class="card" id="eflCard">
-    <h3 style="margin:0 0 6px">🦵 Where does edge come from? Knees, hips and the force line</h3>
+  </details>
+  <details class="card fold" id="eflCard"><summary><h3 style="margin:0 0 6px">🦵 Where does edge come from? Knees, hips and the force line</h3></summary>
     <p class="note" id="eflOut" style="color:#22c55e!important;margin:0 0 6px"></p>
     <table>
       <tr><td style="white-space:nowrap">Knee</td><td>The knee is a hinge: it mainly bends and straightens, with very little side-to-side movement, almost none when the leg is straight. So “don’t use your knees” means don’t force the knee inward; it doesn’t mean don’t bend your knees. Bending them is essential.</td></tr>
@@ -300,9 +301,9 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     </table>
     <p class="note">In “🔬 Detail” mode, tap the joint panel on the right to switch views: side shows how much each joint bends; back shows shin tilt ≈ edge + ankle roll, with no sideways bend at the knee; top shows the thigh turned in and where the upper body faces.</p>
     <p class="note">In 3D: tap “Edge force line” to draw a line from the outer ski’s inside edge along the body line. 🟢 green = the base is tipped far enough; 🟡 yellow = just enough; 🔴 red = the line leans further than the base, so the ski skids. Simplified model: the line is treated as the snow’s push; ski bend and snow conditions are ignored. Correct carving shows green; setting angulation to “0°” or picking a mistake stance turns it yellow, meaning no margin: a small change and the ski skids.</p>
-  </div>
-  <div class="card" id="geoCard">
-    <h3 style="margin:0 0 6px">📐 Why bending only the knees puts you in the back seat</h3>
+  </details>
+  <h2 class="grp">🩺 Why mistakes happen</h2>
+  <details class="card fold" id="geoCard"><summary><h3 style="margin:0 0 6px">📐 Why bending only the knees puts you in the back seat</h3></summary>
     <p style="margin:0 0 6px">To stay balanced, the CoM has to stay over the middle of the foot. The body is three segments, shin, thigh and upper body, joined at the ankle, knee and hip. When you press (sink down):</p>
     <table>
       <tr><th>How you bend</th><th>Result</th></tr>
@@ -312,9 +313,8 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note">So the back seat is usually a result of geometry, not courage. Practical tip: lift your toes slightly inside the boot and the shin settles onto the tongue; the ankle isn’t locked, it still flexes and absorbs. A second option is to pull the feet back under you: same effect (CoM forward relative to the feet), and especially useful as you rise through the edge change, which is where the shin most often leaves the tongue.</p>
     <p class="note">How to see it: tap the button below and the 3D view shows right and back seat side by side; in “🔬 Detail”, the joint panel (side view) shows less ankle flex and more hip flex in the back-seat figure.</p>
     <button data-geo="1" style="margin-top:4px">⇆ Compare: all three joints vs back seat</button>
-  </div>
-  <div class="card" id="parCard">
-    <h3 style="margin:0 0 6px">∥ Why the skis stop being parallel</h3>
+  </details>
+  <details class="card fold" id="parCard"><summary><h3 style="margin:0 0 6px">∥ Why the skis stop being parallel</h3></summary>
     <p style="margin:0 0 6px">Each ski is its own vehicle. Where it goes depends on three things:</p>
     <svg viewBox="0 0 300 118" style="width:100%;max-width:420px;display:block;margin:4px auto 6px" aria-label="A flat ski runs straight, a tipped ski follows an arc, skis on different edges split apart">
       <g font-size="10" fill="#cfd8dc" text-anchor="middle">
@@ -345,9 +345,8 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
       <tr><td>V open at the back (tails apart)</td><td>The outside ski was pushed round its tip, so it points into the turn before it is even tipped; the body didn’t move over, so the turn has to come from skidding</td></tr>
     </table>
     <button data-par="split" style="margin-top:6px">⇆ Show: inside ski on old edge</button> <button data-par="stemP">⇆ Show: pushing the tail</button>
-  </div>
-  <div class="card" id="cueCard">
-    <h3 style="margin:0 0 6px">⚠️ Cues can teach you the wrong thing: break them down first</h3>
+  </details>
+  <details class="card fold" id="cueCard"><summary><h3 style="margin:0 0 6px">⚠️ Cues can teach you the wrong thing: break them down first</h3></summary>
     <p style="margin:0 0 6px">A cue compresses several physical quantities into one posture. It can work at once, but you may only be copying the shape: you don’t notice when it goes wrong, you use it when the cause is different, and it stops working on another slope or at another speed. So don’t use cues blindly; ask four questions first:</p>
     <table>
       <tr><td>1</td><td>Which quantity does it change? (edge, pressure, fore-aft CoM, rotation)</td></tr>
@@ -371,9 +370,31 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note" style="margin-top:6px">What it can’t fix: if the chatter comes from sitting back (light tips, the front half of the edge won’t bite), the fix is ankle flex with the shin pressing the tongue, not an upper-body move. Where it works: gentle slopes, low speed, small edge and pressure needs; steeper and faster needs full hip angulation plus body lean.</p>
     <p class="note">How to use it: as a drill so a beginner feels the moment the edge bites, then train edge, pressure and CoM position separately.</p>
     <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:4px"><button data-cue="trav">▶ Watch traverse</button><button data-cue="slip">▶ Watch side slip</button><button data-cue="trav" data-cue-st="back">▶ Traverse + back seat (what it can’t fix)</button></div>
-  </div>
-  <div class="card" id="flexCard">
-    <h3 style="margin:0 0 6px">🥾 Boot flex: how boot stiffness changes your stance</h3>
+  </details>
+  <h2 class="grp">📏 Measurements and experiments</h2>
+  <details class="card fold" id="phaseCard"><summary><h3 style="margin:0 0 6px">✂️ A turn in three phases: defined by physics, measured phase by phase</h3></summary>
+    <p class="note" style="margin:0 0 6px">Numbers come from the model for the current level (schematic, not measured). Change level, speed or stance and they change too.</p>
+    <table id="phaseTbl"></table>
+    <p class="note" style="margin-top:6px">Diagnosis: the phase where a symptom shows isn’t necessarily where the cause is. If every turn ends in a skid (tails washing out), the cause is usually at the start: as you rise through the edge change the shin leaves the tongue, the tips lose pressure and drift, and by the end of the turn the tails wash out. So first check whether the shin is still on the tongue at the start of the turn.</p>
+  </details>
+  <details class="card fold" id="expCard"><summary><h3 style="margin:0 0 6px">🧪 One-variable experiments: predict, slide, check</h3></summary>
+    <div id="exp1"></div>
+    <div id="exp2" style="margin-top:12px"></div>
+    <p class="note">Simplified: level ground, steady turn, no slope or snow drag. Lean tanθ = v²/(gR); carving radius R ≈ ski R × cos(edge).</p>
+  </details>
+  <details class="card fold" id="feeCard"><summary><h3 style="margin:0 0 6px">🎟 Carving entry fee: how hard the snow pushes your outside leg, and how strong to get</h3></summary>
+    <div class="slider"><span>Body weight</span><input type="range" id="feeW" min="35" max="120" step="1" value="70"><output id="feeWo"></output></div>
+    <div class="slider"><span>Body lean</span><input type="range" id="feeL" min="10" max="65" step="1" value="45"><output id="feeLo"></output></div>
+    <div class="slider"><span>Slope</span><input type="range" id="feeS" min="0" max="35" step="1" value="15"><output id="feeSo"></output></div>
+    <div class="slider"><span>Outside leg share</span><input type="range" id="feeO" min="60" max="100" step="5" value="85"><output id="feeOo"></output></div>
+    <div class="row" style="margin:6px 0"><button id="feeUse">Use the current 3D lean and slope</button></div>
+    <table id="feeTbl"></table>
+    <p class="note">How it’s calculated: in a steady turn the snow’s total push ≈ body weight × cos(slope) ÷ cos(lean), with lean measured from the snow surface. After the fall line, the downhill pull of gravity adds on, so the end of the turn is heavier (“end of turn, max” in the table). Outside-leg load = total force × outside-leg share.</p>
+    <p class="note">Measured reference: pressure insoles show up to about 1.2 × body weight on the outside foot in normal skiing; but insoles under-read, by 21–54% depending on turn phase, level and slope, so the real value is higher and there’s no exact conversion.</p>
+    <p class="note">⚠️ The gym thresholds are estimates derived from the mechanics, not research-validated. How hard the muscles work also depends on how far the force line passes from the knee: a long, stacked outside leg saves effort; sitting back or bending too deep can multiply the load for the same turn.</p>
+  </details>
+  <h2 class="grp">🥾 Equipment</h2>
+  <details class="card fold" id="flexCard"><summary><h3 style="margin:0 0 6px">🥾 Boot flex: how boot stiffness changes your stance</h3></summary>
     <p class="note" style="margin:0 0 6px;color:#ffb020!important">⚠️ Schematic model: only the 3D pose and pressure distribution change, not the path. Real effects also depend on your ankle mobility, body weight, temperature and how tight the buckles are.</p>
     <div class="row" style="align-items:center;gap:8px;font-size:13px"><span>Boot flex</span>
       <select id="flexSel"><option value="">Right for you (default)</option><option value="soft">Too soft</option><option value="stiff">Too stiff</option></select></div>
@@ -393,13 +414,7 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
       <li>Reference (Salomon’s own ranges): men 70–90 beginner, 90–120 experienced, 120–130 expert or heavier skier; women 60–90, 90–110, 110–120. Don’t compare directly across brands.</li>
       <li>Self-check: boots on and buckled, flex your knees forward. If your shin presses the tongue, the boot gives and your heel stays down, you can flex it; if it won’t give and your hips move back, it is too stiff or buckled too tight.</li>
     </ul></details>
-  </div>
-  <div class="card" id="loopCard">
-    <h3 style="margin:0 0 6px">🔁 First principles: one closed loop, nobody in charge</h3>
-    <div id="lpRows" style="display:grid;gap:6px;font-size:13px;line-height:1.5"></div>
-    <p class="note" id="lpWhy" style="margin:8px 0 4px;font-size:13px;color:var(--text)"></p>
-    <p class="note">Simplification: the whole body is treated as riding the board’s line. The centripetal force a turn needs can’t come from your legs — only from the snow: F·Δt = Δp. You only give inputs (tilt, pressure, twist); the sidecut sets the arc, the snow’s push changes your momentum, the body aligns to bear that force, and that body position becomes the next input. In 3D: <b style="color:#22c3ee">cyan = momentum p</b>、<b style="color:#22c55e">green = Δp (¼ s)</b>、<b style="color:#ff8a3d">orange = the snow force physics requires</b>、<b style="color:#a855f7">purple = body alignment</b>; orange on purple = balanced.</p>
-  </div>
+  </details>
   </section>
   <section data-pane="learn">
   <div class="card" id="liftCard">
@@ -2002,6 +2017,7 @@ document.getElementById('feeUse').onclick = () => {
   document.getElementById('feeL').value = Math.round(clamp(C.phiApex/D, 10, 65)); document.getElementById('feeS').value = Math.round(clamp(cfg.slope, 0, 35)); renderFee();
 };
 renderFee();
+document.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { setStance(b.dataset.mv); setCmp(true); scrollTo({top:0, behavior:'smooth'}); });
 document.querySelectorAll('[data-par]').forEach(b => b.onclick = () => { setLevel('mid'); setStance(b.dataset.par); setCmp(true); setView('top'); scrollTo({top:0, behavior:'smooth'}); });
 document.querySelectorAll('[data-geo]').forEach(b => b.onclick = () => { setStance('back'); setCmp(true); scrollTo({top:0, behavior:'smooth'}); });
 document.querySelectorAll('#liftCard [data-lv]').forEach(b => b.onclick = () => { setStance('ok'); setLevel(b.dataset.lv); scrollTo({top:0, behavior:'smooth'}); });

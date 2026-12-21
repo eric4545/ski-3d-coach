@@ -37,6 +37,8 @@ button.primary{background:var(--accent);color:#0f1419;border-color:var(--accent)
 input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
 .card h2{font-size:15px;margin:0 0 6px}
+.grp{font-size:13px;color:var(--accent);margin:16px 2px 0;font-weight:600}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::after{content:"＋";margin-left:auto;color:var(--accent)}details.fold[open]>summary::after{content:"－"}details.fold>summary h3{margin:0!important;font-size:14px}details.fold[open]>summary{margin-bottom:6px}#moveCard td:first-child{min-width:4.5em}
 #path ol{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:6px}
 #path li button{width:100%;text-align:left;display:flex;gap:8px;align-items:flex-start;white-space:normal;line-height:1.35}
 #path li button b{min-width:22px}#path li button small{display:block;color:#9fb0bf;font-weight:normal}
@@ -258,19 +260,33 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
   </div>
   </section>
   <section data-pane="why">
-  <div class="card" id="phaseCard">
-    <h3 style="margin:0 0 6px">✂️ A turn in three phases: defined by physics, measured phase by phase</h3>
-    <p class="note" style="margin:0 0 6px">Numbers come from the model for the current level (schematic, not measured). Change level, speed or stance and they change too.</p>
-    <table id="phaseTbl"></table>
-  </div>
-  <div class="card" id="expCard">
-    <h3 style="margin:0 0 6px">🧪 One-variable experiments: predict, slide, check</h3>
-    <div id="exp1"></div>
-    <div id="exp2" style="margin-top:12px"></div>
-    <p class="note">Simplified: level ground, steady turn, no slope or snow drag. Lean tanθ = v²/(gR); carving radius R ≈ ski R × cos(edge).</p>
-  </div>
-  <div class="card" id="c4Card">
-    <h3 style="margin:0 0 6px">🎚 Snowboard carving: edge side, front/back foot, inclination, edge angle, pressure</h3>
+  <p class="note" style="margin:4px 2px 0">Tap a title to open it. Start with “🧭 Basics”.</p>
+  <h2 class="grp">🧭 Basics: where the force comes from</h2>
+  <details class="card fold" id="loopCard"><summary><h3 style="margin:0 0 6px">🔁 First principles: one closed loop, nobody in charge</h3></summary>
+    <div id="lpRows" style="display:grid;gap:6px;font-size:13px;line-height:1.5"></div>
+    <p class="note" id="lpWhy" style="margin:8px 0 4px;font-size:13px;color:var(--text)"></p>
+    <p class="note">Simplification: the whole body is treated as riding the board’s line. The centripetal force a turn needs can’t come from your legs — only from the snow: F·Δt = Δp. You only give inputs (tilt, pressure, twist); the sidecut sets the arc, the snow’s push changes your momentum, the body aligns to bear that force, and that body position becomes the next input. In 3D: <b style="color:#22c3ee">cyan = momentum p</b>、<b style="color:#22c55e">green = Δp (¼ s)</b>、<b style="color:#ff8a3d">orange = the snow force physics requires</b>、<b style="color:#a855f7">purple = body alignment</b>; orange on purple = balanced.</p>
+  </details>
+  <details class="card fold" id="moveCard"><summary><h3 style="margin:0 0 6px">🔩 What actually moves: centre of mass, twisting, or the legs?</h3></summary>
+    <p style="margin:0 0 6px">Muscles pulling on bones are internal forces: they cancel out and can’t change your path. Only external forces can: gravity, air drag and the snow pushing back. The only one pushing you into the turn is the snow pushing on the edge. So the real question is: how does your body control how the snow pushes you?</p>
+    <table>
+      <tr><th>What you do</th><th>What it does physically</th><th>Joints that actually move</th></tr>
+      <tr><td>Tip (toe edge / heel edge)</td><td>Edge angle sets how tightly the ski follows its sidecut; radius ≈ R × cos(edge)</td><td>Ankles, knees and hips. Snowboard boots are soft, so the ankles move more than in skiing</td></tr>
+      <tr><td>Front and back feet at different angles</td><td>The board twists slightly, the front engages first and leads the board into the turn</td><td>Front and back ankles and knees out of sync</td></tr>
+      <tr><td>Flex and extend to load</td><td>How much the ski bends and how much it grips</td><td>Hips, knees and ankles flex and extend together</td></tr>
+      <tr><td>Steer</td><td>Changes direction while the board is light</td><td>Both feet turn under the pelvis, front foot leading</td></tr>
+      <tr><td>Move the centre of mass</td><td>Lets the board change edge; holds the lean: tan θ = v²/(g·r)</td><td>Flexing and extending, plus moving the hips toward the toe or heel side</td></tr>
+    </table>
+    <p style="margin:6px 0"><b>Is moving the centre of mass the main thing? </b>It’s the switch: without it the board can’t change edge and the lean can’t be held. But on its own it doesn’t turn you; the snow pushing on the edge does.</p>
+    <table>
+      <tr><th>Situation</th><th>What twisting the upper body does</th></tr>
+      <tr><td>Board gripping (mid-turn)</td><td>The feet can’t move; turn the upper body and the lower body pushes back the other way, so the line doesn’t change</td></tr>
+      <tr><td>Board light (edge change, 180 jump, butter)</td><td>Upper and lower body turn opposite ways and the lower body swings the board. Winding the upper body up first and releasing it on take-off is how a 180 works; do it while carving and the tail slides out</td></tr>
+    </table>
+    <p class="note">So twisting isn’t all wrong: spins and butters use it. But when carving the board turns you; the upper body just follows the board and doesn’t drag it round.</p>
+    <button data-mv="rot" style="margin-top:4px">⇆ Compare: upper body leading the turn</button>
+  </details>
+  <details class="card fold" id="c4Card"><summary><h3 style="margin:0 0 6px">🎚 Snowboard carving: edge side, front/back foot, inclination, edge angle, pressure</h3></summary>
     <p class="note" style="margin:0 0 6px;color:#ffb020!important">⚠️ Illustrative model: parameters are not dynamically coupled. Changing angulation only changes the pose and edge angle; ski bend, pressure, the CoM path and the 3D path are not recalculated.</p>
     <div class="row" style="align-items:center;gap:8px;font-size:13px"><span>Angulation</span>
       <select id="anguSel"><option value="">Model default</option><option value="0">0° (animation demo: no angulation)</option><option value="10">10°</option><option value="20">20°</option><option value="30">30°</option></select></div>
@@ -278,13 +294,17 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note">Inclination is the whole body leaning relative to the turn, set by speed and turn radius (a physics requirement, not your choice). Angulation is the relative position of body segments, especially pelvis, upper body and legs; on a snowboard, toeside is mainly ankle and knee flexion forward, heelside is ankle dorsiflexion with the hips kept over the board. Angulation helps you control edge and pressure, but it is not simply an extra angle added on top of inclination. “0°” is only an animation demo; a real rider always has some angulation. This menu only changes the 3D pose and edge, and only affects the linked-turn levels; the 3D path does not change. See the “theoretical sidecut radius” row below for how much tighter the turn would get.</p>
     <table id="c4R" style="margin-top:6px"></table>
     <p class="note">The three radii come from different sources and the model doesn’t couple them, so it’s normal for them to disagree: the ’idealized balance radius’ is back-calculated from tan(inclination) = v²/gR; the ’theoretical sidecut radius’ assumes the ski bends fully onto firm snow with no skid, which beginners and intermediates usually can’t do; the ’simulated path radius’ is measured from the 3D animation. None of them predicts a real turn radius — real snow, ski flex and skidding all matter.</p>
-  </div>
-  <div class="card" id="loopCard">
-    <h3 style="margin:0 0 6px">🔁 First principles: one closed loop, nobody in charge</h3>
-    <div id="lpRows" style="display:grid;gap:6px;font-size:13px;line-height:1.5"></div>
-    <p class="note" id="lpWhy" style="margin:8px 0 4px;font-size:13px;color:var(--text)"></p>
-    <p class="note">Simplification: the whole body is treated as riding the board’s line. The centripetal force a turn needs can’t come from your legs — only from the snow: F·Δt = Δp. You only give inputs (tilt, pressure, twist); the sidecut sets the arc, the snow’s push changes your momentum, the body aligns to bear that force, and that body position becomes the next input. In 3D: <b style="color:#22c3ee">cyan = momentum p</b>、<b style="color:#22c55e">green = Δp (¼ s)</b>、<b style="color:#ff8a3d">orange = the snow force physics requires</b>、<b style="color:#a855f7">purple = body alignment</b>; orange on purple = balanced.</p>
-  </div>
+  </details>
+  <h2 class="grp">📏 Measurements and experiments</h2>
+  <details class="card fold" id="phaseCard"><summary><h3 style="margin:0 0 6px">✂️ A turn in three phases: defined by physics, measured phase by phase</h3></summary>
+    <p class="note" style="margin:0 0 6px">Numbers come from the model for the current level (schematic, not measured). Change level, speed or stance and they change too.</p>
+    <table id="phaseTbl"></table>
+  </details>
+  <details class="card fold" id="expCard"><summary><h3 style="margin:0 0 6px">🧪 One-variable experiments: predict, slide, check</h3></summary>
+    <div id="exp1"></div>
+    <div id="exp2" style="margin-top:12px"></div>
+    <p class="note">Simplified: level ground, steady turn, no slope or snow drag. Lean tanθ = v²/(gR); carving radius R ≈ ski R × cos(edge).</p>
+  </details>
   </section>
   <section data-pane="learn">
   <div class="card" id="path">
@@ -2076,6 +2096,7 @@ function updCmpLbl(){
   document.getElementById('cmpR').innerHTML = (cfg.stance === 'ok' ? '✅ ' : '❌ ') + st.name + (st.short ? '<small>' + st.short + '</small>' : '');
   if (st.fx) document.getElementById('cmpR').innerHTML += `<small style="color:#ffb020">Skid ${st.fx.skid}°・Grip ${Math.round(st.fx.edge*100)}%・Turn radius ×${st.fx.r}</small>`;
 }
+document.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { setStance(b.dataset.mv); setCmp(true); scrollTo({top:0, behavior:'smooth'}); });
 function setCmp(on){
   cmpOn = on; document.body.classList.toggle('cmp', on);
   document.getElementById('cmpBtn').classList.toggle('on', on);

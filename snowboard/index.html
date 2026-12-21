@@ -37,6 +37,8 @@ button.primary{background:var(--accent);color:#0f1419;border-color:var(--accent)
 input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
 .card h2{font-size:15px;margin:0 0 6px}
+.grp{font-size:13px;color:var(--accent);margin:16px 2px 0;font-weight:600}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::after{content:"＋";margin-left:auto;color:var(--accent)}details.fold[open]>summary::after{content:"－"}details.fold>summary h3{margin:0!important;font-size:14px}details.fold[open]>summary{margin-bottom:6px}#moveCard td:first-child{min-width:4.5em}
 #path ol{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:6px}
 #path li button{width:100%;text-align:left;display:flex;gap:8px;align-items:flex-start;white-space:normal;line-height:1.35}
 #path li button b{min-width:22px}#path li button small{display:block;color:#9fb0bf;font-weight:normal}
@@ -258,19 +260,33 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
   </div>
   </section>
   <section data-pane="why">
-  <div class="card" id="phaseCard">
-    <h3 style="margin:0 0 6px">✂️ 轉彎分三段：用物理定義，逐段量</h3>
-    <p class="note" style="margin:0 0 6px">數字由而家呢個級數嘅模型計出嚟（示意，唔係實測）。換級數、速度或者站位，數字會跟住變。</p>
-    <table id="phaseTbl"></table>
-  </div>
-  <div class="card" id="expCard">
-    <h3 style="margin:0 0 6px">🧪 單一變量實驗：先預測，再拉，再對答案</h3>
-    <div id="exp1"></div>
-    <div id="exp2" style="margin-top:12px"></div>
-    <p class="note">簡化：平地、穩定轉彎、唔計坡度同雪阻力。傾斜 tanθ = v²/(gR)；carving 半徑 R ≈ 板 R × cos(edge)。</p>
-  </div>
-  <div class="card" id="c4Card">
-    <h3 style="margin:0 0 6px">🎚 單板 Carving：刃邊、前後腳、傾斜、Edge、壓力</h3>
+  <p class="note" style="margin:4px 2px 0">㩒標題打開。建議由「🧭 基本」開始讀。</p>
+  <h2 class="grp">🧭 基本：力由邊度嚟</h2>
+  <details class="card fold" id="loopCard"><summary><h3 style="margin:0 0 6px">🔁 第一原理：一個閉環，冇主動被動</h3></summary>
+    <div id="lpRows" style="display:grid;gap:6px;font-size:13px;line-height:1.5"></div>
+    <p class="note" id="lpWhy" style="margin:8px 0 4px;font-size:13px;color:var(--text)"></p>
+    <p class="note">簡化：當成成個人沿住板嘅路線行。轉彎要嘅向心力，腳生唔出，只可以嚟自雪：F·Δt = Δp。人只係俾輸入（傾、壓、扭），塊板嘅 sidecut 決定弧線，雪推返嘅力改變動量，身體再對位去承受呢股力，而身體位置又變成下一個輸入。3D 入面：<b style="color:#22c3ee">青 = p 動量</b>、<b style="color:#22c55e">綠 = Δp（¼ 秒）</b>、<b style="color:#ff8a3d">橙 = 物理要求嘅雪力</b>、<b style="color:#a855f7">紫 = 身體排列</b>；橙紫重疊 = 平衡。</p>
+  </details>
+  <details class="card fold" id="moveCard"><summary><h3 style="margin:0 0 6px">🔩 真正郁嘅係邊度：重心、扭，定係腳？</h3></summary>
+    <p style="margin:0 0 6px">肌肉拉骨係身體入面嘅力，會互相抵銷，改唔到你條路線。改到路線嘅只有身體外面嘅力：重力、風阻同雪推返嚟嘅力。向彎入面推你嘅，只有雪推 edge 嗰股。所以問題係：身體點樣控制雪點推你？</p>
+    <table>
+      <tr><th>你做嘅</th><th>物理上做咗乜</th><th>真正郁嘅關節</th></tr>
+      <tr><td>打側（腳趾邊／腳跟邊）</td><td>Edge 角決定板跟 sidecut 轉幾急，半徑 ≈ R × cos(edge)</td><td>腳踝、膝、髖。單板鞋軟，腳踝郁得多過雙板</td></tr>
+      <tr><td>前後腳唔同角度</td><td>塊板扭少少，前段先入刃，帶塊板入彎</td><td>前後腳腳踝同膝唔同步</td></tr>
+      <tr><td>屈伸加壓</td><td>板彎幾多、抓力幾大</td><td>髖、膝、踝一齊屈伸</td></tr>
+      <tr><td>轉板</td><td>塊板輕嗰陣改方向</td><td>雙腳喺盆骨下面轉，前腳帶</td></tr>
+      <tr><td>重心移位</td><td>令塊板換刃；撐住傾斜：tan θ = v²/(g·r)</td><td>屈伸，加埋髖向腳趾邊或者腳跟邊移</td></tr>
+    </table>
+    <p style="margin:6px 0"><b>重心移位係咪最主要？</b>佢係開關：冇佢，塊板換唔到刃，傾斜亦撐唔住。但佢自己唔會令你轉，轉你嘅係雪推 edge。</p>
+    <table>
+      <tr><th>情況</th><th>扭上身會點</th></tr>
+      <tr><td>塊板咬實雪（彎中）</td><td>腳郁唔到，上身扭過去，下身就反方向頂返，條線唔變</td></tr>
+      <tr><td>塊板輕（換刃、跳 180、butter）</td><td>上下身反方向轉：下身帶住塊板轉。預先扭定上身，起跳嗰下放出嚟，就係 180 嘅做法；但 carving 時咁做，板尾會甩出去打滑</td></tr>
+    </table>
+    <p class="note">所以「扭」唔係完全錯：跳轉、butter 用得著。不過 carving 時係塊板帶人轉，上身跟住塊板就得，唔係上身拉塊板。</p>
+    <button data-mv="rot" style="margin-top:4px">⇆ 對照：上身帶轉</button>
+  </details>
+  <details class="card fold" id="c4Card"><summary><h3 style="margin:0 0 6px">🎚 單板 Carving：刃邊、前後腳、傾斜、Edge、壓力</h3></summary>
     <p class="note" style="margin:0 0 6px;color:#ffb020!important">⚠️ 示意模型：參數之間冇動態耦合。改關節角度只會改姿勢同 edge；板彎、壓力、重心路線同 3D 路線都唔會重新計算。</p>
     <div class="row" style="align-items:center;gap:8px;font-size:13px"><span>關節角度（angulation）</span>
       <select id="anguSel"><option value="">模型預設</option><option value="0">0°（動畫示範：唔加關節角度）</option><option value="10">10°</option><option value="20">20°</option><option value="30">30°</option></select></div>
@@ -278,13 +294,17 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note">傾斜係成個身體相對轉彎嘅傾側，由速度同彎半徑決定（物理要求，唔係你揀）。關節角度（angulation）係身體各段之間嘅相對位置，特別係盆骨、上身同雙腳；單板 toeside 主要係腳踝同膝頭向前屈，heelside 係腳踝背屈、髖保持喺板上面。關節角度可以幫你控制 edge 同壓力，但唔係簡單喺傾斜上面加一個角度。「0°」只係動畫示範，真人唔會冇關節角度。呢個選單只改 3D 姿勢同 edge，只影響連續轉彎嘅級數；3D 路線唔會跟住變，睇下面「理論 sidecut 半徑」嗰行就知彎會收細幾多。</p>
     <table id="c4R" style="margin-top:6px"></table>
     <p class="note">三個半徑來源唔同，模型冇將三者耦合，所以唔一致係正常：「理想平衡半徑」用 tan(傾斜) = v²/gR 反計；「理論 sidecut 半徑」假設塊板完全彎貼雪面、雪夠硬、冇 skid，初中級通常做唔到；「模擬路線半徑」係量度 3D 動畫路線。三個都唔係真實轉彎半徑嘅預測，真實雪上仲受雪況、板彎、滑移影響。</p>
-  </div>
-  <div class="card" id="loopCard">
-    <h3 style="margin:0 0 6px">🔁 第一原理：一個閉環，冇主動被動</h3>
-    <div id="lpRows" style="display:grid;gap:6px;font-size:13px;line-height:1.5"></div>
-    <p class="note" id="lpWhy" style="margin:8px 0 4px;font-size:13px;color:var(--text)"></p>
-    <p class="note">簡化：當成成個人沿住板嘅路線行。轉彎要嘅向心力，腳生唔出，只可以嚟自雪：F·Δt = Δp。人只係俾輸入（傾、壓、扭），塊板嘅 sidecut 決定弧線，雪推返嘅力改變動量，身體再對位去承受呢股力，而身體位置又變成下一個輸入。3D 入面：<b style="color:#22c3ee">青 = p 動量</b>、<b style="color:#22c55e">綠 = Δp（¼ 秒）</b>、<b style="color:#ff8a3d">橙 = 物理要求嘅雪力</b>、<b style="color:#a855f7">紫 = 身體排列</b>；橙紫重疊 = 平衡。</p>
-  </div>
+  </details>
+  <h2 class="grp">📏 量度同實驗</h2>
+  <details class="card fold" id="phaseCard"><summary><h3 style="margin:0 0 6px">✂️ 轉彎分三段：用物理定義，逐段量</h3></summary>
+    <p class="note" style="margin:0 0 6px">數字由而家呢個級數嘅模型計出嚟（示意，唔係實測）。換級數、速度或者站位，數字會跟住變。</p>
+    <table id="phaseTbl"></table>
+  </details>
+  <details class="card fold" id="expCard"><summary><h3 style="margin:0 0 6px">🧪 單一變量實驗：先預測，再拉，再對答案</h3></summary>
+    <div id="exp1"></div>
+    <div id="exp2" style="margin-top:12px"></div>
+    <p class="note">簡化：平地、穩定轉彎、唔計坡度同雪阻力。傾斜 tanθ = v²/(gR)；carving 半徑 R ≈ 板 R × cos(edge)。</p>
+  </details>
   </section>
   <section data-pane="learn">
   <div class="card" id="path">
@@ -2076,6 +2096,7 @@ function updCmpLbl(){
   document.getElementById('cmpR').innerHTML = (cfg.stance === 'ok' ? '✅ ' : '❌ ') + st.name + (st.short ? '<small>' + st.short + '</small>' : '');
   if (st.fx) document.getElementById('cmpR').innerHTML += `<small style="color:#ffb020">打滑 ${st.fx.skid}°・抓地 ${Math.round(st.fx.edge*100)}%・彎半徑 ×${st.fx.r}</small>`;
 }
+document.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { setStance(b.dataset.mv); setCmp(true); scrollTo({top:0, behavior:'smooth'}); });
 function setCmp(on){
   cmpOn = on; document.body.classList.toggle('cmp', on);
   document.getElementById('cmpBtn').classList.toggle('on', on);
