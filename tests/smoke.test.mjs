@@ -122,6 +122,14 @@ async function coachPage(b, url, name) {
     check(name + ' three-joint compare', on[0] && on[1] === 'back', on.join());
     await pg.click('#cmpBtn'); await pg.click('[data-tab="watch"]'); await pg.click('[data-st="ok"]'); await pick(pg, 'carve'); await pg.click('[data-tab="why"]');
   }
+  if (await pg.$('[data-par]')) {   // ski only: non-parallel card opens each variant in compare; the stance button stays lit and the sub-toggle switches variant
+    await pg.click('[data-par="stemP"]'); await pg.waitForTimeout(400);
+    const on = await pg.evaluate(() => [document.body.classList.contains('cmp'), document.querySelector('[data-st].on')?.dataset.st, document.querySelector('[data-sub].on')?.dataset.sub]);
+    await pg.click('[data-tab="watch"]'); await pg.click('[data-sub="split"]'); await pg.waitForTimeout(300);
+    const sub = await pg.evaluate(() => document.querySelector('[data-sub].on')?.dataset.sub);
+    check(name + ' non-parallel skis', on[0] && on[1] === 'split' && on[2] === 'stemP' && sub === 'split', on.join() + '|' + sub);
+    await pg.click('#cmpBtn'); await pg.click('[data-st="ok"]'); await pick(pg, 'carve'); await pg.click('[data-tab="why"]');
+  }
   if (await pg.$('#feeTbl')) {   // ski only: entry-fee calculator goes up a tier as lean grows
     const tierAt = async lean => { await pg.fill('#feeL', String(lean)); await pg.dispatchEvent('#feeL', 'input'); return (await pg.$eval('#feeTbl a', a => a.getAttribute('href'))) + '|' + (await pg.innerText('#feeTbl')); };
     const t20 = await tierAt(20), t60 = await tierAt(60);

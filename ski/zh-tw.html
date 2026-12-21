@@ -190,6 +190,7 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <button data-st="back">後坐</button>
     <button data-st="fwd">太前</button>
     <button data-st="even">雙腳平均</button>
+    <button data-st="split">兩支板不平行</button>
     <button data-st="look">盯著腳看</button>
     <button data-st="late">重心轉移太晚</button>
     <button data-st="rot">上身扭板</button>
@@ -311,6 +312,39 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note">所以坐後通常是幾何結果，不是膽量問題。實用提示：腳趾在鞋裡微微勾起，脛骨自然貼住鞋舌；不是鎖死腳踝，腳踝照樣可以屈伸吸震。第二個做法是「收腳」：把雙腳向後拉回身體下方，效果一樣（重心相對腳掌向前），特別適合換彎起身那一下，因為脛骨最容易在那裡離開鞋舌。</p>
     <p class="note">怎麼看：點下面的按鈕，3D 會並排顯示正確和坐後；選「🔬 詳細」再看右邊關節小圖（側面），坐後那邊腳踝前屈變小、髖屈變多。</p>
     <button data-geo="1" style="margin-top:4px">⇆ 對照：三關節一起屈 vs 坐後</button>
+  </div>
+  <div class="card" id="parCard">
+    <h3 style="margin:0 0 6px">∥ 為什麼兩支板會不平行</h3>
+    <p style="margin:0 0 6px">每支板都是一台獨立的車，它怎麼走只看三件事：</p>
+    <svg viewBox="0 0 300 118" style="width:100%;max-width:420px;display:block;margin:4px auto 6px" aria-label="板放平走直線、立刃沿弧線轉、兩支板不同刃就分開">
+      <g font-size="10" fill="#cfd8dc" text-anchor="middle">
+        <path d="M50 92 V18" stroke="#90a4ae" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+        <rect x="46" y="82" width="8" height="26" rx="3" fill="#90a4ae"/>
+        <text x="50" y="12">① 放平 → 直走</text>
+        <path d="M150 92 Q150 40 118 22" stroke="#3ddc84" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+        <rect x="146" y="82" width="8" height="26" rx="3" fill="#3ddc84"/>
+        <text x="150" y="12">② 立刃 → 往那邊轉</text>
+        <path d="M238 92 Q238 44 212 24" stroke="#3ddc84" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+        <path d="M262 92 Q262 44 288 24" stroke="#ff4d6d" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+        <rect x="234" y="82" width="8" height="26" rx="3" fill="#3ddc84"/>
+        <rect x="258" y="82" width="8" height="26" rx="3" fill="#ff4d6d"/>
+        <text x="250" y="12">③ 兩支不同刃 → 分開</text>
+      </g>
+    </svg>
+    <table>
+      <tr><th>原理</th><th>也就是</th></tr>
+      <tr><td>① 放平的板沒有 sidecut 作用</td><td>它只會朝板頭方向直走（或者打滑）</td></tr>
+      <tr><td>② 立刃再壓彎，板就沿著 sidecut 畫弧，往立刃那邊轉</td><td>半徑 ≈ 板 R × cos(edge)；立錯邊就轉錯邊</td></tr>
+      <tr><td>③ 抓力靠壓力：雪推回來的力和你壓下去的力成正比</td><td>重量全部交給外腳，內板就幾乎沒有抓力。它不會自動跟著外腳，沒人控制就照舊刃方向走</td></tr>
+    </table>
+    <p style="margin:6px 0">所以平行的條件只有一個：<b>兩支板同一刻換到同一邊刃</b>。轉移重量和換刃是兩件事：做了前者不等於做了後者。</p>
+    <p class="note">分開得多快（例子：外板 R15、edge 30°，也就是走半徑約 13 m 的弧）：滑 2 公尺，內板放平直走，板頭已經分開約 15 cm；內板留在舊刃 5°，往反方向轉，就分開約 29 cm。所以一兩秒就看得到。算法：弧線離開直線 ≈ 距離² ÷ (2 × 半徑)。</p>
+    <table>
+      <tr><th>形狀</th><th>違反了哪個原理</th></tr>
+      <tr><td>V 開口朝前（板頭分開）</td><td>③：內板沒有重量、沒有換刃，照舊方向走</td></tr>
+      <tr><td>V 開口朝後（板尾分開）</td><td>外板繞著板頭被推轉了方向，還沒立刃已經指向彎內；人沒有移過去，所以要靠打滑轉</td></tr>
+    </table>
+    <button data-par="split" style="margin-top:6px">⇆ 看：內腳留在舊刃</button> <button data-par="stemP">⇆ 看：推板尾</button>
   </div>
   <div class="card" id="cueCard">
     <h3 style="margin:0 0 6px">⚠️ 口令可能讓你學錯：使用前先拆開</h3>
@@ -516,6 +550,8 @@ const STANCE = {
   late: {fx:{skid:7, ph:'init', edge:.85, r:1.2, bend:.7}, name:'重心轉移太晚', lag:.12, fa:-.1, dz:-.03, dh:0, kk:1, add:{quad:.1}, txt:'等轉完彎才轉移重心：彎頂外腳沒有壓力，雙板打滑或要用犁式煞車才轉得過；彎形變長變直，速度控制不住，常常要靠煞車。在彎一開始就把重心移到新的外腳。'},
   phantom:{name:'向後跌硬撐', fa:0, dz:0, dh:0, kk:1, add:{quad:.35}, txt:'向後跌時硬撐站起來：髖掉到膝蓋以下、手向後撐，重量全到下坡板的板尾。板尾加上硬身鞋後跟變成一條槓桿，把膝蓋向內扭，前十字韌帶就在這下斷。'},
   rot:  {fx:{skid:14, ph:'comp', edge:.85, r:1.1, bend:.4}, name:'上身扭板', fa:-.2, dz:-.04, dh:0, kk:1, tyaw:1.15, pyaw:1, add:{obl:.25, quad:.1}, txt:'用肩膀和上身扭身去轉板：上身跟著板轉，沒有上下身分離。板尾甩出去、外腳受不到力，力跑到上身；急停時更容易坐後。腳轉、上身面向下坡。'},
+  split:{fx:{skid:5, ph:'all', edge:.95, inner:-.3, r:1.12, bend:.7}, name:'兩支板不平行（內腳留在舊刃）', div:12, fa:0, dz:0, dh:0, kk:1, add:{add:.1}, txt:'重量交給了外腳，但內腳沒有跟著換刃，還留在上一個彎的 edge。沒有重量的板沒什麼抓力，又往舊方向立刃，所以它照舊方向轉，板頭和外腳分開（V 字開口朝前）；腳越分越開，最後要硬拉回來。'},
+  stemP:{fx:{skid:8, ph:'init', edge:.85, r:1.15, bend:.5}, name:'兩支板不平行（推板尾）', stem:14, fa:-.05, dz:-.02, dh:0, kk:1, add:{quad:.1, glmed:.1}, txt:'想壓外腳，但做法是把外腳板尾推出去：板繞著板頭轉開，人沒有移過去。外板立刃之前已經指向彎內，和內板不平行（V 字開口朝後，像半個犁式）；彎頂靠打滑轉，入彎晚。'},
   even: {fx:{skid:5, ph:'all', edge:.8, inner:.3, r:1.15, bend:.7}, name:'雙腳平均', fa:0, dz:0, dh:0, kk:.25, add:{}, txt:'內腳搶了外腳的壓力，外腳的刃咬不牢、容易滑；內腳容易入錯刃，變成 A 字腿或兩支板分開（剪刀腳）。'}
 };
 const SHARE = {phantom:.7, hockey:.85, hockeyT:.8, stem:.5, bpt:.6, dpt:.8, javelin:1, oneski:1, rail:.6, leaf:.5, shuffle:.2, slip:.5, lslip:.6, lslipT:.7, beg:.4, mid:.6, carve:.8, mogul:.5, short:.6, pivot:.2, trav:.5, lift:1};
@@ -1036,12 +1072,18 @@ function finish(b){
   const skid = -sg*(lv.skid*nsh + skidX);
   let yawR = psi + skid + lv.wedge, yawL = psi + skid - lv.wedge;
   if (b.twist){ if (sg > 0) yawL -= b.twist; else yawR += b.twist; }   // phantom foot: the downhill ski's tail levers the tip inward, the knee rotates in
-  if (lv.stem && Number.isFinite(b.s)){
+  if (fx && st.div){
+    // inside ski left on the old edge: unloaded, it follows its own (old-direction) arc, tip drifting away from the turn
+    const d = st.div*D*nsh; if (sg > 0) yawR += d; else yawL -= d;
+    (sg > 0 ? footR : footL).addScaledVector(inner, .06*k*nsh);
+  }
+  const stemAmt = lv.stem || (fx && st.stem ? st.stem*D : 0);
+  if (stemAmt && Number.isFinite(b.s)){
     // stem: the uphill ski (next outside ski) opens tail-out near the end of the turn, stays open into the fall line, then matches
     const u = (((W*b.s) % Math.PI) + Math.PI) % Math.PI/Math.PI, ss = (a, c, x) => { x = clamp((x-a)/(c-a), 0, 1); return x*x*(3-2*x); };
     const a = u < .5 ? 1 - ss(.15, .38, u) : ss(.78, .95, u), useL = u < .5 ? sg > 0 : sg < 0;
-    if (useL){ yawL -= lv.stem*a; edgeL += (6*D - edgeL)*a; footL.addScaledVector(right, -.05*k*a); }
-    else { yawR += lv.stem*a; edgeR += (-6*D - edgeR)*a; footR.addScaledVector(right, .05*k*a); }
+    if (useL){ yawL -= stemAmt*a; edgeL += (6*D - edgeL)*a; footL.addScaledVector(right, -.05*k*a); }
+    else { yawR += stemAmt*a; edgeR += (-6*D - edgeR)*a; footR.addScaledVector(right, .05*k*a); }
     b.stemA = a;
   }
   let pitchR = skiPitch(footR, yawR), pitchL = skiPitch(footL, yawL);
@@ -1960,6 +2002,7 @@ document.getElementById('feeUse').onclick = () => {
   document.getElementById('feeL').value = Math.round(clamp(C.phiApex/D, 10, 65)); document.getElementById('feeS').value = Math.round(clamp(cfg.slope, 0, 35)); renderFee();
 };
 renderFee();
+document.querySelectorAll('[data-par]').forEach(b => b.onclick = () => { setLevel('mid'); setStance(b.dataset.par); setCmp(true); setView('top'); scrollTo({top:0, behavior:'smooth'}); });
 document.querySelectorAll('[data-geo]').forEach(b => b.onclick = () => { setStance('back'); setCmp(true); scrollTo({top:0, behavior:'smooth'}); });
 document.querySelectorAll('#liftCard [data-lv]').forEach(b => b.onclick = () => { setStance('ok'); setLevel(b.dataset.lv); scrollTo({top:0, behavior:'smooth'}); });
 document.querySelectorAll('[data-cue]').forEach(b => b.onclick = () => { setLevel(b.dataset.cue); setStance(b.dataset.cueSt || 'ok'); scrollTo({top:0, behavior:'smooth'}); });
@@ -2036,13 +2079,14 @@ syncTier();
 document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => setLevel(b.dataset.l));
 function setStance(k){
   cfg.stance = k;
-  document.querySelectorAll('[data-st]').forEach(b => b.classList.toggle('on', b.dataset.st === k));
+  document.querySelectorAll('[data-st]').forEach(b => b.classList.toggle('on', b.dataset.st === k || (k === 'stemP' && b.dataset.st === 'split')));
   document.getElementById('stName').textContent = STANCE[k].name;
   const fl = FLOW[k];
-  document.getElementById('stTxt').innerHTML = STANCE[k].txt + fxList(STANCE[k].fx) + (fl ? '<table style="margin-top:8px">' +
+  document.getElementById('stTxt').innerHTML = (k === 'split' || k === 'stemP' ? '<div class="seg" style="margin-bottom:6px"><button data-sub="split" class="' + (k === 'split' ? 'on' : '') + '">V 開口朝前：內腳留在舊刃</button><button data-sub="stemP" class="' + (k === 'stemP' ? 'on' : '') + '">V 開口朝後：推板尾</button></div>' : '') + STANCE[k].txt + fxList(STANCE[k].fx) + (fl ? '<table style="margin-top:8px">' +
     `<tr><td>👀 現象</td><td>${fl.see}</td></tr><tr><td>🔍 可能原因</td><td>${fl.why}</td></tr><tr><td>💡 身體感覺</td><td>${fl.cue}<br><span class="note">（只是提示：先對應上面哪個原因，再用下面的檢查確認，不要只是照抄形狀）</span></td></tr>` +
     `<tr><td>🛠 修正練習</td><td>${fl.drill.map(([l, n]) => `<button data-fix="${l}">${n}</button>`).join(' ')}</td></tr><tr><td>✅ 怎麼知道改好了</td><td>${fl.check}</td></tr></table>` : '');
   document.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => { setStance('ok'); setLevel(b.dataset.fix); });
+  document.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => setStance(b.dataset.sub));
   if (typeof cmpOn !== 'undefined') updCmpLbl();
   if (C.L) build();
 }
@@ -2275,7 +2319,8 @@ function updateUI(p, act, md, now){
 /* ---------- learning: simple mode, compare, guide ---------- */
 const GUIDE = {"phantom": {"q": [["向後跌時應不應該硬撐站起來？", "不應該。硬撐會讓髖掉到膝蓋以下、重量全到下坡板尾，板尾變槓桿扭膝蓋。"], ["正確跌法是怎樣？", "雙腳併攏、手放前面、順勢坐到側邊，停住再起身。"]], "sum": "向後跌：不要撐，雙腳併攏、手放前、坐到側邊；硬撐會觸發 phantom foot，扭斷前十字韌帶。", "snow": "出發前在平地練：屈膝慢慢坐到側邊、雙腳併攏、手放前面。滑雪當天下午累了就早點收工。"}, "hockey": {"q": [["急停時哪隻腳受力最多？", "外腳，也就是下坡那隻。"], ["為什麼急停最容易感覺到外腳？", "要在一兩秒內把動量歸零，雪給你的力很大又持續較久，身體一定要站在外腳上方才撐得住。"]], "sum": "直滑 → 兩板一起轉橫 → 立刃煞停，外腳受力；上身面向下坡。", "snow": "緩坡慢速，左右各做 5 次；每次停下後留意外腳腳掌的壓力，再立刻去轉彎找回同一種感覺。"}, "hockeyT": {"q": [["斜滑降中做急停動作會不會停下？", "不會。動量橫著走，動作只會讓路線彎向上坡，之後繼續滑。"], ["那練來做什麼？", "在移動中做到同一個姿勢，以及感覺外腳受力。"]], "sum": "斜滑降中做急停動作：路線彎向上坡、外腳受力，之後放刃繼續。", "snow": "選寬又緩的坡，確認下面沒人；每條斜滑降做 2–3 次，之後去連續轉彎。"}, "stem": {"q": [["Stem 是打開哪隻板？", "山側板，也就是下一個彎的外板。板尾向外推開。"], ["為什麼要打開板？", "打開的板已經指向新彎方向，重量一過去它就會帶你轉，不用扭身。"]], "sum": "彎尾打開山側板 → 重量過去帶入彎 → 收回平行。是從犁式到平行的橋。", "snow": "緩坡：每個彎尾打開山側板、停一下、再把重心移過去；慢慢縮短開板時間，最後變成平行。"}, "bpt": {"q": [["換刃那下身體是高還是低？", "高。伸高減壓，板變輕才換刃。"], ["彎中哪隻腳受力最多？", "外腳；身體最低。"]], "sum": "換刃伸高、彎中屈低；外腳受力，少量 skid 控速。", "snow": "中斜面大彎：喊著「起—落—落—起」做節奏，配合雪杖。"}, "dpt": {"q": [["換刃那下身體是高還是低？", "低。屈曲收腳，板從身體下面穿過。"], ["為什麼不伸高？", "伸高會讓 CoM 上下大、失速；收腳換刃更快，edge 可以更早咬雪。"]], "sum": "換刃收腳、入彎伸腳；身體高度變化小，彎上半已經受力。", "snow": "先在緩坡練「收腳換刃」：換刃時大腿貼近胸口，再伸腳入彎。熟練後再上中急斜面。"}, "slip": {"q": [["想停下，上坡刃要加大還是放小？", "加大。膝蓋和腳踝推向上坡，立刃接近坡度就停。"], ["上半身應該面向哪裡？", "面向下坡，不要跟著雙板轉成橫向。"]], "sum": "雙板橫向筆直下滑，用立刃控速：加大就停，放小就滑。", "snow": "選 10–20° 的平整雪道，雙板橫向，滑 2 公尺、停、再滑 2 公尺；之後練側滑轉向和急停。"}, "beg": {"q": [["想右轉的時候，應該把較多重量放在哪隻腳？", "左腳（彎外側那隻）。外腳加壓，板才會轉向。"], ["兩隻腳平均用力會怎樣？", "轉不了彎，或轉得很慢。新手最常犯的就是雙腳平均踩。"]], "sum": "想往哪邊轉，就早點把重量踩到外腳（彎外側那隻），保持 A 字，重心在腳掌中間。", "snow": "在緩坡慢慢做 5–8 個彎，每個彎說出「壓左腳」或「壓右腳」，感覺壓力在腳掌中間，而不是腳跟。", "feel": "轉彎時，外腳鞋底中間有明顯壓力；如果大腿很快就酸、板頭很輕，就是坐後了。"}, "mid": {"q": [["換刃時，應該等轉完彎才轉移重心，還是早點轉？", "早點轉。要在彎頂（剛開始轉的時候）就開始把重心移到新的外腳。"], ["怎麼用彎的形狀控制速度，而不是拼命煞車？", "把彎轉到夠橫（橫過山坡），完成整個彎，速度自然會降下來。"]], "sum": "每個彎一開始就把重心轉到新的外腳，上半身大致面向下坡，用彎形控制速度，而不是靠煞車。", "snow": "在中緩坡練，心裡數「轉重心 → 轉彎 → 完成」，刻意把彎畫得更橫，感覺速度自己慢下來。", "feel": "新外腳在彎開始時就已經有壓力；如果常常要靠犁式煞車，就是彎轉得不夠橫，或重心轉移太晚。"}, "carve": {"q": [["入彎時，最大壓力應該在哪隻腳？", "外腳，大約 80–90%。"], ["立刃角度應該大於、等於，還是小於身體傾倒？", "大於。差距來自膝蓋和髖部的反弓。"]], "sum": "早點傾倒入彎，外腳撐住，上半身保持水平，讓板子自己轉。", "snow": "在緩坡做 railroad track：板子不要打滑，雪上只留兩條細線；感覺外腳鞋舌一直有壓力。"}, "mogul": {"q": [["撞上蘑菇面時，腳應該伸直還是屈曲？", "屈曲吸收，像避震器一樣。"], ["頭的高度應該跟著蘑菇上下嗎？", "不應該。頭和上半身盡量保持一條平順的線。"]], "sum": "撞上就收腳，進凹槽就伸腳，上半身保持平穩。", "snow": "先在蘑菇區邊緣做單顆蘑菇「撞、收、伸」；再練在蘑菇頂點杖的時機。"}, "short": {"q": [["小迴轉時上半身應該面向哪裡？", "一直面向正下坡（滾落線）。"], ["什麼時候點杖？", "每次換刃之前，帶身體往前進入下一個彎。"]], "sum": "上半身面向山下，腳在下面左右擺，點杖帶節奏。", "snow": "選一條窄雪道，假設兩邊有牆；心裡數「點、轉、點、轉」。"}, "pivot": {"q": [["轉向時，身體哪個部位應該轉？", "大腿在骨盆裡轉，上半身不動。"], ["轉之前立刃應該加大還是放平？", "先放平，板子才轉得順。"]], "sum": "立刃放平，大腿轉，上半身不動，沿滾落線直線下滑。", "snow": "在中級坡做，起點和終點對準同一條直線（例如纜車柱），檢查自己有沒有往左右偏。"}, "trav": {"q": [["斜滑降時，哪隻腳承受比較多重量？", "下坡腳。"], ["膝蓋和髖部應該推向上坡還是下坡？", "上坡；上半身就朝下坡，形成反弓。"]], "sum": "下坡腳承重、膝蓋推向上坡、上半身朝下坡；放刃下滑，入刃回升。", "snow": "橫越雪道時試著提起上坡腳，站得穩才對；做 garland 時感受「放」和「咬」的差別。"}, "lift": {"q": [["提起內腳之後，重心應該在外腳的哪裡？", "腳掌中間偏前，不是腳跟。"], ["提起內腳靠哪些肌肉？", "膕旁肌屈膝提起，不是用腰。"]], "sum": "所有重量交給外腳，站得穩才算真的站在外腳上。", "snow": "在緩坡做，從每個彎提起 1 秒開始，慢慢延長到整個彎。"}, "lslip": {"q": [["放刃時雙板為什麼會自己轉向山下？", "放平後立刃不再咬雪，重力讓雙板往下滑，板頭自然轉向滾落線。"], ["要停下，立刃要多大？", "差不多等於坡度：坡度 20°，上坡刃就要約 20°。"]], "sum": "放刃放平 → 轉向橫過山坡 → 立刃咬住停下，一直重複。控速靠立刃，不是硬煞。", "snow": "先在中級道：放平滑 2–3 公尺、轉到另一邊、咬住停下；熟練了再試陡一點的坡。", "feel": "立刃時下坡腳和脛骨壓實鞋舌，雙板乾淨停下；如果停不下來，多半是立刃角度不夠或坐後。"}, "lslipT": {"q": [["在陡坡，應該在彎的哪個位置控速？", "彎底，雙板橫過山坡時用立刃磨掉速度。"], ["彎頂要不要煞車？", "不用，彎頂放刃放平，讓雙板自己轉向山下。"]], "sum": "彎頂放鬆、彎底立刃：每個彎底磨掉多餘速度，再放刃進入下一個彎。", "snow": "先在中級道做，數著「放、轉、咬」；穩定了再去高級道。", "feel": "彎底立刃時速度下降、腳底壓力大；彎頂放鬆時雙板很輕、自己轉。"}, "javelin": {"q": [["Javelin 為什麼要把內板板頭橫在外板前面？", "迫全身重量到外腳，同時迫上半身面向山下；有 stem 或靠內腳的話馬上站不穩。"], ["做不穩應該回到哪個練習？", "抬內腳練習（stork），還不行就回到單腳站。"]], "sum": "內腳抬起、板頭橫在外腳前面，整個彎只靠外腳；最快照出 stem、A 字腿和靠內腳。", "snow": "在緩的中級道慢慢做，每邊 3–4 個彎；穩定了再加速度。", "feel": "整個人站在外腳上，外腳腳掌中間壓力很實；上半身自然面向山下。"}, "oneski": {"q": [["一支板怎麼轉兩邊？", "右彎用大拇趾側（內刃），左彎用小趾側（外刃）；同一隻腳換刃。"], ["做不到代表什麼？", "平時轉彎靠另一隻腳借力平衡，外腳沒有真正承重。"]], "sum": "整段只用一支板，內刃外刃都要轉到；是單腳平衡和外腳承重的終極測試。", "snow": "在很緩的坡，先單腳直滑，再加小彎；兩隻腳都要練。", "feel": "兩邊轉彎都要站得穩；小趾側那個彎最難，是正常的。"}, "rail": {"q": [["怎麼知道自己是刻滑還是打滑？", "看雪面：兩條細線＝刻滑；變寬或拖尾＝打滑。"], ["為什麼要在很緩的坡做？", "速度慢，只用腳踝推立刃就夠；不需要大傾斜，不會怕。"]], "sum": "用腳踝把雙板推上立刃，不轉腳、不推板尾，讓側切自己畫出兩條細線；是打滑到刻滑的橋。", "snow": "在最緩的初級或中級道，直滑之後輕輕左右推刃，回頭看軌跡。", "feel": "雪板自己轉，身體只是跟著；腳底感覺雪板像在軌道上走。"}, "leaf": {"q": [["想向前斜滑，壓力放哪裡？", "前（小腿頂鞋舌），板頭會往山下。"], ["全程要不要換刃？", "不用，全程同一個上坡刃。"]], "sum": "側滑時壓前就向前斜滑、壓後就向後斜滑；學會前後壓力怎麼動，是改坐後的基本功。", "snow": "在中級道側滑，向前 3 公尺、停、向後 3 公尺；用腳踝動，不要用上半身擺。", "feel": "壓前時小腿貼實鞋舌；壓後時腳跟重。兩邊都控制得到，才算懂前後平衡。"}, "shuffle": {"q": [["Shuffle 動不了代表什麼？", "重量在腳跟（坐後），雙腳被壓住動不了。"], ["怎樣才動得了？", "腳踝彎、小腿貼鞋舌，重量回到中足。"]], "sum": "滑行中雙腳前後交替小步滑動；動不了就是坐後。", "snow": "在緩坡直滑或轉彎中做，雙腳前後各約 15 cm，兩支板都貼著雪。", "feel": "雙腳輕鬆地前後滑；如果很重、動不了，就是重量在腳跟。"}};
 const FLOW = {"back": {"see": "小腿離開鞋舌、手掉到後面、板頭變輕，大腿很快就酸。", "why": "可能原因：① 重心太後、靠腳跟撐 ② 雪鞋屈不下去：太硬、扣太緊，或腳踝活動度不夠（見 🥾 雪鞋 Flex）③ 雪鞋太鬆，沒得靠 ④ 怕速度、身體往山上縮 ⑤ 加壓時只屈膝：腳踝沒跟著屈，髖就一定向後（見 📐 為什麼只屈膝會坐後）", "cue": "加壓時髖、膝、踝一起屈；腳趾在鞋裡微微勾起，脛骨自然貼住鞋舌。不是鎖死腳踝，腳踝照樣屈伸吸震；也不是一直死壓向前。換彎起身那一下最容易脫離：可以改用「收腳」，把雙腳向後拉回身體下方，而不是把整個人向前推。", "drill": [["shuffle", "Shuffle 前後滑步"], ["hockey", "原地急停"]], "check": "板頭一直有控制，不用靠板尾掃也轉得到。"}, "fwd": {"see": "腳趾很壓、小腿累，板尾輕飄飄甩出。", "why": "可能原因：① 重心太前 ② 用彎腰代替屈膝屈踝 ③ 鞋的前傾角度太大 ④ 雪鞋太軟，一壓就塌", "cue": "腳掌踩平，屈膝屈踝而不是彎腰。", "drill": [["shuffle", "Shuffle 前後滑步"], ["trav", "斜滑降"]], "check": "出彎板尾不甩，壓力回到腳掌中間。"}, "look": {"see": "眼看雪板，頭和上身往下縮，轉彎慢。", "why": "可能原因：① 視線太近 ② 還不信任雪板 ③ 上身向前低", "cue": "看下一個彎的位置，雪杖點在前面。", "drill": [["trav", "斜滑降"], ["short", "短彎"]], "check": "頭先看向新方向，身體自然跟上。"}, "late": {"see": "彎頂打滑，要靠彎底大力煞才控得住速度。", "why": "可能原因：① 換刃後太晚把重量交給新外腳 ② 換刃時重心還沒過去 ③ 怕 fall line、想快點過去", "cue": "彎一開始就交給新外腳，不要等過了 fall line。", "drill": [["lift", "提內腳"], ["hockeyT", "斜滑降中急停"]], "check": "彎上半已經有壓力，彎形圓、不用急煞。"}, "even": {"see": "轉得慢，兩塊板分開走、彎很大。", "why": "可能原因：① 沒有主要支撐腳 ② 外腳立刃不夠 ③ 害怕、想雙腳一起撐", "cue": "逐步把重量交給外腳，內腳輕輕跟。", "drill": [["hockey", "原地急停"], ["javelin", "Javelin"]], "check": "外腳腳掌壓力明顯多過內腳，彎形穩定。"}, "rot": {"see": "肩膀先轉、板尾甩出，外腳受不到力。", "why": "可能原因：① 用上身扭身轉板 ② 立刃不夠、要靠扭才轉得到 ③ 沒有上下身分離", "cue": "腳轉，上身面向下坡。", "drill": [["pivot", "Pivot slip"], ["hockey", "原地急停"]], "check": "上身一直面向下坡也轉得到彎。"}, "phantom": {"see": "向後跌時髖掉到膝蓋以下、手向後、想站起來。", "why": "可能原因：① 失平衡後硬撐 ② 疲勞、大腿後側冷 ③ 本能想站起來", "cue": "放棄：雙腳併攏、手放前、坐到側邊。", "drill": [["phantom", "向後跌"]], "check": "跌的時候膝蓋沒受扭力，停住才起身。"}};
-const STANCE_SHORT = {"phantom": "向後跌硬撐：下坡板尾變槓桿，膝蓋向內扭。", "rot": "上身扭板：上身跟著板轉，外腳受力變少。", "late": "重心轉移太晚：彎頂打滑，要靠煞車控速。", "look": "盯著腳看：上半身彎、屁股往後，入彎晚。", "back": "重心偏後：板頭沒有壓力，大腿很快就累。", "fwd": "重心太前：板尾打滑，出彎放不掉。", "even": "雙腳平均：外腳咬不牢，容易變成 A 字腿。"};
+Object.assign(FLOW, {"split": {"see": "已經壓住外腳，但內板板頭往外飄，兩支板頭分開（V 字開口朝前），腳越拉越開。", "why": "可能原因：① 只轉移了重量，內腳沒有換刃，還留在舊 edge ② 內腳站直沒彎，立刃時它到不了新 edge ③ 換刃時只顧外腳，內腳失去控制", "cue": "重量交給外腳那一下，內腳同一刻一起立刃（轉到小趾邊），兩隻小腿保持平行。", "drill": [["rail", "Railroad tracks"], ["lift", "提內腳"]], "check": "雪上兩條痕一直平行，換彎時不用把腳拉回來。"}, "stemP": {"see": "入彎前外腳板尾先推出去，兩支板尾分開（V 字開口朝後），彎頂打滑。", "why": "可能原因：① 用推板來「壓」外腳，身體沒有移過去 ② 怕 fall line，想先用半個犁式煞住 ③ 換刃時重心留在舊彎", "cue": "不要推板；是髖移到新外腳上方，兩支板同時換刃，讓 sidecut 帶進彎。", "drill": [["rail", "Railroad tracks"], ["trav", "斜滑降＋Garland"]], "check": "彎頂看不到板尾甩出的雪粉，兩條痕從換刃開始就平行。"}});
+const STANCE_SHORT = {"split": "內腳留在舊刃：沒有重量的內板照舊方向走，板頭分開。", "stemP": "推板尾：外板繞著板頭轉開，板尾分開，彎頂打滑。", "phantom": "向後跌硬撐：下坡板尾變槓桿，膝蓋向內扭。", "rot": "上身扭板：上身跟著板轉，外腳受力變少。", "late": "重心轉移太晚：彎頂打滑，要靠煞車控速。", "look": "盯著腳看：上半身彎、屁股往後，入彎晚。", "back": "重心偏後：板頭沒有壓力，大腿很快就累。", "fwd": "重心太前：板尾打滑，出彎放不掉。", "even": "雙腳平均：外腳咬不牢，容易變成 A 字腿。"};
 for (const k in STANCE_SHORT) if (STANCE[k]) STANCE[k].short = STANCE_SHORT[k];
 const CMP_DEFAULT = 'back', CMP_BY_LEVEL = {phantom:'phantom', hockey:'rot', hockeyT:'rot', stem:'even', bpt:'late', dpt:'late', beg:'even', mid:'late', slip:'look', trav:'look', lslip:'look', lslipT:'late', shuffle:'back', leaf:'back', javelin:'even', oneski:'back', rail:'back'};
 let cmpOn = false, lastCyc = null;
