@@ -125,6 +125,16 @@ async function coachPage(b, url, name) {
     check(name + ' three-joint compare', on[0] && on[1] === 'back', on.join());
     await pg.click('#cmpBtn'); await pg.click('[data-tab="watch"]'); await pg.click('[data-st="ok"]'); await pick(pg, 'carve'); await pg.click('[data-tab="why"]');
   }
+  if (await pg.$('#stgCard')) {   // ski only: stage-by-stage mistakes card: every stage renders rows, and a 3D button opens the comparison
+    await pg.click('[data-tab="learn"]');
+    const ids = await pg.$$eval('[data-stg]', bs => bs.map(b => b.dataset.stg));
+    const counts = [];
+    for (const id of ids){ await pg.click('[data-stg="' + id + '"]'); counts.push(await pg.$$eval('#stgBody .stgRow', r => r.length)); }
+    await pg.click('[data-stg="s4"]'); await pg.click('[data-sgo="2"]'); await pg.waitForTimeout(400);
+    const st = await pg.evaluate(() => [document.body.classList.contains('cmp'), document.querySelector('[data-st].on')?.dataset.st]);
+    check(name + ' stage mistakes', ids.length === 9 && counts.every(n => n >= 3) && st[0] && st[1] === 'split', ids.length + '|' + counts.join() + '|' + st.join());
+    await pg.click('#cmpBtn'); await pg.click('[data-tab="watch"]'); await pg.click('[data-st="ok"]'); await pick(pg, 'carve'); await pg.click('[data-tab="why"]');
+  }
   if (await pg.$('[data-hipv]')) {   // ski only: hip rotation overlay turns on and writes its line into the HUD
     await pg.click('[data-hipv]'); await pg.waitForTimeout(1500);
     const st = await pg.evaluate(() => [!!document.querySelector('[data-t="hip"].on'), [...document.querySelectorAll('#hud span')].some(x => x.style.color === 'rgb(255, 159, 28)' && /\d+°|\S/.test(x.textContent))]);

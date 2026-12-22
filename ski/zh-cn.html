@@ -34,6 +34,12 @@ button.primary{background:var(--accent);color:#0f1419;border-color:var(--accent)
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%}
 .seg button{padding:8px 2px;font-size:12px}
 .seg button.on{background:var(--accent);color:#0f1419;font-weight:600}
+.stgRow{border-top:1px solid #2a3540;padding:8px 0;font-size:13px;line-height:1.5}.stgRow>div{margin-top:3px}
+.stgL{display:inline-block;min-width:2.6em;color:#8fa3b0;font-size:11px;margin-right:6px}
+.stgK{font-size:10px;padding:1px 6px;border-radius:8px;background:#2a3540;color:#cfd8dc;white-space:nowrap}
+.stgK.k-tilt{background:#1e4d3a;color:#3ddc84}.stgK.k-fa,.stgK.k-lat,.stgK.k-time{background:#4a3a1a;color:#ffc857}.stgK.k-twist{background:#4a1f2a;color:#ff6b81}.stgK.k-eq{background:#203a55;color:#7cc4ff}
+.stgRow details summary{cursor:pointer;color:var(--accent);font-size:12px;margin-top:4px}.stgRow details>div{margin-top:3px}
+.stgBtns{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.stgBtns button{font-size:12px;padding:6px 10px}
 input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
 .card h2{font-size:15px;margin:0 0 6px}
@@ -419,6 +425,12 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
   </details>
   </section>
   <section data-pane="learn">
+  <div class="card" id="stgCard">
+    <h3 style="margin:0 0 6px">📋 各阶段常见错误与修正</h3>
+    <p class="note" style="margin:0 0 6px">所有错误都是三个输入出问题：倾侧（edge 角）、压力（前后、左右、时机），以及扭转（rotation）。顺序：先检查装备合不合脚，再找哪个输入出问题，最后才谈姿势。</p>
+    <div class="seg" id="stgSeg" style="grid-template-columns:repeat(3,1fr)"></div>
+    <div id="stgBody"></div>
+  </div>
   <div class="card" id="liftCard">
     <h3 style="margin:0 0 6px">🦶 提内脚 drill：分 5 级</h3>
     <p class="note" style="margin:0 0 6px">由易到难，每级做稳才去下一级。目的是证明重量真的在外脚，不是练抽脚。</p>
@@ -2515,6 +2527,80 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+/* stage-by-stage common mistakes (Learn tab). k = which input went wrong; go = 3D demo; dl = drill level */
+const STG_IN = {tilt:'倾侧 Tilt', fa:'压力・前后', lat:'压力・左右', time:'压力・时机', twist:'扭转 Twist', eq:'装备'};
+const STG = [
+ {id:'eq', tab:'🥾 装备', name:'前置：装备合脚', goal:'先排除装备才好诊断技术：boot 不合脚会伪装成所有技术错误。', rows:[
+  {s:'Boot 太大／太松，脚跟浮起', k:'eq', c:'脚在 boot 里先动，力传到板有空行程', f:'扣紧后脚跟要锁得住；胫贴鞋舌时脚跟不浮起。不行就是 shell 尺寸问题，不要用厚袜填。', d:'穿 boot 慢 squat＋单脚站：胫不离鞋舌、脚跟不浮起', m:'脚先动、boot 再动、板最后才动：edge 又晚又不准。提内脚时脚跟浮起，多半是用抽脚取代转移重量，也可能是 boot 太松。Shell fit：拿掉内靴，脚趾顶前，脚跟与 shell 之间约 1–2 指（15–30 mm）；超过 2 指通常太大，内靴压实后会更松。', p:'三关节弯到滑行姿势，脚跟不浮、脚趾不顶死、脚背不麻', t:'同一个动作有时咬住有时 skid'},
+  {s:'Boot 太窄／压脚背，滑一阵就麻痛', k:'eq', c:'身体避痛，自动卸力、坐后、不敢压外脚', f:'分清是长度、宽度（last）还是脚背高度不对；找 boot fitting 处理，不要松扣滑。', d:'穿着站 15–20 分钟再屈伸，记下哪里麻痛', m:'表面像胆量问题，其实是身体避痛。扣太紧也会：小腿那两个扣约两指紧就够，要用手掌压才扣得上就太紧。', p:'滑半天不麻不痛，才开始练技术', t:'外脚痕浅，常常卸到内脚'},
+  {s:'Flex 太软／太硬', k:'eq', c:'太软压到底都空；太硬踝弯不了，要弯髋坐后补偿', f:'Flex 要配合体重、速度和脚踝活动度；压到底都空先查 boot 有没有扣松。', d:'平地压胫：胫贴鞋舌、踝有弯、髋不用往后坐', m:'太软：压胫压到底都空，板头不进弯。太硬：踝弯不了，只能弯髋、坐后补偿。', p:'压胫时板头有反应，不用整个人扑前', t:'板头痕淡、板尾 skid', go:{card:'flexCard'}},
+  {s:'板太长／太硬／edge 钝', k:'eq', c:'Sidecut 和硬度决定半径下限；edge 钝怎么立刃都 skid', f:'初学用短一点软一点的板；定期磨 edge。冰面 skid 先查 edge，再查人。', d:'同一斜面换一对状态好的板，滑一趟对照', m:'板的 sidecut 和硬度决定它转多急；edge 钝，怎么立刃都会 skid，不是你不会 carve。Edge 钝也会让人不信任外板，变成 A-frame。', p:'换板后症状消失，就是装备问题，不要再练错方向', t:'整条痕都 skid，没有一段咬得住'}]},
+ {id:'s0', tab:'0 初上雪', name:'0 初上雪', goal:'站得稳、停得住、不怕 fall line。', rows:[
+  {s:'后坐', k:'fa', c:'只弯膝，不弯踝和髋', f:'踝膝髋三关节一起弯，站在脚掌中间，胫轻贴鞋舌，不是死命顶。', d:'平地／缓坡 shuffle、慢 squat，全程胫不离鞋舌', dl:'shuffle', m:'膝往前、髋留后，重心落到板尾；板头变轻，转向和煞车一起失效。原理 tab 的 📐 三关节有详细说明。', p:'滑行时手在视线内、胫有接触、不是只有大腿累', t:'板尾痕深、板头痕淡', go:{lv:'beg', st:'back'}},
+  {s:'锁死膝盖站直', k:'fa', c:'关节锁死，没有吸震行程', f:'三关节微弯当弹簧，不是蹲低。', d:'缓坡直滑，吸收小起伏或小跳', m:'关节锁死就没有吸震行程，地形一推重心就出界。', p:'过起伏上身不弹起、板不离雪', t:'痕断断续续'},
+  {s:'看脚尖、手往后', k:'fa', c:'头和手往后，重心跟着往后；看得近反应慢', f:'眼睛看想去的方向，手放前在视线边缘。', d:'选一个远的目标点滑过去', m:'头一低，上身往前弯、屁股往后顶，等于变相坐后；视线短，所有反应都慢。', p:'全程看得到目标，不用低头', t:'痕左右飘', go:{lv:'beg', st:'look'}}]},
+ {id:'s1', tab:'1 犁式', name:'1 犁式（Wedge）', goal:'用弯形控速，不是用煞车控速。', rows:[
+  {s:'两脚平均用力，转不了弯', k:'lat', c:'两支板互相顶住，没有一支主导', f:'重量交给外脚，内脚只是跟着。', d:'Garland：横滑进 fall line 再转回来，感受外脚承重', dl:'trav', m:'犁式两支板都用内刃，方向相反、互相顶住。哪支承重多，就往那支的方向转；平均就哪支都不赢。', p:'左右都转得了，不用扭上身', t:'两条痕一样深', go:{lv:'beg', st:'even'}},
+  {s:'推板尾开大犁式煞车', k:'twist', c:'推板尾＝扭转＋打滑：减得了速，但学不到用弯形控速', f:'收窄犁式，把弯做完、横过 fall line 才是控速。', d:'窄犁式大弯，数着做完每个弯', m:'速度是减了，但靠煞车，不是靠弯形；陡一点就失效，犁式也会越开越大。', p:'速度靠弯形稳定，犁式不用越开越大', t:'痕宽、雪往两边推'},
+  {s:'内膝塌入（膝内扣）', k:'tilt', c:'内脚膝盖往内塌，它的内刃咬得太深', f:'双膝指向板头方向，髋和膝一起进弯。', d:'窄犁式慢滑，留意双膝距离', m:'犁式的内板（弯内那支）正在用内刃，方向和弯相反。膝盖塌入令它咬得更深，和外板打架，转不了。膝内扣也是前十字韧带最常见的受伤姿势。', p:'双膝和板同方向，不会挤在一起', t:'内板痕比外板深'}]},
+ {id:'s2', tab:'2 Stem', name:'2 Stem 过渡', goal:'进弯不踏小步，重量早早交给新外脚。', rows:[
+  {s:'进弯踏小步开板（stem）', k:'time', c:'重量还在新内脚，外板没有压力，只好踏出去找 edge', f:'进弯前先把重量交给新外脚，内脚变轻、跟着，不要踏出去。', d:'提内脚分级：斜滑提板尾 → 进弯前提 → 连续弯；提的时候脚跟不准在 boot 里浮起', dl:'lift', m:'不是脚的问题，是重量的问题：外板没有压力就没有抓力，所以要踏出去。原理 tab 的「∥ 两支板不平行」有 3D 对照。', p:'进弯没有小步痕，内板自然跟着', t:'弯头有一小段分叉痕', go:{lv:'mid', st:'stemP'}},
+  {s:'上身先转，带着板转', k:'twist', c:'上身的转动传下去扭板，打滑进弯、edge 晚咬', f:'上身保持朝 fall line，双脚在下方转。', d:'Garland，双手横拿雪杖在胸前，检查上身方向', dl:'trav', m:'板放平没有抓力时扭上身，下身会反方向转，板尾甩出去，所以进弯一定打滑。原理 tab 的 🔩 有解释。', p:'上身稳定，板在下方换边', t:'弯头痕宽而散', go:{lv:'mid', st:'rot'}},
+  {s:'太急并板', k:'time', c:'还没转完就并，内板还咬住旧刃，两支板打架', f:'等板转过 fall line 才并；并板是结果，不是动作。', d:'半犁式慢做：开 → 转 → 并，三拍分明，再慢慢合起来', dl:'stem', m:'内板还在旧刃时硬拉过来，两支板朝不同方向，弯中就会交叉或打滑。', p:'并板时机在弯中后段，不用硬拉', t:'弯中痕交叉'}]},
+ {id:'s3', tab:'3 平行', name:'3 基础平行', goal:'外脚主导、上下身分离、弯形完整。', rows:[
+  {s:'两脚 50/50，不敢交给外脚', k:'lat', c:'内板分走压力，外板咬不住', f:'外脚当主板，内脚轻到随时提得起来。', d:'提内脚平行弯、单脚斜滑', dl:'lift', m:'抓力靠压力。内板分走压力，外板 edge 就咬不住，一陡就 skid 走。', p:'弯中提得起内板而不失平衡', t:'两条痕一样深，弯尾散开', go:{lv:'mid', st:'even'}},
+  {s:'弯尾 skid（最常见）', k:'fa', c:'多半不是弯尾出问题，是弯头就输了', f:'进弯前先恢复胫接触：把脚收回身体下方（不是整个人扑前），先压胫再转。', d:'Garland 练进弯段；换刃时弯脚收脚，不要弹起伸直', dl:'trav', m:'换刃伸直时胫离开鞋舌，板头飘、不进弯；到弯尾只能扭板尾 skid 补救。看动作 tab 时间串行的「胫骨贴鞋舌」一行就看得到。', p:'弯头板头立刻进弯，弯尾痕收窄', t:'弯头痕淡、弯尾痕宽散', go:{lv:'mid', st:'back'}},
+  {s:'Z 字弯：还没完成就转下一个', k:'time', c:'弯形不完整，没有控速段', f:'每个弯做到横过 fall line，速度稳定才进下一个。', d:'数拍大弯：进弯 — 弯底 — 完成，再转', m:'弯形不完整，速度越积越快，最后只能靠刹停。', p:'连续弯速度不会越滑越快', t:'痕是 Z 字直线段，不是圆弧'},
+  {s:'用肩膀和髋扭板', k:'twist', c:'扭出来的转向一定 skid，edge 永远迟到', f:'双脚在稳定的上身下方转，用 pole plant 定节奏。', d:'Pivot slip：上身朝山下，双脚左右 pivot', dl:'pivot', m:'上身扭板，板尾甩出去，外脚受不了力。该动的是大腿在骨盆下方转：原理 tab 🔩 可以在 3D 看髋转动。', p:'上身方向稳定，板转得快而安静', t:'痕宽、雪花大', go:{lv:'mid', st:'rot'}}]},
+ {id:'s4', tab:'4 Carving', name:'4 Carving', goal:'用 sidecut＋edge 角转弯，不扭板。', rows:[
+  {s:'扭板假装 carve（全程 skid）', k:'twist', c:'一有扭转，板就横移，sidecut 没机会作用', f:'进弯只做立刃（tilt）＋交给外脚（pressure），不扭。', d:'Railroad tracks：缓坡只立刃，看两条细痕', dl:'rail', m:'Skid 不是 carve 的弱化版，而是另一种转向方法。', p:'雪面留下两条细线，没有散雪', t:'痕宽而毛，不是细线', go:{lv:'carve', st:'rot'}},
+  {s:'整个人倾入弯，没有角差', k:'tilt', c:'全身倾进去，重心落入弯内，外板卸压', f:'髋做出角差、肩膀保持较平，外脚承重为主。', d:'缓坡 carve，检查肩线和内手有没有掉下去', m:'只倾侧不做角差，edge 角就等于身体倾斜角，无法再加；落入弯内时内脚被迫承重。外脚要承担几成重量没有固定数字，「大部分在外脚」是感觉指针。原理 tab 有 Edge 力线。', p:'外板痕深而细、内板痕浅', t:'内板痕深、身体落入弯内', go:{card:'eflCard'}},
+  {s:'A-frame：内板比外板平', k:'tilt', c:'内脚没有跟着立刃，两支板 edge 角不同，转不同半径', f:'内脚和外脚一起立刃（内脚转到小趾边），内脚弯短；两只小腿保持平行。', d:'Railroad tracks，留意两只小腿平不平行', dl:'rail', m:'Edge 角不同，两支板沿 sidecut 画出不同半径的弧：外板转得急、内板转得慢，膝盖挤在一起，两支板分开。Edge 钝也会让人不信任外板，变成 A-frame。', p:'从正面看两只小腿平行', t:'内板痕宽而浅、外板痕细；两条痕不平行', go:{lv:'carve', st:'split'}},
+  {s:'Park and ride：一进弯就锁死', k:'tilt', c:'Edge 角一开始就到底，之后无法再加', f:'Edge 角从进弯慢慢加，到弯底（apex）最大，之后放。', d:'大弯数拍，慢慢加 edge', m:'弯形被板的半径锁死，速度和半径都不受你控制，从斜坡一边冲到另一边。', p:'弯形圆、半径控制得了', t:'等半径的弧，弯尾突然 skid'},
+  {s:'换刃弹起伸直', k:'time', c:'伸直卸压时胫离鞋舌、板头飘', f:'换刃时弯脚收脚过（flexion release），保持胫接触进新弯。', d:'连续弯，头顶高度保持稳定', m:'下一个弯一开始就 skid，要整个弯追回来。', p:'换边那一下板头立刻咬新 edge', t:'换刃位置痕断开或散开'},
+  {s:'压得太前', k:'fa', c:'重心过了板头，板尾没有压力', f:'平衡回脚掌中间，胫有接触但不死顶。', d:'Carve 中前后微调，感受板尾咬不咬', m:'板尾没有压力就洗掉，变成 skid。高端者常见：不是越前越好。', p:'板尾跟着板头走同一条线', t:'板尾痕往外散', go:{lv:'carve', st:'fwd'}}]},
+ {id:'s5', tab:'5 短弯', name:'5 短弯／陡坡', goal:'陡坡用弯形＋edge 抓力控速，不靠刹停。', rows:[
+  {s:'一怕就往山靠、坐后', k:'fa', c:'本能往山靠，重心进入山侧，edge 咬不住', f:'重心跟着板走出 fall line，上身朝山下。', d:'蓝道先练熟连续侧滑，不要直接上黑道练', dl:'lslip', m:'往山靠令外板（下坡板）没有压力，edge 咬不住就往下滑；人越怕越往后，越滑越快。', p:'陡坡也保持胫接触和外脚承重', t:'痕往山下散开', go:{lv:'short', st:'back'}},
+  {s:'每个弯刹停一次', k:'time', c:'刹停 — 再出发，没有节奏', f:'弯底用 edge 磨速，接着做完弯，连续不停。', d:'侧滑 → 转向 → grip 串连，逐步缩短停顿', dl:'lslipT', m:'速度控制变成一段一段，又累又危险。', p:'连续短弯速度稳定', t:'痕一段一段断开'},
+  {s:'看脚下、雪杖乱插', k:'time', c:'看得近，所有动作慢半拍', f:'眼睛看下一个弯，进弯前一下 pole plant 定拍。', d:'跟着 pole plant 节奏做短弯', dl:'short', m:'雪杖变成扶手，不是节奏器。', p:'节奏均匀，不用看板', t:'弯距忽大忽小', go:{lv:'short', st:'look'}}]},
+ {id:'s6', tab:'6 猫跳／粉雪', name:'6 Mogul／粉雪／不整地', goal:'双脚独立吸收地形，选线优先于速度。', rows:[
+  {s:'脚硬，或吸收时机错', k:'time', c:'脚不动就被 bump 弹起；吸收完不伸回，下一个就没有行程', f:'上 bump 时弯脚收膝（像收起落架），过了顶立刻伸脚下坑，保持板贴雪。', d:'慢速 mogul，专注头顶高度保持一致', dl:'mogul', m:'脚的行程有限：一直缩不伸回，人会越缩越低，大腿很快烧。', p:'板贴着雪面，不弹起', t:'痕在 bump 顶断开'},
+  {s:'双脚锁死一起动', k:'lat', c:'左右脚地形不同，锁死就一支离雪一支咬死', f:'双脚独立伸缩，上身当稳定平台；mogul 用窄一点的站距。', d:'不整地慢滑，逐脚吸收', m:'两支板分太开，一支在 bump 一支在坑，更难处理。', p:'上身平稳，两支板都贴雪', t:'一边痕深一边没痕', go:{lv:'mogul'}},
+  {s:'粉雪：坐后想让板头浮起', k:'fa', c:'坐后板头乱飘、转不了，大腿很快烧', f:'站回中间、双板当一个平台，站距收窄一点；靠速度浮，不是靠坐后。', d:'缓坡粉雪直滑，感受浮起再转弯', m:'「粉雪要坐后」是旧板年代的说法；现代宽板有 rocker，站中间就浮得起来。压太前一样会潜进雪。粉雪两支板的重量可以平均一点。', p:'板头浮在雪面，双脚一起立刃转弯', t:'板头痕消失＝潜进雪里'},
+  {s:'直冲 fall line 失速', k:'time', c:'不选线，速度说了算', f:'先选线、定弯形，速度是结果。', d:'Mogul 逐个 bump 规划落点，雪杖插 bump 顶', m:'技术没有发挥空间。', p:'速度由路线控制', t:'痕直下，没有弯形'}]}
+];
+const SKID = [
+ ['主动 skid（正确）', '弯形完整、速度受控、雪花均匀', '有意识地用扭转和 edge 角调节横移量', '不用改，这是工具'],
+ ['弯尾 skid', '弯头淡、弯尾散', '弯头胫离鞋舌，或换刃伸直：板头不进弯，弯尾扭板补救', '回头查弯头：收脚、恢复胫接触、先压胫再转'],
+ ['全程 skid 假装 carve', '整条痕宽而毛', '进弯有扭转，sidecut 没有作用', 'Railroad tracks，只做立刃＋压力'],
+ ['板尾洗掉', '板尾往外散', '压得太前，板尾没有压力', '平衡回脚掌中间'],
+ ['Chatter 跳动', '痕一格一格、板震，多半在弯尾', '弯尾力最大，又有侧向煞住的力（例如顶住外脚），edge 咬得太紧（角太大、edge 太利、雪太黏）：咬住、弹开、再咬', '弯尾减少 edge 角，让它 skid 而不是跳；重心持续横越两支板；两者都不行，找人检查板'],
+ ['装备 skid', '怎么做都咬不住，换板马上好', 'Boot 太松、flex 不对、edge 钝', '先修装备，不要用技术补偿']
+];
+let stgCur = 'eq';
+function renderStg(){
+  const seg = document.getElementById('stgSeg'); if (!seg) return;
+  seg.innerHTML = STG.map(g => '<button data-stg="' + g.id + '" class="' + (g.id === stgCur ? 'on' : '') + '">' + g.tab + '</button>').join('') + '<button data-stg="skid" class="' + (stgCur === 'skid' ? 'on' : '') + '">Skid 专题</button>';
+  const box = document.getElementById('stgBody');
+  if (stgCur === 'skid'){
+    box.innerHTML = '<p style="margin:6px 0">Skid 是一种转向方法（扭转＋横移），不是 carve 失败的另一种说法。陡坡控速、短弯、mogul 都需要主动 skid；错的是不受控的 skid。</p>' + SKID.map(r => '<div class="stgRow"><b>' + r[0] + '</b><div><span class="stgL">征状</span>' + r[1] + '</div><div><span class="stgL">成因</span>' + r[2] + '</div><div><span class="stgL">处理</span>' + r[3] + '</div></div>').join('');
+  } else {
+    const g = STG.find(x => x.id === stgCur);
+    box.innerHTML = '<p style="margin:6px 0"><b>' + g.name + '</b><br>' + g.goal + '</p>' + g.rows.map((r, i) => '<div class="stgRow"><div><b>' + r.s + '</b> <span class="stgK k-' + r.k + '">' + STG_IN[r.k] + '</span></div>' +
+      '<div><span class="stgL">原因</span>' + r.c + '</div><div><span class="stgL">修正</span>' + r.f + '</div><div><span class="stgL">Drill</span>' + r.d + '</div>' +
+      '<details><summary>看详细</summary><div><span class="stgL">机制</span>' + r.m + '</div><div><span class="stgL">合格</span>' + r.p + '</div><div><span class="stgL">雪痕</span>' + r.t + '</div></details>' +
+      ((r.go || r.dl) ? '<div class="stgBtns">' + (r.go ? '<button data-sgo="' + i + '">' + (r.go.card ? '📖 看原理' : r.go.st ? '⇆ 3D 对照' : '▶ 3D 示范') + '</button>' : '') + (r.dl ? '<button data-sdl="' + r.dl + '">▶ 3D drill</button>' : '') + '</div>' : '') + '</div>').join('');
+  }
+  seg.querySelectorAll('[data-stg]').forEach(b => b.onclick = () => { stgCur = b.dataset.stg; renderStg(); });
+  box.querySelectorAll('[data-sgo]').forEach(b => b.onclick = () => {
+    const go = STG.find(x => x.id === stgCur).rows[+b.dataset.sgo].go;
+    if (go.card){ setTab('why'); const c = document.getElementById(go.card); if (c){ c.open = true; setTimeout(() => c.scrollIntoView({behavior:'smooth', block:'start'}), 60); } return; }
+    if (go.lv) setLevel(go.lv);
+    setStance(go.st || 'ok'); setCmp(!!(go.st && go.st !== 'ok')); scrollTo({top:0, behavior:'smooth'});
+  });
+  box.querySelectorAll('[data-sdl]').forEach(b => b.onclick = () => { setLevel(b.dataset.sdl); setStance('ok'); setCmp(false); scrollTo({top:0, behavior:'smooth'}); });
+}
+renderStg();
 })();
 </script>
 <script>
