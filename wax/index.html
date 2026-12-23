@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>打蠟同邊刃保養</title>
+<meta name="claude:search" content="Step-by-step guide to waxing and edge care for skis and snowboards. Pick a routine (no-iron wax before a trip, on-hill top-up, edge rust, after skiing, hot wax) and follow animated steps with what to do, the common mistake and why. Dark theme, in Cantonese, Traditional and Simplified Chinese and English.">
+<style>
+:root{--bg:#0f1419;--card:#171e26;--line:#2a3440;--text:#e6edf3;--muted:#8b98a5;--accent:#4cc9f0;--ok:#22c55e;--bad:#ef4444;--warn:#ffb020}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans TC",sans-serif}
+header{max-width:720px;margin:0 auto;padding:16px 16px 0}
+header h1{font-size:20px;margin:0}
+header p{color:var(--muted);margin:4px 0 0;font-size:13px}
+main{max-width:720px;margin:0 auto;padding:12px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.seg{display:grid;gap:4px}
+.seg button,.wrap button,button{background:#0f1419;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 6px;font-size:13px;cursor:pointer}
+button.on{background:var(--accent);color:#0f1419;font-weight:600;border-color:var(--accent)}
+.wrap{display:flex;flex-wrap:wrap;gap:6px}
+.wrap button{padding:6px 10px}
+h2{font-size:17px;margin:0 0 6px}
+h3{font-size:15px;margin:10px 0 4px}
+.note{color:var(--muted);font-size:12px;margin:6px 0 0}
+.stepHead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.dots span{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
+.dots span.done{background:var(--ok)}
+.dots span.cur{outline:2px solid var(--accent)}
+svg.scene{width:100%;height:auto;background:#0b1016;border-radius:10px;display:block}
+ul{margin:4px 0;padding-left:20px}
+li{margin:2px 0}
+.ok h3{color:var(--ok)} .bad h3{color:var(--bad)} .why h3{color:var(--warn)} .chk h3{color:var(--accent)}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.nav button{padding:10px}
+.quiz button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px}
+.quiz button.right{border-color:var(--ok)} .quiz button.wrong{border-color:var(--bad)}
+.banner{border-left:3px solid var(--warn);padding:6px 10px;background:#1d1a12;border-radius:0;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <select id="langSel" aria-label="Language" style="float:right;margin-left:8px;background:#171e26;color:#e6edf3;border:1px solid #2a3440;border-radius:8px;padding:4px 6px;font-size:12px"><option value="index.html" selected>廣東話（香港）</option><option value="zh-tw.html">繁體中文（台灣）</option><option value="zh-cn.html">简体中文（中国大陆）</option><option value="en.html">English</option></select>
+  <h1>🕯 打蠟同邊刃保養</h1>
+  <p>雙板單板都啱用。揀你而家想做乜，逐步跟住做。</p>
+</header>
+<main>
+  <div class="card" style="margin-top:12px">
+    <div class="seg" id="gear" style="grid-template-columns:1fr 1fr"><button data-g="ski">🎿 雙板</button><button data-g="sb">🏂 單板</button></div>
+    <div class="wrap" id="flows" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card" id="stepCard">
+    <div class="stepHead"><h2 id="stepTitle"></h2><span class="note" id="stepNo"></span></div>
+    <div class="dots" id="dots"></div>
+    <svg class="scene" id="scene" viewBox="0 0 320 150"></svg>
+    <div class="ok"><h3>✅ 正確做法</h3><ul id="okList"></ul></div>
+    <div class="bad"><h3>❌ 常見錯誤</h3><ul id="badList"></ul></div>
+    <div class="why"><h3>⚠️ 點解</h3><p id="why" style="margin:0"></p></div>
+    <div class="chk"><h3>👌 自己檢查</h3><p id="chk" style="margin:0"></p></div>
+    <div class="nav"><button id="prev">← 上一步</button><button id="next">下一步 →</button></div>
+  </div>
+
+  <div class="card" id="whyCard">
+    <h2>🔬 點解要打蠟</h2>
+    <svg class="scene" viewBox="0 0 320 120">
+      <rect x="0" y="12" width="320" height="34" fill="#334155"/><path d="M0 46 L8 46 L10 40 L14 40 L16 46 L28 46 L30 40 L34 40 L36 46 L48 46 L50 40 L54 40 L56 46 L68 46 L70 40 L74 40 L76 46 L88 46 L90 40 L94 40 L96 46 L108 46 L110 40 L114 40 L116 46 L128 46 L130 40 L134 40 L136 46 L148 46 L150 40 L154 40 L156 46 L168 46 L170 40 L174 40 L176 46 L188 46 L190 40 L194 40 L196 46 L208 46 L210 40 L214 40 L216 46 L228 46 L230 40 L234 40 L236 46 L248 46 L250 40 L254 40 L256 46 L268 46 L270 40 L274 40 L276 46 L288 46 L290 40 L294 40 L296 46 L308 46 L310 40 L314 40 L316 46 L320 46 L320 50 L0 50 Z" fill="#fde047"/>
+      <rect x="0" y="54" width="320" height="8" fill="#4cc9f0" opacity=".8"/>
+      <path d="M0 120 L0 70 L8 62 L16 72 L24 62 L32 72 L40 62 L48 72 L56 62 L64 72 L72 62 L80 72 L88 62 L96 72 L104 62 L112 72 L120 62 L128 72 L136 62 L144 72 L152 62 L160 72 L168 62 L176 72 L184 62 L192 72 L200 62 L208 72 L216 62 L224 72 L232 62 L240 72 L248 62 L256 72 L264 62 L272 72 L280 62 L288 72 L296 62 L304 72 L312 62 L320 72 L320 120 Z" fill="#dbe7f3"/>
+      <g font-size="11" text-anchor="middle"><text x="160" y="32" fill="#e6edf3">板底（塑膠）</text><text x="160" y="96" fill="#0f1419">雪粒</text></g>
+    </svg>
+    <p class="note"><span style="color:#fde047">■</span> 蠟　<span style="color:#4cc9f0">■</span> 薄薄一層水（示意，實際好薄）</p>
+    <table>
+      <tr><th>問題</th><th>發生緊乜</th><th>點處理</th></tr>
+      <tr><td>濕雪黐住</td><td>水太多，好似吸盤</td><td>蠟令水唔易黏附；刷返啲細紋排水</td></tr>
+      <tr><td>凍雪唔滑</td><td>雪粒又硬又尖，刮住板底</td><td>凍雪用硬啲嘅蠟，雪粒插唔入</td></tr>
+      <tr><td>愈滑愈慢</td><td>蠟磨走，又黐咗污糟</td><td>先清潔再上蠟；免熨斗蠟每日補一次</td></tr>
+    </table>
+    <p class="note">老實講：打蠟點樣減摩擦，研究仲有爭論。有一份濕雪測試發現，上咗蠟嘅板會吸多啲污糟，跑長咗反而慢得快過啱啱刮乾淨、冇上蠟嘅板。所以清潔同薄塗，重要過上得多。</p>
+  </div>
+
+  <div class="card" id="toolCard">
+    <h2>🧰 每樣嘢做乜</h2>
+    <div style="overflow-x:auto"><table>
+      <tr><th>用品</th><th>例子（GALLIUM）</th><th>作用</th><th>新手套裝有冇</th></tr>
+      <tr><td>清潔劑</td><td>CLEANER 300（SX0006）</td><td>溶走舊蠟同污糟</td><td>✅ 細樽</td></tr>
+      <tr><td>固體蠟（塊）</td><td>套裝內 10 g</td><td>底層，搽完用軟木磨</td><td>✅</td></tr>
+      <tr><td>液體蠟（海綿頭罐）</td><td>GENERAL G220（SX0012）／G100（SX0013）</td><td>面層，快手鋪勻</td><td>✅ G100</td></tr>
+      <tr><td>棒形固體蠟</td><td>GENERAL G Joker（SW2254）</td><td>山上補蠟；唔可以用嚟做熱蠟</td><td>—</td></tr>
+      <tr><td>除鏽防鏽筆</td><td>RUST DEFENDER（TU0095）</td><td>筆尾除鏽膠擦浮鏽，筆嘴搽防鏽液；只用喺邊刃</td><td>—</td></tr>
+      <tr><td>軟木</td><td>—</td><td>摩擦生熱，磨勻啲蠟</td><td>✅</td></tr>
+      <tr><td>尼龍刷</td><td>—</td><td>掃走多餘蠟，露返排水細紋</td><td>✅</td></tr>
+    </table></div>
+    <p class="note">新手套裝指 GENERAL G Set（SX0014）：液體蠟 100 ml、清潔劑 60 ml、固體蠟 10 g、軟木、尼龍刷、紙同收納盒，全部唔使熨斗。其他牌子同類用品做法相近，以包裝說明為準。</p>
+    <h3>幾時做</h3>
+    <table>
+      <tr><td>滑嘅日子</td><td>出發前或者開板前上一次液體蠟或者棒形蠟</td></tr>
+      <tr><td>每次滑完</td><td>抹乾板底同邊刃；隔幾日先再滑就搽防鏽</td></tr>
+      <tr><td>每個旅程之前</td><td>做晒「🏠 出發前」六步</td></tr>
+      <tr><td>一季一次</td><td>交店舖磨邊刃、做熱蠟，或者自己學熱蠟</td></tr>
+    </table>
+  </div>
+
+  <div class="banner">清潔劑、液體蠟同防鏽液都含溶劑，可能易燃：開窗、離開火同暖爐，睇清楚樽身警告。邊刃好利，戴手套。</div>
+  <p class="note">參考：GALLIUM 2025–26 產品目錄同產品使用說明、量販店打蠟教學、濕雪滑行測試論文。圖係示意。同任何牌子冇關係。</p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const FLOWS = [
+ {
+  "k": "home",
+  "n": "🏠 出發前（免熨斗）",
+  "steps": [
+   {
+    "a": "look",
+    "t": "睇清楚塊板先",
+    "ok": [
+     "板底向上放穩，兩頭墊高，等板底室溫、乾身",
+     "認住板頭同板尾：之後每一下都由板頭掃去板尾"
+    ],
+    "bad": [
+     "板仲濕或者凍冰冰就開始"
+    ],
+    "why": "水會隔住蠟同板底，蠟黐唔實。",
+    "chk": "手摸板底係乾；有生鏽就先做「🔧 邊刃除鏽」。"
+   },
+   {
+    "a": "wipe",
+    "t": "清潔劑抹走舊蠟同污糟",
+    "ok": [
+     "清潔劑倒落唔甩紙屑嘅廚房紙，由板頭抹去板尾",
+     "紙黑咗就換一面，抹到差唔多冇顏色"
+    ],
+    "bad": [
+     "直接喺污糟嘅板底上蠟"
+    ],
+    "why": "新蠟蓋住污糟，等於將砂同油封喺板底，愈行愈慢。",
+    "chk": "等清潔劑完全乾先做下一步。"
+   },
+   {
+    "a": "rub",
+    "t": "生塗固體蠟",
+    "ok": [
+     "手握蠟塊，好似用蠟筆咁薄薄搽滿成塊板底",
+     "近邊刃嗰條位最快磨走蠟，記得搽到"
+    ],
+    "bad": [
+     "搽到厚厚一嚿嚿"
+    ],
+    "why": "厚蠟唔會行得快啲：多出嚟嘅只會黐雪黐塵，要磨走。",
+    "chk": "斜住光睇，成塊板底有一層均勻嘅霧面。"
+   },
+   {
+    "a": "cork",
+    "t": "用軟木磨勻",
+    "ok": [
+     "軟木平放，快而短咁來回磨，再由板頭推去板尾",
+     "靠速度生熱，唔使死力壓"
+    ],
+    "bad": [
+     "大力但慢慢磨"
+    ],
+    "why": "摩擦生熱令蠟變軟、鋪平，填入板底嘅細紋。",
+    "chk": "霧面變返有光澤，冇一嚿嚿。"
+   },
+   {
+    "a": "spray",
+    "t": "加一層液體蠟",
+    "ok": [
+     "搖勻罐蠟，海綿頭壓落板底，每下出大約一兩個硬幣咁大，薄薄推開",
+     "推到薄晒先再出，一對雙板或者一塊單板大約四下"
+    ],
+    "bad": [
+     "未乾就磨或者即刻落雪"
+    ],
+    "why": "液體蠟靠溶劑帶開，要等溶劑走晒，先會剩低一層蠟。",
+    "chk": "表面睇落同摸落都乾，先做下一步。"
+   },
+   {
+    "a": "brush",
+    "t": "軟木再磨，尼龍刷收尾",
+    "ok": [
+     "乾咗之後用軟木再磨一次",
+     "尼龍刷由板頭掃去板尾，掃到唔再出蠟粉"
+    ],
+    "bad": [
+     "來回亂掃，或者省咗呢步"
+    ],
+    "why": "板底有細紋排水。蠟填滿咗條紋，濕雪會好似吸盤咁黐住。",
+    "chk": "板底有光澤，近睇仲見到細紋。"
+   }
+  ]
+ },
+ {
+  "k": "hill",
+  "n": "⛰ 山上補蠟",
+  "steps": [
+   {
+    "a": "wipe2",
+    "t": "抹乾板底",
+    "ok": [
+     "搵平地除板，企喺雪道外邊",
+     "撥走雪同冰，用布抹乾"
+    ],
+    "bad": [
+     "濕住就搽"
+    ],
+    "why": "水喺中間，蠟搽唔上。",
+    "chk": "手摸冇水漬。"
+   },
+   {
+    "a": "stick",
+    "t": "旋出 1 cm，薄薄搽滿",
+    "ok": [
+     "棒形固體蠟旋出大約 1 cm，搽滿成塊板底",
+     "結塊就即刻搽開，唔好一次過加厚"
+    ],
+    "bad": [
+     "旋太長，一壓就斷"
+    ],
+    "why": "凍嗰陣蠟會硬，薄先推得開。",
+    "chk": "成塊都有薄薄一層。"
+   },
+   {
+    "a": "mat",
+    "t": "用附送墊推勻",
+    "ok": [
+     "收返支蠟、冚好蓋，將墊包住蠟殼做手柄",
+     "由板頭推去板尾，推到冇結塊就可以滑"
+    ],
+    "bad": [
+     "唔推就落雪"
+    ],
+    "why": "結塊會刮住雪，反而慢。",
+    "chk": "推完摸落平滑。"
+   }
+  ]
+ },
+ {
+  "k": "rust",
+  "n": "🔧 邊刃除鏽",
+  "steps": [
+   {
+    "a": "eraser",
+    "t": "用除鏽膠擦走浮鏽",
+    "ok": [
+     "除鏽膠沿住邊刃擦，好似用擦膠咁",
+     "戴手套，手指唔好順住邊刃拖"
+    ],
+    "bad": [
+     "連板底一齊擦"
+    ],
+    "why": "膠入面有磨料，會刮花板底。",
+    "chk": "浮鏽會走。擦唔走、摸到凹窿，就要磨邊刃，交畀店舖。"
+   },
+   {
+    "a": "wipe",
+    "t": "抹走鏽粉同水",
+    "ok": [
+     "用乾淨紙抹走鏽粉，唔好抹上板底",
+     "邊刃要完全乾"
+    ],
+    "bad": [
+     "濕住就搽防鏽液"
+    ],
+    "why": "鐵、水同氧氣一齊先會生鏽。將水封喺入面，等於幫佢生鏽。",
+    "chk": "紙抹過邊刃冇水、冇鏽色。"
+   },
+   {
+    "a": "pen",
+    "t": "搽防鏽液",
+    "ok": [
+     "開蓋，筆嘴貼住邊刃由頭畫到尾，底邊同側邊都要",
+     "通風、遠離火；唔好掂到衫"
+    ],
+    "bad": [
+     "搽到板底或者其他位"
+    ],
+    "why": "油膜隔開水同氧氣。佢係防鏽，唔會將已經有嘅鏽變走。",
+    "chk": "成條邊刃有薄薄一層濕潤光澤。"
+   }
+  ]
+ },
+ {
+  "k": "after",
+  "n": "🌙 滑完／收季",
+  "steps": [
+   {
+    "a": "dryoff",
+    "t": "當日即刻抹乾",
+    "ok": [
+     "抹乾板底、邊刃同固定器",
+     "返到屋企打開板袋，等佢再風乾"
+    ],
+    "bad": [
+     "濕住鎖喺板袋過夜"
+    ],
+    "why": "板袋入面又濕又焗，一晚就可以見到浮鏽。",
+    "chk": "邊刃用乾布抹過冇水。"
+   },
+   {
+    "a": "pen",
+    "t": "邊刃補防鏽",
+    "ok": [
+     "抹乾之後先搽防鏽液",
+     "隔幾日先再滑，呢步最抵做"
+    ],
+    "bad": [
+     "用蠟代替抹乾"
+    ],
+    "why": "滑嘅時候邊刃一直磨住雪，上次搽嘅膜已經磨走。",
+    "chk": "邊刃有薄膜，板底冇沾到。"
+   },
+   {
+    "a": "store",
+    "t": "收季：清潔、封蠟、乾爽放",
+    "ok": [
+     "清潔完搽一層固體蠟，唔使刷走，下季先清",
+     "邊刃搽防鏽，放喺乾爽、冇日曬、唔受壓嘅地方"
+    ],
+    "bad": [
+     "放露台、車尾或者靠住暖爐"
+    ],
+    "why": "蠟層隔塵，乾爽先防到鏽；高溫會傷膠水。",
+    "chk": "夏天中間攞出嚟睇一次邊刃。"
+   }
+  ]
+ },
+ {
+  "k": "hot",
+  "n": "🔥 進階：熱蠟",
+  "steps": [
+   {
+    "a": "wipe",
+    "t": "清潔板底，準備工具",
+    "ok": [
+     "要有打蠟專用熨斗、打蠟紙、膠刮板同刷",
+     "喺通風位做，板要夾穩"
+    ],
+    "bad": [
+     "用屋企熨衫嘅熨斗"
+    ],
+    "why": "熨衫熨斗溫度上落大，又有蒸氣孔，好易燒親板底。",
+    "chk": "冇專用熨斗就用免熨斗做法，一般玩已經夠。"
+   },
+   {
+    "a": "iron",
+    "t": "熔蠟，一路行唔停",
+    "ok": [
+     "溫度跟蠟嘅包裝；見到出煙就即係太熱",
+     "熨斗同板底之間隔住打蠟紙，由板頭行去板尾"
+    ],
+    "bad": [
+     "熨斗停喺同一點"
+    ],
+    "why": "板底係塑膠，過熱會熔、會封死，之後食唔到蠟。",
+    "chk": "熨斗後面有一小段濕潤嘅蠟跟住行。"
+   },
+   {
+    "a": "cool",
+    "t": "放到室溫",
+    "ok": [
+     "由得佢自己慢慢凍",
+     "摸板面都唔暖先刮"
+    ],
+    "bad": [
+     "攞出街急凍"
+    ],
+    "why": "打蠟教學都叫自然放涼：急凍時蠟同板底收縮快慢唔同，可能會留少咗蠟。",
+    "chk": "板底同室溫一樣。"
+   },
+   {
+    "a": "scrape",
+    "t": "刮走，再刷",
+    "ok": [
+     "膠刮板由板頭刮去板尾，輕手多次",
+     "邊刃上面嘅蠟都要刮走，最後用尼龍刷"
+    ],
+    "bad": [
+     "留低厚厚一層就去滑"
+    ],
+    "why": "有用嘅係留喺板底細孔同紋入面嗰啲，面層只會阻住你同雪。",
+    "chk": "刮板再刮唔出蠟，板底見返細紋。"
+   }
+  ]
+ }
+];
+const TXT = {nose:'板頭', tail:'板尾'};
+let flow = FLOWS[0], step = 0, gear = 'ski', t0 = performance.now();
+try { if (localStorage.getItem('waxGear') === 'sb') gear = 'sb'; } catch(e){}
+
+/* plank seen from above, base up, nose on the left. boards = list of [y, half width] */
+function plank(y, w, fill){ return '<path d="M20 ' + y + ' Q20 ' + (y - w) + ' 46 ' + (y - w) + ' Q160 ' + (y - w*.78) + ' 276 ' + (y - w) + ' Q300 ' + (y - w) + ' 300 ' + y + ' Q300 ' + (y + w) + ' 276 ' + (y + w) + ' Q160 ' + (y + w*.78) + ' 46 ' + (y + w) + ' Q20 ' + (y + w) + ' 20 ' + y + ' Z" ' + fill + '/>'; }
+/* what each action shows: before colour, after colour, tool, travels? */
+const ACT = {
+  look:{b:'#475569', a:'#475569', tool:'eye'}, wipe:{b:'#5b4a3a', a:'#475569', tool:'cloth', dirt:1}, wipe2:{b:'#5f86a8', a:'#475569', tool:'cloth'},
+  rub:{b:'#475569', a:'#a89f6a', tool:'block'}, stick:{b:'#475569', a:'#a89f6a', tool:'block'}, mat:{b:'#a89f6a', a:'#7d7f6e', tool:'cloth'},
+  cork:{b:'#a89f6a', a:'#7d7f6e', tool:'cork'}, spray:{b:'#7d7f6e', a:'#8fb8c9', tool:'can'}, brush:{b:'#8fb8c9', a:'#64748b', tool:'brush'},
+  eraser:{b:'#475569', a:'#475569', tool:'eraser', edge:['#c2622d', '#cbd5e1']}, pen:{b:'#475569', a:'#475569', tool:'pen', edge:['#cbd5e1', '#22c55e']},
+  dryoff:{b:'#5f86a8', a:'#475569', tool:'cloth'}, store:{b:'#a89f6a', a:'#a89f6a', tool:'none', edge:['#22c55e', '#22c55e']},
+  iron:{b:'#475569', a:'#d8c766', tool:'iron'}, cool:{b:'#d8c766', a:'#a89f6a', tool:'none', fade:1}, scrape:{b:'#a89f6a', a:'#64748b', tool:'scraper'}
+};
+function toolSvg(k, x, y){
+  const g = s => '<g transform="translate(' + x.toFixed(1) + ',' + y + ')">' + s + '</g>';
+  if (k === 'cloth') return g('<rect x="-13" y="-16" width="26" height="32" rx="6" fill="#f8fafc"/><path d="M-7 -10 V10 M0 -12 V12 M7 -10 V10" stroke="#cbd5e1"/>');
+  if (k === 'block') return g('<rect x="-9" y="-13" width="18" height="26" rx="3" fill="#fde047" stroke="#a16207"/>');
+  if (k === 'cork') return g('<rect x="-12" y="-16" width="24" height="32" rx="3" fill="#c08a4e"/><circle cx="-4" cy="-6" r="2" fill="#8a5a2b"/><circle cx="5" cy="4" r="2" fill="#8a5a2b"/><circle cx="-3" cy="9" r="1.5" fill="#8a5a2b"/>');
+  if (k === 'can') return g('<rect x="-10" y="-9" width="20" height="18" rx="4" fill="#fbbf24"/><rect x="-7" y="-42" width="14" height="33" rx="4" fill="#0ea5e9"/>');
+  if (k === 'brush') return g('<rect x="-9" y="-18" width="18" height="36" rx="4" fill="#7c5a3a"/><path d="M9 -15 h6 M9 -9 h6 M9 -3 h6 M9 3 h6 M9 9 h6 M9 15 h6" stroke="#f8fafc" stroke-width="2"/>');
+  if (k === 'eraser') return g('<rect x="-12" y="-7" width="24" height="14" rx="3" fill="#2dd4bf"/>');
+  if (k === 'pen') return g('<path d="M0 0 L5 -9 L5 -46 L-5 -46 L-5 -9 Z" fill="#a78bfa"/><circle r="2.5" fill="#22c55e"/>');
+  if (k === 'iron') return g('<path d="M17 0 L4 -17 L-17 -17 L-17 17 L4 17 Z" fill="#ef4444" stroke="#fecaca"/>');
+  if (k === 'scraper') return g('<rect x="-3" y="-23" width="7" height="46" rx="2" fill="#e2e8f0" opacity=".9"/>');
+  if (k === 'eye') return g('<circle r="15" fill="none" stroke="#fde047" stroke-width="3"/><line x1="11" y1="11" x2="22" y2="22" stroke="#fde047" stroke-width="4"/>');
+  return '';
+}
+function draw(now){
+  const a = ACT[flow.steps[step].a], t = Math.min(1, ((now - t0)/3200 % 1)*1.15), x = 20 + 280*t, bs = gear === 'ski' ? [[50, 14], [100, 14]] : [[75, 34]];
+  const still = a.tool === 'none', cut = still && !a.fade ? 300 : x;
+  let s = '<defs><clipPath id="cp"><rect x="0" y="0" width="' + (a.fade ? 320 : cut).toFixed(1) + '" height="150"/></clipPath></defs>';
+  for (const [y, w] of bs){
+    const e = a.edge || ['#cbd5e1', '#cbd5e1'];
+    s += plank(y, w, 'fill="' + a.b + '" stroke="' + e[0] + '" stroke-width="3"');
+    s += '<g clip-path="url(#cp)">' + plank(y, w, 'fill="' + a.a + '" stroke="' + e[1] + '" stroke-width="3"' + (a.fade ? ' opacity="' + t.toFixed(2) + '"' : '')) + '</g>';
+    if (a.dirt) for (let i = 0; i < 14; i++){ const dx = 36 + i*19; if (dx > x) s += '<circle cx="' + dx + '" cy="' + (y + ((i*7) % 5 - 2)*w*.28).toFixed(1) + '" r="2.2" fill="#1c1410"/>'; }
+    if (!still) s += toolSvg(a.tool, x, a.edge ? y - w*.85 : y);
+  }
+  s += '<g font-size="11" fill="#8b98a5"><text x="20" y="144">' + TXT.nose + '</text><text x="300" y="144" text-anchor="end">' + TXT.tail + '</text></g><path d="M70 140 H245 m-7 -4 l7 4 l-7 4" fill="none" stroke="#8b98a5"/>';
+  $('scene').innerHTML = s;
+}
+function render(){
+  const s = flow.steps[step];
+  $('flows').innerHTML = FLOWS.map(f => '<button data-flow="' + f.k + '" class="' + (f === flow ? 'on' : '') + '">' + f.n + '</button>').join('');
+  document.querySelectorAll('[data-flow]').forEach(b => b.onclick = () => { flow = FLOWS.find(f => f.k === b.dataset.flow); step = 0; render(); });
+  document.querySelectorAll('[data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === gear));
+  $('stepTitle').textContent = s.t; $('stepNo').textContent = '第 {n}／{m} 步'.replace('{n}', step + 1).replace('{m}', flow.steps.length);
+  $('dots').innerHTML = flow.steps.map((_, i) => '<span class="' + (i <= step ? 'done' : '') + (i === step ? ' cur' : '') + '"></span>').join('');
+  $('okList').innerHTML = s.ok.map(x => '<li>' + x + '</li>').join(''); $('badList').innerHTML = s.bad.map(x => '<li>' + x + '</li>').join('');
+  $('why').textContent = s.why; $('chk').textContent = s.chk;
+  $('prev').disabled = step === 0; $('next').disabled = step === flow.steps.length - 1;
+  $('prev').style.opacity = step === 0 ? .4 : 1; $('next').style.opacity = step === flow.steps.length - 1 ? .4 : 1;
+  t0 = performance.now(); draw(t0 + 1400);
+}
+$('prev').onclick = () => { step--; render(); }; $('next').onclick = () => { step++; render(); };
+document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { gear = b.dataset.g; try { localStorage.setItem('waxGear', gear); } catch(e){} render(); });
+render();
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(function loop(n){ draw(n); requestAnimationFrame(loop); });
+</script>
+<script>
+(function(){
+  var file = location.pathname.split('/').pop() || 'index.html';
+  var sel = document.getElementById('langSel');
+  if (sel) sel.onchange = function(){ try { localStorage.setItem('lang', sel.value); } catch(e){} location.href = sel.value; };
+  if (file !== 'index.html' && file !== '') return;
+  var saved = null; try { saved = localStorage.getItem('lang'); } catch(e){}
+  var target = saved;
+  if (!target){
+    var l = (navigator.language || '').toLowerCase();
+    if (/^zh-(hk|mo)/.test(l) || /yue/.test(l)) target = 'index.html';
+    else if (/^zh-(tw|hant)/.test(l)) target = 'zh-tw.html';
+    else if (/^zh/.test(l)) target = 'zh-cn.html';
+  }
+  if (target && target !== 'index.html') location.replace(target);
+})();
+</script>
+</body>
+</html>

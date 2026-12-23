@@ -7,6 +7,7 @@
 | [`ski/`](ski/) | 犁式、平行、Carving、蘑菇、短彎、Pivot slip、斜滑降＋Garland、提內腳 drill |
 | [`snowboard/`](snowboard/) | Side slip、斜滑降＋Garland、Skid、動態、Carving、極限低 Carve、Ollie／Nollie、Butter、Switch |
 | [`resort/`](resort/) | 🧭 雪場實用技能：穿戴（由內到外）、上落吊椅（雙板／單板）、出錯點算、纜車廂／魔毯／拉索、跌倒起身、雪場規則 |
+| [`wax/`](wax/) | 🕯 打蠟同邊刃保養：免熨斗打蠟、山上補蠟、除鏽防鏽、滑完／收季、熱蠟 |
 
 ## 功能
 

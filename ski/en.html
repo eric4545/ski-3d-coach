@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D Carving Coach: Muscles · CoM · Edge</title>
+<meta name="claude:search" content="Interactive 3D ski technique coach. Choose a turn type and watch a skeleton ski it with muscles, centre of mass, edge angle and pressure shown, compare correct and wrong form, read first-principles cards and use calculators for carving load and short turns. Dark theme, four languages.">
 <style>
 :root{--bg:#0f1419;--panel:#171e26;--line:#2a3440;--text:#e6edf3;--muted:#8b98a5;--accent:#4cc9f0;--good:#3ddc84;--warn:#ffb020;--con:#3ddc84;--ecc:#ff4d6d;--iso:#4cc9f0}
 *{box-sizing:border-box}
@@ -39,6 +40,7 @@ button.primary{background:var(--accent);color:#0f1419;border-color:var(--accent)
 .stgK{font-size:10px;padding:1px 6px;border-radius:8px;background:#2a3540;color:#cfd8dc;white-space:nowrap}
 .stgK.k-tilt{background:#1e4d3a;color:#3ddc84}.stgK.k-fa,.stgK.k-lat,.stgK.k-time{background:#4a3a1a;color:#ffc857}.stgK.k-twist{background:#4a1f2a;color:#ff6b81}.stgK.k-eq{background:#203a55;color:#7cc4ff}
 .stgRow details summary{cursor:pointer;color:var(--accent);font-size:12px;margin-top:4px}.stgRow details>div{margin-top:3px}
+#shortCard button{font-size:12px;padding:6px 10px;margin-top:4px}
 .stgBtns{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.stgBtns button{font-size:12px;padding:6px 10px}
 input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
@@ -401,7 +403,29 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note">Measured reference: pressure insoles show up to about 1.2 × body weight on the outside foot in normal skiing; but insoles under-read, by 21–54% depending on turn phase, level and slope, so the real value is higher and there’s no exact conversion.</p>
     <p class="note">⚠️ The gym thresholds are estimates derived from the mechanics, not research-validated. How hard the muscles work also depends on how far the force line passes from the knee: a long, stacked outside leg saves effort; sitting back or bending too deep can multiply the load for the same turn.</p>
   </details>
+  <details class="card fold" id="shortCard"><summary><h3 style="margin:0 0 6px">↔ Short turns: why tipping alone isn’t enough</h3></summary>
+    <p style="margin:0 0 6px">The sidecut can only take you round a certain radius. If the turn you want is tighter, your legs have to make up the difference by turning the skis.</p>
+    <div class="slider"><span>Speed</span><input type="range" id="shV" min="8" max="45" step="1" value="22"><output id="shVo"></output></div>
+    <div class="slider"><span>Turn radius you want</span><input type="range" id="shR" min="3" max="20" step="0.5" value="5"><output id="shRo"></output></div>
+    <div class="slider"><span>Ski sidecut radius</span><input type="range" id="shK" min="9" max="20" step="0.5" value="12"><output id="shKo"></output></div>
+    <div class="slider"><span>Angle gap (hips)</span><input type="range" id="shA" min="0" max="25" step="1" value="0"><output id="shAo"></output></div>
+
+    <svg id="shSvg" viewBox="0 0 300 150" style="width:100%;max-width:420px;display:block;margin:6px auto"></svg>
+    <p class="note" style="margin:0 0 6px"><span style="color:#3ddc84">━ The turn you want</span>　<span style="color:#ffd23f">┅ What the sidecut alone gives you</span></p>
+    <table id="shTbl"></table>
+    <p id="shMsg" style="margin:6px 0"></p>
+    <table>
+      <tr><th>Principle</th><th>Which means</th></tr>
+      <tr><td>① Turning the skis fills the gap</td><td>So a little controlled skid is normal in an ordinary short turn; it isn’t a failed carve</td></tr>
+      <tr><td>② Little time, so don’t turn the heavy part</td><td>The upper body is much heavier than the legs; if it turns too, it can’t get back in time. Keep it roughly facing downhill and turn the thighs under the pelvis</td></tr>
+      <tr><td>③ Turn shape controls speed</td><td>You only slow down once the skis come across the fall line. A short turn is small and complete, not two quick twists</td></tr>
+    </table>
+    <p style="margin:6px 0"><b>Order within one turn</b><br>Pole plant, flatten and change edge → thighs turn while the edge builds gradually → pressure peaks after the fall line → flex to release it into the next turn</p>
+    <p class="note">How: balanced lean tan θ = v²/(g·r); edge = lean + angle gap; sidecut radius ≈ R × cos(edge). This assumes flat ground and a steady turn. Slope, ski stiffness and snow all shift the numbers, so read the trend rather than the decimals.</p>
+    <button data-shgo="short">▶ 3D short turns</button> <button data-shgo="pivot">▶ Pivot slip</button> <button data-shgo="mist">📋 Short-turn mistakes</button>
+  </details>
   <h2 class="grp">🥾 Equipment</h2>
+  <p style="margin:8px 2px"><a style="color:#4cc9f0" href="https://eric4545.github.io/ski-3d-coach/wax/" target="_blank" rel="noopener">🕯 Waxing and edge care guide ↗</a></p>
   <details class="card fold" id="flexCard"><summary><h3 style="margin:0 0 6px">🥾 Boot flex: how boot stiffness changes your stance</h3></summary>
     <p class="note" style="margin:0 0 6px;color:#ffb020!important">⚠️ Schematic model: only the 3D pose and pressure distribution change, not the path. Real effects also depend on your ankle mobility, body weight, temperature and how tight the buckles are.</p>
     <div class="row" style="align-items:center;gap:8px;font-size:13px"><span>Boot flex</span>
@@ -2560,6 +2584,11 @@ const STG = [
   {s:'Popping up straight at the edge change', k:'time', c:'Extending to unweight takes the shin off the tongue and the tips drift', f:'Flex and pull the feet back through the edge change (flexion release), keeping shin contact into the new turn.', d:'Linked turns with a steady head height', m:'The next turn starts with a skid and you spend the whole turn catching up.', p:'The tips grab the new edge right at the change', t:'Track breaks or spreads at the edge change'},
   {s:'Too far forward', k:'fa', c:'The centre of mass is past the tips and the tails have no pressure', f:'Rebalance over the middle of the foot, shin in contact but not jammed.', d:'Make small fore-aft adjustments while carving and feel whether the tails grip', m:'Without pressure the tails wash out into a skid. Common in advanced skiers: further forward isn’t always better.', p:'Tails follow the tips in the same line', t:'Tail track spreads outward', go:{lv:'carve', st:'fwd'}}]},
  {id:'s5', tab:'5 Short turns', name:'5 Short turns / steeps', goal:'On steeps control speed with turn shape and edge grip, not by braking to a stop.', rows:[
+  {s:'Upper body turns with the skis', k:'twist', c:'The upper body is heavy; once it turns it can’t get back in time for the next turn', f:'Chest roughly downhill, thighs turning under the pelvis.', d:'Pivot slips: upper body facing downhill, legs pivoting left and right', dl:'pivot', m:'A short turn lasts a second or two. If the upper body goes too, you have to stop it and bring it back every time, so the next turn is always late.', p:'Shoulders face roughly downhill throughout', t:'Wide, scattered at the end of the turn; uneven rhythm left and right', go:{lv:'short', st:'rot'}},
+  {s:'Throwing the skis sideways in one go', k:'twist', c:'No arc at the top: the skis go straight to sideways and all that’s left is braking', f:'Spread the turning over the whole turn while the edge builds gradually.', d:'Linked side slips with grip only at the bottom, then stretch out the steering part', dl:'lslipT', m:'Short turns do need steering to make up what the sidecut can’t do, but only the difference, not the whole turn.', p:'You can see an arc from the top of the turn', t:'Nothing at the top, then a wide sideways scrape', go:{card:'shortCard'}},
+  {s:'Rushing into the next turn before finishing', k:'time', c:'The skis never come across the fall line, so there’s no speed-control phase and you keep accelerating', f:'Finish every turn with the skis across the fall line before changing edge.', d:'Start with medium turns and shrink them step by step, keeping the same shape', dl:'mid', m:'A short turn is small but complete. What’s quick is the rhythm, not half a turn.', p:'Ten turns in a row and the last is no faster than the first', t:'Shallow ripples rather than a chain of C shapes'},
+  {s:'Body falling inside the turn', k:'tilt', c:'Leaning the whole body in to find edge unloads the outside ski, and you have to pick yourself up before the next turn', f:'Tip from the legs and hips, keep the shoulders fairly level, and stand on the outside foot.', d:'Parallel turns lifting the inside ski, starting with medium turns', dl:'lift', m:'Time is short, so the further the centre of mass travels the later it gets back. Getting edge from the angle gap means the upper body moves less.', p:'You can lift the inside foot at any point in the turn', t:'Inside ski track deeper than the outside one', go:{card:'eflCard'}},
+  {s:'Popping up at the edge change', k:'time', c:'The shin leaves the tongue and the skis go light, so the next turn grips late', f:'Flex and pull the feet back through the change, with your head at about the same height.', d:'Watch the flexed edge change in dynamic parallel, then practise it in medium turns', dl:'dpt', m:'Pressure is high at the end of the turn, and riding it up lifts the skis off the snow; in a short turn there’s no time to wait for them to come back down.', p:'Your head barely rises or falls at the edge change', t:'The track breaks between turns'},
   {s:'Leaning into the hill and sitting back when scared', k:'fa', c:'Instinctively leaning into the hill puts the centre of mass uphill and the edges can’t hold', f:'Let the centre of mass go with the skis out across the fall line, upper body facing downhill.', d:'Master linked side slips on blue runs first; don’t jump straight to blacks', dl:'lslip', m:'Leaning uphill takes pressure off the outside (downhill) ski, the edge can’t hold and you slide down; the more scared you are the further back you go, and the faster you get.', p:'Shin contact and outside-ski loading kept even on steeps', t:'Tracks spread downhill', go:{lv:'short', st:'back'}},
   {s:'Braking to a stop on every turn', k:'time', c:'Stop — restart, with no rhythm', f:'Bleed speed with the edges at the bottom of the turn, then finish it and keep linking without stopping.', d:'Chain side slip → steer → grip, shortening the pauses step by step', dl:'lslipT', m:'Speed control comes in chunks, which is tiring and dangerous.', p:'Steady speed through linked short turns', t:'Tracks broken into segments'},
   {s:'Looking at the feet, random pole plants', k:'time', c:'Looking close makes every move half a beat late', f:'Look at the next turn and set the beat with a pole plant just before turning.', d:'Short turns to the rhythm of the pole plant', dl:'short', m:'The pole has become a crutch instead of a metronome.', p:'Even rhythm without looking at the skis', t:'Turn spacing varies wildly', go:{lv:'short', st:'look'}}]},
@@ -2601,6 +2630,27 @@ function renderStg(){
   box.querySelectorAll('[data-sdl]').forEach(b => b.onclick = () => { setLevel(b.dataset.sdl); setStance('ok'); setCmp(false); scrollTo({top:0, behavior:'smooth'}); });
 }
 renderStg();
+function renderShort(){
+  const $v = id => +document.getElementById(id).value, v = $v('shV')/3.6, r = $v('shR'), K = $v('shK'), gap = $v('shA');
+  document.getElementById('shVo').textContent = $v('shV') + ' km/h'; document.getElementById('shRo').textContent = r + ' m';
+  document.getElementById('shKo').textContent = K + ' m'; document.getElementById('shAo').textContent = gap + '°';
+  const lean = Math.atan(v*v/(9.81*r))/D, edge = Math.min(85, lean + gap), rs = K*Math.cos(edge*D), need = Math.max(0, 1 - r/rs), secs = 2*Math.PI/3*r/v;
+  const row = (k, x) => '<tr><td>' + k + '</td><td><b>' + x + '</b></td></tr>';
+  document.getElementById('shTbl').innerHTML = row('Body lean needed to balance', lean.toFixed(0) + '°') + row('Radius from the sidecut alone', rs.toFixed(1) + ' m')
+    + row('Share that must come from turning the skis', Math.round(need*100) + '%') + row('Time to turn 120°', '{n} 秒'.replace('{n}', secs.toFixed(1)));
+  const m = document.getElementById('shMsg'); m.dataset.k = lean > 60 ? 'fast' : need > .02 ? 'steer' : 'carve';
+  m.textContent = lean > 60 ? '⚠️ A lean over 60° is very hard for most people to hold: slow down or open the turn up.'
+    : need > .02 ? 'You have to turn the skis to make this turn. More angle gap means more edge, so less to make up.'
+    : 'The sidecut already turns this tightly, so a pure carve is possible; tip any further and it turns tighter than you want.';
+  const arc = R => { const L = 2*Math.PI/3*r, k = 118/Math.max(r*1.9, 9), pts = []; for (let i = 0; i <= 40; i++){ const a = L*i/40/R; pts.push((40 + k*R*Math.sin(a)).toFixed(1) + ',' + (18 + k*R*(1 - Math.cos(a))).toFixed(1)); } return pts.join(' '); };
+  document.getElementById('shSvg').innerHTML = '<polyline points="' + arc(rs) + '" fill="none" stroke="#ffd23f" stroke-width="2.5" stroke-dasharray="6 5"/><polyline points="' + arc(r) + '" fill="none" stroke="#3ddc84" stroke-width="3"/><circle cx="40" cy="18" r="4" fill="#e6edf3"/>';
+}
+['shV', 'shR', 'shK', 'shA'].forEach(id => document.getElementById(id).oninput = renderShort);
+document.querySelectorAll('[data-shgo]').forEach(b => b.onclick = () => {
+  if (b.dataset.shgo === 'mist'){ setTab('learn'); stgCur = 's5'; renderStg(); setTimeout(() => document.getElementById('stgCard').scrollIntoView({behavior:'smooth', block:'start'}), 60); return; }
+  setLevel(b.dataset.shgo); setStance('ok'); setCmp(false); scrollTo({top:0, behavior:'smooth'});
+});
+renderShort();
 })();
 </script>
 <script>

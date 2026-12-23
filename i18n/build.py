@@ -127,7 +127,7 @@ def build_page(src_path, out_dir, is_landing=False):
         s = translate(src, code)
         s = re.sub(r'<html lang="[^"]*">', f'<html lang="{htmllang}">', s, count=1)
         if is_landing:
-            s = s.replace('href="ski/"', f'href="ski/{fname}"').replace('href="snowboard/"', f'href="snowboard/{fname}"')
+            s = s.replace('href="ski/"', f'href="ski/{fname}"').replace('href="snowboard/"', f'href="snowboard/{fname}"').replace('href="resort/"', f'href="resort/{fname}"').replace('href="wax/"', f'href="wax/{fname}"')
             s = s.replace('<main>\n', '<main>\n  ' + switcher(code) + '\n', 1)
         else:
             s = re.sub(r'(<header>\s*)', lambda m: m.group(1) + switcher(code) + '\n  ', s, count=1)
@@ -141,9 +141,11 @@ def build_page(src_path, out_dir, is_landing=False):
 
 
 import os
-for d in ('ski', 'snowboard'):
+for d in ('ski', 'snowboard', 'resort', 'wax'):
     os.makedirs(f'{OUT}/{d}', exist_ok=True)
 build_page(f'{ROOT}/ski3d/index.html', f'{OUT}/ski')
 build_page(f'{ROOT}/board3d/index.html', f'{OUT}/snowboard')
+build_page(f'{ROOT}/resort/index.html', f'{OUT}/resort')
+build_page(f'{ROOT}/wax/index.html', f'{OUT}/wax')
 build_page(f'{ROOT}/i18n/landing_src.html', OUT, is_landing=True)
 print('built', OUT)

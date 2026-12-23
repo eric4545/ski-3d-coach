@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waxing and edge care</title>
+<meta name="claude:search" content="Step-by-step guide to waxing and edge care for skis and snowboards. Pick a routine (no-iron wax before a trip, on-hill top-up, edge rust, after skiing, hot wax) and follow animated steps with what to do, the common mistake and why. Dark theme, in Cantonese, Traditional and Simplified Chinese and English.">
+<style>
+:root{--bg:#0f1419;--card:#171e26;--line:#2a3440;--text:#e6edf3;--muted:#8b98a5;--accent:#4cc9f0;--ok:#22c55e;--bad:#ef4444;--warn:#ffb020}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans TC",sans-serif}
+header{max-width:720px;margin:0 auto;padding:16px 16px 0}
+header h1{font-size:20px;margin:0}
+header p{color:var(--muted);margin:4px 0 0;font-size:13px}
+main{max-width:720px;margin:0 auto;padding:12px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.seg{display:grid;gap:4px}
+.seg button,.wrap button,button{background:#0f1419;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 6px;font-size:13px;cursor:pointer}
+button.on{background:var(--accent);color:#0f1419;font-weight:600;border-color:var(--accent)}
+.wrap{display:flex;flex-wrap:wrap;gap:6px}
+.wrap button{padding:6px 10px}
+h2{font-size:17px;margin:0 0 6px}
+h3{font-size:15px;margin:10px 0 4px}
+.note{color:var(--muted);font-size:12px;margin:6px 0 0}
+.stepHead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.dots span{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
+.dots span.done{background:var(--ok)}
+.dots span.cur{outline:2px solid var(--accent)}
+svg.scene{width:100%;height:auto;background:#0b1016;border-radius:10px;display:block}
+ul{margin:4px 0;padding-left:20px}
+li{margin:2px 0}
+.ok h3{color:var(--ok)} .bad h3{color:var(--bad)} .why h3{color:var(--warn)} .chk h3{color:var(--accent)}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.nav button{padding:10px}
+.quiz button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px}
+.quiz button.right{border-color:var(--ok)} .quiz button.wrong{border-color:var(--bad)}
+.banner{border-left:3px solid var(--warn);padding:6px 10px;background:#1d1a12;border-radius:0;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <select id="langSel" aria-label="Language" style="float:right;margin-left:8px;background:#171e26;color:#e6edf3;border:1px solid #2a3440;border-radius:8px;padding:4px 6px;font-size:12px"><option value="index.html">廣東話（香港）</option><option value="zh-tw.html">繁體中文（台灣）</option><option value="zh-cn.html">简体中文（中国大陆）</option><option value="en.html" selected>English</option></select>
+  <h1>🕯 Waxing and edge care</h1>
+  <p>For skis and snowboards. Pick what you want to do now and follow the steps.</p>
+</header>
+<main>
+  <div class="card" style="margin-top:12px">
+    <div class="seg" id="gear" style="grid-template-columns:1fr 1fr"><button data-g="ski">🎿 Skis</button><button data-g="sb">🏂 Snowboard</button></div>
+    <div class="wrap" id="flows" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card" id="stepCard">
+    <div class="stepHead"><h2 id="stepTitle"></h2><span class="note" id="stepNo"></span></div>
+    <div class="dots" id="dots"></div>
+    <svg class="scene" id="scene" viewBox="0 0 320 150"></svg>
+    <div class="ok"><h3>✅ Correct</h3><ul id="okList"></ul></div>
+    <div class="bad"><h3>❌ Common mistakes</h3><ul id="badList"></ul></div>
+    <div class="why"><h3>⚠️ Why</h3><p id="why" style="margin:0"></p></div>
+    <div class="chk"><h3>👌 Self-check</h3><p id="chk" style="margin:0"></p></div>
+    <div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+  </div>
+
+  <div class="card" id="whyCard">
+    <h2>🔬 Why wax at all</h2>
+    <svg class="scene" viewBox="0 0 320 120">
+      <rect x="0" y="12" width="320" height="34" fill="#334155"/><path d="M0 46 L8 46 L10 40 L14 40 L16 46 L28 46 L30 40 L34 40 L36 46 L48 46 L50 40 L54 40 L56 46 L68 46 L70 40 L74 40 L76 46 L88 46 L90 40 L94 40 L96 46 L108 46 L110 40 L114 40 L116 46 L128 46 L130 40 L134 40 L136 46 L148 46 L150 40 L154 40 L156 46 L168 46 L170 40 L174 40 L176 46 L188 46 L190 40 L194 40 L196 46 L208 46 L210 40 L214 40 L216 46 L228 46 L230 40 L234 40 L236 46 L248 46 L250 40 L254 40 L256 46 L268 46 L270 40 L274 40 L276 46 L288 46 L290 40 L294 40 L296 46 L308 46 L310 40 L314 40 L316 46 L320 46 L320 50 L0 50 Z" fill="#fde047"/>
+      <rect x="0" y="54" width="320" height="8" fill="#4cc9f0" opacity=".8"/>
+      <path d="M0 120 L0 70 L8 62 L16 72 L24 62 L32 72 L40 62 L48 72 L56 62 L64 72 L72 62 L80 72 L88 62 L96 72 L104 62 L112 72 L120 62 L128 72 L136 62 L144 72 L152 62 L160 72 L168 62 L176 72 L184 62 L192 72 L200 62 L208 72 L216 62 L224 72 L232 62 L240 72 L248 62 L256 72 L264 62 L272 72 L280 62 L288 72 L296 62 L304 72 L312 62 L320 72 L320 120 Z" fill="#dbe7f3"/>
+      <g font-size="11" text-anchor="middle"><text x="160" y="32" fill="#e6edf3">Base (plastic)</text><text x="160" y="96" fill="#0f1419">Snow grains</text></g>
+    </svg>
+    <p class="note"><span style="color:#fde047">■</span> Wax　<span style="color:#4cc9f0">■</span> A thin film of water (drawn thick; really very thin)</p>
+    <table>
+      <tr><th>Problem</th><th>What’s happening</th><th>What to do</th></tr>
+      <tr><td>Wet snow sticks</td><td>Too much water, like a suction cup</td><td>Wax makes water cling less; brushing reopens the drainage texture</td></tr>
+      <tr><td>Cold snow is slow</td><td>Snow grains are hard and sharp and scrape the base</td><td>Use harder wax in the cold so the grains can’t dig in</td></tr>
+      <tr><td>Slower as the day goes on</td><td>Wax wears off and dirt sticks</td><td>Clean before waxing; top up no-iron wax once a day</td></tr>
+    </table>
+    <p class="note">To be honest: researchers still debate exactly how wax lowers friction. One wet-snow test found waxed skis picked up more dirt and lost their glide sooner than freshly scraped, unwaxed ones. So cleaning and thin layers matter more than lots of wax.</p>
+  </div>
+
+  <div class="card" id="toolCard">
+    <h2>🧰 What each item does</h2>
+    <div style="overflow-x:auto"><table>
+      <tr><th>Item</th><th>Example (GALLIUM)</th><th>Job</th><th>In the starter set?</th></tr>
+      <tr><td>Cleaner</td><td>CLEANER 300（SX0006）</td><td>Dissolves old wax and dirt</td><td>✅ small bottle</td></tr>
+      <tr><td>Solid wax (block)</td><td>10 g in the set</td><td>Base layer, corked in</td><td>✅</td></tr>
+      <tr><td>Liquid wax (sponge-head can)</td><td>GENERAL G220（SX0012）／G100（SX0013）</td><td>Top layer, quick and even</td><td>✅ G100</td></tr>
+      <tr><td>Wax stick</td><td>GENERAL G Joker（SW2254）</td><td>Top-ups on the hill; not for hot waxing</td><td>—</td></tr>
+      <tr><td>Rust eraser and protection pen</td><td>RUST DEFENDER（TU0095）</td><td>Eraser on the end for surface rust, pen tip for protection; edges only</td><td>—</td></tr>
+      <tr><td>Cork</td><td>—</td><td>Makes heat by friction and evens out the wax</td><td>✅</td></tr>
+      <tr><td>Nylon brush</td><td>—</td><td>Clears excess wax so the drainage texture shows</td><td>✅</td></tr>
+    </table></div>
+    <p class="note">The starter set is the GENERAL G Set (SX0014): 100 ml liquid wax, 60 ml cleaner, 10 g solid wax, cork, nylon brush, paper and a case, all iron-free. Other brands’ equivalents work much the same; follow the packaging.</p>
+    <h3>When to do what</h3>
+    <table>
+      <tr><td>On ski days</td><td>One coat of liquid or stick wax before you start</td></tr>
+      <tr><td>After every day out</td><td>Dry the base and edges; add rust protection if it’ll be a few days before you ski again</td></tr>
+      <tr><td>Before each trip</td><td>Do all six steps of “🏠 Before a trip”</td></tr>
+      <tr><td>Once a season</td><td>Have a shop sharpen the edges and hot wax, or learn to hot wax yourself</td></tr>
+    </table>
+  </div>
+
+  <div class="banner">Cleaner, liquid wax and rust protection contain solvents and may be flammable: open a window, keep away from flames and heaters, and read the warnings on the container. Edges are sharp, so wear gloves.</div>
+  <p class="note">Sources: GALLIUM 2025–26 catalogue and product instructions, a retailer’s waxing guide, and a published wet-snow glide test. Drawings are schematic. Not affiliated with any brand.</p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const FLOWS = [
+ {
+  "k": "home",
+  "n": "🏠 Before a trip (no iron)",
+  "steps": [
+   {
+    "a": "look",
+    "t": "Look the base over first",
+    "ok": [
+     "Base up and stable, both ends supported, dry and at room temperature",
+     "Find the nose and tail: every stroke from here goes nose to tail"
+    ],
+    "bad": [
+     "Starting while the ski is still wet or cold"
+    ],
+    "why": "Water sits between the wax and the base, so the wax can’t hold.",
+    "chk": "The base feels dry; if there’s rust, do “🔧 Edge rust” first."
+   },
+   {
+    "a": "wipe",
+    "t": "Wipe off old wax and dirt with cleaner",
+    "ok": [
+     "Put cleaner on low-lint kitchen paper and wipe nose to tail",
+     "Turn to a clean side when the paper goes black; stop when it comes away nearly clean"
+    ],
+    "bad": [
+     "Waxing straight over a dirty base"
+    ],
+    "why": "New wax over dirt seals grit and oil onto the base, and it gets slower and slower.",
+    "chk": "Let the cleaner dry completely before the next step."
+   },
+   {
+    "a": "rub",
+    "t": "Rub on solid wax",
+    "ok": [
+     "Hold the block and cover the whole base thinly, like using a crayon",
+     "Cover the strips next to the edges too: wax wears off there first"
+    ],
+    "bad": [
+     "Laying it on in thick lumps"
+    ],
+    "why": "Thicker isn’t faster: the excess only picks up snow and dust and has to come off.",
+    "chk": "Against the light, the whole base has an even haze."
+   },
+   {
+    "a": "cork",
+    "t": "Cork it in",
+    "ok": [
+     "Keep the cork flat, rub fast and short, then finish with strokes from nose to tail",
+     "Let speed make the heat; no need to press hard"
+    ],
+    "bad": [
+     "Pressing hard but moving slowly"
+    ],
+    "why": "Friction warms the wax so it softens, spreads flat and fills the fine texture of the base.",
+    "chk": "The haze turns glossy with no lumps."
+   },
+   {
+    "a": "spray",
+    "t": "Add a layer of liquid wax",
+    "ok": [
+     "Shake the can, press the sponge head on the base, release a patch about one or two coins wide each time and spread it thin",
+     "Release more only once it has thinned out; about four presses do a pair of skis or one snowboard"
+    ],
+    "bad": [
+     "Corking or skiing before it is dry"
+    ],
+    "why": "Solvent carries the wax; only when it has evaporated is a film of wax left behind.",
+    "chk": "It looks and feels dry before you go on."
+   },
+   {
+    "a": "brush",
+    "t": "Cork again, finish with a nylon brush",
+    "ok": [
+     "Once dry, cork it one more time",
+     "Brush nose to tail with nylon until no more wax dust comes off"
+    ],
+    "bad": [
+     "Scrubbing back and forth, or skipping this step"
+    ],
+    "why": "The base has fine grooves that drain water. If wax fills them, wet snow grips like a suction cup.",
+    "chk": "The base shines and you can still see the fine texture up close."
+   }
+  ]
+ },
+ {
+  "k": "hill",
+  "n": "⛰ Top-up on the hill",
+  "steps": [
+   {
+    "a": "wipe2",
+    "t": "Dry the base",
+    "ok": [
+     "Take your skis or board off on flat ground, off the run",
+     "Knock off snow and ice and wipe dry with a cloth"
+    ],
+    "bad": [
+     "Applying it to a wet base"
+    ],
+    "why": "With water in between, the wax won’t go on.",
+    "chk": "No water when you touch it."
+   },
+   {
+    "a": "stick",
+    "t": "Twist out 1 cm and cover thinly",
+    "ok": [
+     "Twist about 1 cm out of the wax stick and cover the whole base",
+     "If it lumps, spread it straight away; don’t build it up in one go"
+    ],
+    "bad": [
+     "Twisting out too much so it snaps"
+    ],
+    "why": "Wax is hard in the cold; only a thin layer will spread.",
+    "chk": "A thin layer everywhere."
+   },
+   {
+    "a": "mat",
+    "t": "Spread it with the supplied mat",
+    "ok": [
+     "Retract the wax, cap it and wrap the mat round the case as a handle",
+     "Push from nose to tail until there are no lumps, then go"
+    ],
+    "bad": [
+     "Skiing without spreading it"
+    ],
+    "why": "Lumps drag on the snow and slow you down.",
+    "chk": "It feels smooth afterwards."
+   }
+  ]
+ },
+ {
+  "k": "rust",
+  "n": "🔧 Edge rust",
+  "steps": [
+   {
+    "a": "eraser",
+    "t": "Rub off surface rust with the rust eraser",
+    "ok": [
+     "Rub along the edge with the rust eraser, like erasing pencil",
+     "Wear gloves and never drag a finger along the edge"
+    ],
+    "bad": [
+     "Rubbing the base as well"
+    ],
+    "why": "The eraser contains abrasive, which scratches the base.",
+    "chk": "Surface rust comes off. If it won’t, or you feel pits, the edge needs sharpening at a shop."
+   },
+   {
+    "a": "wipe",
+    "t": "Wipe away rust dust and water",
+    "ok": [
+     "Wipe the dust off with clean paper, away from the base",
+     "The edge must be completely dry"
+    ],
+    "bad": [
+     "Applying rust protection to a wet edge"
+    ],
+    "why": "Rust needs iron, water and oxygen together. Sealing water in helps it along.",
+    "chk": "Paper wiped along the edge shows no water and no rust."
+   },
+   {
+    "a": "pen",
+    "t": "Apply rust protection",
+    "ok": [
+     "Uncap and run the tip along the whole edge, on both its base face and its side face",
+     "Ventilate, keep away from flames and off your clothes"
+    ],
+    "bad": [
+     "Getting it on the base or anywhere else"
+    ],
+    "why": "The film keeps water and oxygen out. It prevents rust; it doesn’t remove what is already there.",
+    "chk": "A thin wet sheen along the whole edge."
+   }
+  ]
+ },
+ {
+  "k": "after",
+  "n": "🌙 After skiing / end of season",
+  "steps": [
+   {
+    "a": "dryoff",
+    "t": "Dry it the same day",
+    "ok": [
+     "Dry the base, edges and bindings",
+     "Open the bag at home and let everything air-dry"
+    ],
+    "bad": [
+     "Leaving it wet in the bag overnight"
+    ],
+    "why": "A bag is damp and airless; surface rust can show up overnight.",
+    "chk": "A dry cloth run along the edge stays dry."
+   },
+   {
+    "a": "pen",
+    "t": "Top up edge protection",
+    "ok": [
+     "Apply rust protection only after drying",
+     "This step pays off most if you won’t ski again for several days"
+    ],
+    "bad": [
+     "Using wax instead of drying"
+    ],
+    "why": "The snow scrubs the edges as you ski, so the last film is already gone.",
+    "chk": "There’s a film on the edge and none on the base."
+   },
+   {
+    "a": "store",
+    "t": "End of season: clean, wax, store dry",
+    "ok": [
+     "After cleaning, rub on solid wax and leave it unbrushed until next season",
+     "Protect the edges and store somewhere dry, out of the sun, with nothing pressing on it"
+    ],
+    "bad": [
+     "Leaving it on a balcony, in the car or by a heater"
+    ],
+    "why": "The wax keeps dust off, dryness prevents rust, and heat harms the glue.",
+    "chk": "Check the edges once midway through summer."
+   }
+  ]
+ },
+ {
+  "k": "hot",
+  "n": "🔥 Next level: hot wax",
+  "steps": [
+   {
+    "a": "wipe",
+    "t": "Clean the base and get the tools ready",
+    "ok": [
+     "You need a wax iron, waxing paper, a plastic scraper and brushes",
+     "Work somewhere ventilated with the ski held firmly"
+    ],
+    "bad": [
+     "Using a clothes iron"
+    ],
+    "why": "A clothes iron swings in temperature and has steam holes, so it easily burns the base.",
+    "chk": "No wax iron? The no-iron method is enough for recreational skiing."
+   },
+   {
+    "a": "iron",
+    "t": "Melt the wax and keep moving",
+    "ok": [
+     "Follow the temperature on the wax packaging; smoke means it’s too hot",
+     "Keep waxing paper between iron and base, moving nose to tail"
+    ],
+    "bad": [
+     "Holding the iron in one spot"
+    ],
+    "why": "The base is plastic: overheat it and it melts and seals, and won’t take wax any more.",
+    "chk": "A short wet trail of wax follows the iron."
+   },
+   {
+    "a": "cool",
+    "t": "Let it cool to room temperature",
+    "ok": [
+     "Let it cool slowly on its own",
+     "Scrape only when the top sheet no longer feels warm"
+    ],
+    "bad": [
+     "Putting it outside to chill"
+    ],
+    "why": "Waxing guides say to let it cool naturally: chilled fast, wax and base shrink at different rates, which may leave less wax in the base.",
+    "chk": "The base is at room temperature."
+   },
+   {
+    "a": "scrape",
+    "t": "Scrape, then brush",
+    "ok": [
+     "Scrape nose to tail with a plastic scraper: light pressure, many passes",
+     "Clear the wax off the edges too, then finish with a nylon brush"
+    ],
+    "bad": [
+     "Skiing with a thick layer left on"
+    ],
+    "why": "What helps is the wax held in the base’s pores and texture; the surface layer only gets in the way.",
+    "chk": "The scraper brings up no more wax and the texture shows again."
+   }
+  ]
+ }
+];
+const TXT = {nose:'Nose', tail:'Tail'};
+let flow = FLOWS[0], step = 0, gear = 'ski', t0 = performance.now();
+try { if (localStorage.getItem('waxGear') === 'sb') gear = 'sb'; } catch(e){}
+
+/* plank seen from above, base up, nose on the left. boards = list of [y, half width] */
+function plank(y, w, fill){ return '<path d="M20 ' + y + ' Q20 ' + (y - w) + ' 46 ' + (y - w) + ' Q160 ' + (y - w*.78) + ' 276 ' + (y - w) + ' Q300 ' + (y - w) + ' 300 ' + y + ' Q300 ' + (y + w) + ' 276 ' + (y + w) + ' Q160 ' + (y + w*.78) + ' 46 ' + (y + w) + ' Q20 ' + (y + w) + ' 20 ' + y + ' Z" ' + fill + '/>'; }
+/* what each action shows: before colour, after colour, tool, travels? */
+const ACT = {
+  look:{b:'#475569', a:'#475569', tool:'eye'}, wipe:{b:'#5b4a3a', a:'#475569', tool:'cloth', dirt:1}, wipe2:{b:'#5f86a8', a:'#475569', tool:'cloth'},
+  rub:{b:'#475569', a:'#a89f6a', tool:'block'}, stick:{b:'#475569', a:'#a89f6a', tool:'block'}, mat:{b:'#a89f6a', a:'#7d7f6e', tool:'cloth'},
+  cork:{b:'#a89f6a', a:'#7d7f6e', tool:'cork'}, spray:{b:'#7d7f6e', a:'#8fb8c9', tool:'can'}, brush:{b:'#8fb8c9', a:'#64748b', tool:'brush'},
+  eraser:{b:'#475569', a:'#475569', tool:'eraser', edge:['#c2622d', '#cbd5e1']}, pen:{b:'#475569', a:'#475569', tool:'pen', edge:['#cbd5e1', '#22c55e']},
+  dryoff:{b:'#5f86a8', a:'#475569', tool:'cloth'}, store:{b:'#a89f6a', a:'#a89f6a', tool:'none', edge:['#22c55e', '#22c55e']},
+  iron:{b:'#475569', a:'#d8c766', tool:'iron'}, cool:{b:'#d8c766', a:'#a89f6a', tool:'none', fade:1}, scrape:{b:'#a89f6a', a:'#64748b', tool:'scraper'}
+};
+function toolSvg(k, x, y){
+  const g = s => '<g transform="translate(' + x.toFixed(1) + ',' + y + ')">' + s + '</g>';
+  if (k === 'cloth') return g('<rect x="-13" y="-16" width="26" height="32" rx="6" fill="#f8fafc"/><path d="M-7 -10 V10 M0 -12 V12 M7 -10 V10" stroke="#cbd5e1"/>');
+  if (k === 'block') return g('<rect x="-9" y="-13" width="18" height="26" rx="3" fill="#fde047" stroke="#a16207"/>');
+  if (k === 'cork') return g('<rect x="-12" y="-16" width="24" height="32" rx="3" fill="#c08a4e"/><circle cx="-4" cy="-6" r="2" fill="#8a5a2b"/><circle cx="5" cy="4" r="2" fill="#8a5a2b"/><circle cx="-3" cy="9" r="1.5" fill="#8a5a2b"/>');
+  if (k === 'can') return g('<rect x="-10" y="-9" width="20" height="18" rx="4" fill="#fbbf24"/><rect x="-7" y="-42" width="14" height="33" rx="4" fill="#0ea5e9"/>');
+  if (k === 'brush') return g('<rect x="-9" y="-18" width="18" height="36" rx="4" fill="#7c5a3a"/><path d="M9 -15 h6 M9 -9 h6 M9 -3 h6 M9 3 h6 M9 9 h6 M9 15 h6" stroke="#f8fafc" stroke-width="2"/>');
+  if (k === 'eraser') return g('<rect x="-12" y="-7" width="24" height="14" rx="3" fill="#2dd4bf"/>');
+  if (k === 'pen') return g('<path d="M0 0 L5 -9 L5 -46 L-5 -46 L-5 -9 Z" fill="#a78bfa"/><circle r="2.5" fill="#22c55e"/>');
+  if (k === 'iron') return g('<path d="M17 0 L4 -17 L-17 -17 L-17 17 L4 17 Z" fill="#ef4444" stroke="#fecaca"/>');
+  if (k === 'scraper') return g('<rect x="-3" y="-23" width="7" height="46" rx="2" fill="#e2e8f0" opacity=".9"/>');
+  if (k === 'eye') return g('<circle r="15" fill="none" stroke="#fde047" stroke-width="3"/><line x1="11" y1="11" x2="22" y2="22" stroke="#fde047" stroke-width="4"/>');
+  return '';
+}
+function draw(now){
+  const a = ACT[flow.steps[step].a], t = Math.min(1, ((now - t0)/3200 % 1)*1.15), x = 20 + 280*t, bs = gear === 'ski' ? [[50, 14], [100, 14]] : [[75, 34]];
+  const still = a.tool === 'none', cut = still && !a.fade ? 300 : x;
+  let s = '<defs><clipPath id="cp"><rect x="0" y="0" width="' + (a.fade ? 320 : cut).toFixed(1) + '" height="150"/></clipPath></defs>';
+  for (const [y, w] of bs){
+    const e = a.edge || ['#cbd5e1', '#cbd5e1'];
+    s += plank(y, w, 'fill="' + a.b + '" stroke="' + e[0] + '" stroke-width="3"');
+    s += '<g clip-path="url(#cp)">' + plank(y, w, 'fill="' + a.a + '" stroke="' + e[1] + '" stroke-width="3"' + (a.fade ? ' opacity="' + t.toFixed(2) + '"' : '')) + '</g>';
+    if (a.dirt) for (let i = 0; i < 14; i++){ const dx = 36 + i*19; if (dx > x) s += '<circle cx="' + dx + '" cy="' + (y + ((i*7) % 5 - 2)*w*.28).toFixed(1) + '" r="2.2" fill="#1c1410"/>'; }
+    if (!still) s += toolSvg(a.tool, x, a.edge ? y - w*.85 : y);
+  }
+  s += '<g font-size="11" fill="#8b98a5"><text x="20" y="144">' + TXT.nose + '</text><text x="300" y="144" text-anchor="end">' + TXT.tail + '</text></g><path d="M70 140 H245 m-7 -4 l7 4 l-7 4" fill="none" stroke="#8b98a5"/>';
+  $('scene').innerHTML = s;
+}
+function render(){
+  const s = flow.steps[step];
+  $('flows').innerHTML = FLOWS.map(f => '<button data-flow="' + f.k + '" class="' + (f === flow ? 'on' : '') + '">' + f.n + '</button>').join('');
+  document.querySelectorAll('[data-flow]').forEach(b => b.onclick = () => { flow = FLOWS.find(f => f.k === b.dataset.flow); step = 0; render(); });
+  document.querySelectorAll('[data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === gear));
+  $('stepTitle').textContent = s.t; $('stepNo').textContent = 'Step {n}/{m}'.replace('{n}', step + 1).replace('{m}', flow.steps.length);
+  $('dots').innerHTML = flow.steps.map((_, i) => '<span class="' + (i <= step ? 'done' : '') + (i === step ? ' cur' : '') + '"></span>').join('');
+  $('okList').innerHTML = s.ok.map(x => '<li>' + x + '</li>').join(''); $('badList').innerHTML = s.bad.map(x => '<li>' + x + '</li>').join('');
+  $('why').textContent = s.why; $('chk').textContent = s.chk;
+  $('prev').disabled = step === 0; $('next').disabled = step === flow.steps.length - 1;
+  $('prev').style.opacity = step === 0 ? .4 : 1; $('next').style.opacity = step === flow.steps.length - 1 ? .4 : 1;
+  t0 = performance.now(); draw(t0 + 1400);
+}
+$('prev').onclick = () => { step--; render(); }; $('next').onclick = () => { step++; render(); };
+document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { gear = b.dataset.g; try { localStorage.setItem('waxGear', gear); } catch(e){} render(); });
+render();
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(function loop(n){ draw(n); requestAnimationFrame(loop); });
+</script>
+<script>
+(function(){
+  var file = location.pathname.split('/').pop() || 'index.html';
+  var sel = document.getElementById('langSel');
+  if (sel) sel.onchange = function(){ try { localStorage.setItem('lang', sel.value); } catch(e){} location.href = sel.value; };
+  if (file !== 'index.html' && file !== '') return;
+  var saved = null; try { saved = localStorage.getItem('lang'); } catch(e){}
+  var target = saved;
+  if (!target){
+    var l = (navigator.language || '').toLowerCase();
+    if (/^zh-(hk|mo)/.test(l) || /yue/.test(l)) target = 'index.html';
+    else if (/^zh-(tw|hant)/.test(l)) target = 'zh-tw.html';
+    else if (/^zh/.test(l)) target = 'zh-cn.html';
+  }
+  if (target && target !== 'index.html') location.replace(target);
+})();
+</script>
+</body>
+</html>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D 刻滑教学：肌肉・重心・立刃</title>
+<meta name="claude:search" content="Interactive 3D ski technique coach. Choose a turn type and watch a skeleton ski it with muscles, centre of mass, edge angle and pressure shown, compare correct and wrong form, read first-principles cards and use calculators for carving load and short turns. Dark theme, four languages.">
 <style>
 :root{--bg:#0f1419;--panel:#171e26;--line:#2a3440;--text:#e6edf3;--muted:#8b98a5;--accent:#4cc9f0;--good:#3ddc84;--warn:#ffb020;--con:#3ddc84;--ecc:#ff4d6d;--iso:#4cc9f0}
 *{box-sizing:border-box}
@@ -39,6 +40,7 @@ button.primary{background:var(--accent);color:#0f1419;border-color:var(--accent)
 .stgK{font-size:10px;padding:1px 6px;border-radius:8px;background:#2a3540;color:#cfd8dc;white-space:nowrap}
 .stgK.k-tilt{background:#1e4d3a;color:#3ddc84}.stgK.k-fa,.stgK.k-lat,.stgK.k-time{background:#4a3a1a;color:#ffc857}.stgK.k-twist{background:#4a1f2a;color:#ff6b81}.stgK.k-eq{background:#203a55;color:#7cc4ff}
 .stgRow details summary{cursor:pointer;color:var(--accent);font-size:12px;margin-top:4px}.stgRow details>div{margin-top:3px}
+#shortCard button{font-size:12px;padding:6px 10px;margin-top:4px}
 .stgBtns{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.stgBtns button{font-size:12px;padding:6px 10px}
 input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
@@ -401,7 +403,29 @@ body.cmp .hud,body.cmp #gauge,body.cmp #feet,body.cmp #joints,body.cmp #top3,bod
     <p class="note">实测参考：用压力鞋垫量，一般滑雪外脚最高约 1.2 倍体重；但鞋垫会低估，低估多少（21–54%）视弯的阶段、程度和坡度而定，所以真实数值会更高，没有准确换算。</p>
     <p class="note">⚠️ 健身门槛是由力学推算的估计，不是研究实证。肌肉要出多少力还要看力线离膝盖多远：外脚站直、骨骼叠好就省力；坐后或屈太深，同一个弯的负担可以大好几倍。</p>
   </details>
+  <details class="card fold" id="shortCard"><summary><h3 style="margin:0 0 6px">↔ 短弯理论：为什么只立刃不够</h3></summary>
+    <p style="margin:0 0 6px">Sidecut 只能带你走到某个半径。你要的弯比它小，差的那一段就要靠双脚转板补回来。</p>
+    <div class="slider"><span>时速</span><input type="range" id="shV" min="8" max="45" step="1" value="22"><output id="shVo"></output></div>
+    <div class="slider"><span>想要的弯半径</span><input type="range" id="shR" min="3" max="20" step="0.5" value="5"><output id="shRo"></output></div>
+    <div class="slider"><span>板的 sidecut 半径</span><input type="range" id="shK" min="9" max="20" step="0.5" value="12"><output id="shKo"></output></div>
+    <div class="slider"><span>角差（髋）</span><input type="range" id="shA" min="0" max="25" step="1" value="0"><output id="shAo"></output></div>
+
+    <svg id="shSvg" viewBox="0 0 300 150" style="width:100%;max-width:420px;display:block;margin:6px auto"></svg>
+    <p class="note" style="margin:0 0 6px"><span style="color:#3ddc84">━ 你想要的弯</span>　<span style="color:#ffd23f">┅ 只靠 sidecut 走得到的弯</span></p>
+    <table id="shTbl"></table>
+    <p id="shMsg" style="margin:6px 0"></p>
+    <table>
+      <tr><th>原理</th><th>也就是</th></tr>
+      <tr><td>① 差距要靠转板补</td><td>所以一般短弯有一点受控 skid 是正常的，不是 carve 失败</td></tr>
+      <tr><td>② 时间少，重的部分不要转</td><td>上身比双脚重很多，跟着转就来不及转回来。上身大致朝山下，大腿在骨盆下方转</td></tr>
+      <tr><td>③ 控速靠弯形</td><td>要做到横过 fall line 才减得了速。短弯是小而完整，不是快快扭两下</td></tr>
+    </table>
+    <p style="margin:6px 0"><b>一个弯的顺序</b><br>点杖、放平换刃 → 大腿转，同时慢慢加 edge → 过了 fall line 压力最大 → 弯脚释放压力，进下一个</p>
+    <p class="note">算法：平衡倾斜 tan θ = v²/(g·r)，edge = 倾斜 + 角差，sidecut 半径 ≈ R × cos(edge)。以平地、稳定转弯计算；实际坡度、板硬度和雪质会让数字不同，看趋势比看小数字重要。</p>
+    <button data-shgo="short">▶ 3D 短弯</button> <button data-shgo="pivot">▶ Pivot slip</button> <button data-shgo="mist">📋 短弯常见错误</button>
+  </details>
   <h2 class="grp">🥾 装备</h2>
+  <p style="margin:8px 2px"><a style="color:#4cc9f0" href="https://eric4545.github.io/ski-3d-coach/wax/" target="_blank" rel="noopener">🕯 打蜡与钢边保养教学 ↗</a></p>
   <details class="card fold" id="flexCard"><summary><h3 style="margin:0 0 6px">🥾 雪鞋 Flex：雪鞋硬度如何影响姿势</h3></summary>
     <p class="note" style="margin:0 0 6px;color:#ffb020!important">⚠️ 示意模型：只改 3D 姿势和压力分布，不改路线。真实效果还要看你的脚踝活动度、体重、温度和扣多紧。</p>
     <div class="row" style="align-items:center;gap:8px;font-size:13px"><span>雪鞋 flex</span>
@@ -2560,6 +2584,11 @@ const STG = [
   {s:'换刃弹起伸直', k:'time', c:'伸直卸压时胫离鞋舌、板头飘', f:'换刃时弯脚收脚过（flexion release），保持胫接触进新弯。', d:'连续弯，头顶高度保持稳定', m:'下一个弯一开始就 skid，要整个弯追回来。', p:'换边那一下板头立刻咬新 edge', t:'换刃位置痕断开或散开'},
   {s:'压得太前', k:'fa', c:'重心过了板头，板尾没有压力', f:'平衡回脚掌中间，胫有接触但不死顶。', d:'Carve 中前后微调，感受板尾咬不咬', m:'板尾没有压力就洗掉，变成 skid。高端者常见：不是越前越好。', p:'板尾跟着板头走同一条线', t:'板尾痕往外散', go:{lv:'carve', st:'fwd'}}]},
  {id:'s5', tab:'5 短弯', name:'5 短弯／陡坡', goal:'陡坡用弯形＋edge 抓力控速，不靠刹停。', rows:[
+  {s:'上身跟着板转', k:'twist', c:'上身重，转了就来不及转回来进下一个弯', f:'胸口大致朝山下，大腿在骨盆下方转。', d:'Pivot slip：上身朝山下，双脚左右 pivot', dl:'pivot', m:'短弯一个弯只有一两秒。上身一起转，每次都要把整个上身刹停再转回来，下一个弯一定晚。', p:'肩膀从头到尾大致朝山下', t:'弯尾痕宽散，左右节奏不同', go:{lv:'short', st:'rot'}},
+  {s:'一下就把板扭横', k:'twist', c:'弯头没有弧，板立刻打横，之后只剩煞车', f:'把转板分散在整个弯，同时慢慢加 edge。', d:'连续侧滑，弯底才 grip，再把转板那段拉长', dl:'lslipT', m:'短弯需要靠转板补足 sidecut 不够的那一段，但只是补差额，不是整个弯都用扭的。', p:'痕从弯头开始就看得到弧', t:'弯头没有痕，接着一大片横刮', go:{card:'shortCard'}},
+  {s:'弯还没完就急着转下一个', k:'time', c:'没有横过 fall line，没有控速段，越滑越快', f:'每个弯做到板横过 fall line 才换刃。', d:'从中弯开始，弯形不变，逐步缩小', dl:'mid', m:'短弯是小而完整。快的是节奏，不是只做半个弯。', p:'连滑十个弯，最后一个不比第一个快', t:'痕像浅浅的波浪，不是一个个 C 字'},
+  {s:'身体倒进弯内', k:'tilt', c:'整个人倾进去找 edge，外板卸压，下一个弯要先把自己扶起来', f:'倾侧由脚和髋做，肩膀保持较平，站在外脚上。', d:'提内脚平行弯，从中弯做起', dl:'lift', m:'短弯时间少，重心走得越远，回来就越晚。用角差取得 edge，上身不用动那么多。', p:'弯中随时提得起内脚', t:'内板痕比外板深', go:{card:'eflCard'}},
+  {s:'换刃时整个人弹高', k:'time', c:'胫离开鞋舌、板变轻，下一个弯晚咬住', f:'弯脚收脚过换刃，头顶保持差不多高度。', d:'看动态平行的弯脚换刃，再用中弯练', dl:'dpt', m:'弯尾压力大，顺势弹起会让板离雪；短弯没有时间等它落下来。', p:'换刃时头顶几乎没有上下', t:'两个弯之间痕断开'},
   {s:'一怕就往山靠、坐后', k:'fa', c:'本能往山靠，重心进入山侧，edge 咬不住', f:'重心跟着板走出 fall line，上身朝山下。', d:'蓝道先练熟连续侧滑，不要直接上黑道练', dl:'lslip', m:'往山靠令外板（下坡板）没有压力，edge 咬不住就往下滑；人越怕越往后，越滑越快。', p:'陡坡也保持胫接触和外脚承重', t:'痕往山下散开', go:{lv:'short', st:'back'}},
   {s:'每个弯刹停一次', k:'time', c:'刹停 — 再出发，没有节奏', f:'弯底用 edge 磨速，接着做完弯，连续不停。', d:'侧滑 → 转向 → grip 串连，逐步缩短停顿', dl:'lslipT', m:'速度控制变成一段一段，又累又危险。', p:'连续短弯速度稳定', t:'痕一段一段断开'},
   {s:'看脚下、雪杖乱插', k:'time', c:'看得近，所有动作慢半拍', f:'眼睛看下一个弯，进弯前一下 pole plant 定拍。', d:'跟着 pole plant 节奏做短弯', dl:'short', m:'雪杖变成扶手，不是节奏器。', p:'节奏均匀，不用看板', t:'弯距忽大忽小', go:{lv:'short', st:'look'}}]},
@@ -2601,6 +2630,27 @@ function renderStg(){
   box.querySelectorAll('[data-sdl]').forEach(b => b.onclick = () => { setLevel(b.dataset.sdl); setStance('ok'); setCmp(false); scrollTo({top:0, behavior:'smooth'}); });
 }
 renderStg();
+function renderShort(){
+  const $v = id => +document.getElementById(id).value, v = $v('shV')/3.6, r = $v('shR'), K = $v('shK'), gap = $v('shA');
+  document.getElementById('shVo').textContent = $v('shV') + ' km/h'; document.getElementById('shRo').textContent = r + ' m';
+  document.getElementById('shKo').textContent = K + ' m'; document.getElementById('shAo').textContent = gap + '°';
+  const lean = Math.atan(v*v/(9.81*r))/D, edge = Math.min(85, lean + gap), rs = K*Math.cos(edge*D), need = Math.max(0, 1 - r/rs), secs = 2*Math.PI/3*r/v;
+  const row = (k, x) => '<tr><td>' + k + '</td><td><b>' + x + '</b></td></tr>';
+  document.getElementById('shTbl').innerHTML = row('平衡所需的身体倾斜', lean.toFixed(0) + '°') + row('只靠 sidecut 走得到的半径', rs.toFixed(1) + ' m')
+    + row('要靠转板补多少', Math.round(need*100) + '%') + row('转 120° 有多少时间', '{n} 秒'.replace('{n}', secs.toFixed(1)));
+  const m = document.getElementById('shMsg'); m.dataset.k = lean > 60 ? 'fast' : need > .02 ? 'steer' : 'carve';
+  m.textContent = lean > 60 ? '⚠️ 倾斜超过 60°，一般人很难撑住：减速，或把弯放大。'
+    : need > .02 ? '要转板才进得了这个弯。角差大一点，edge 就大一点，要补的会少一点。'
+    : 'Sidecut 本身已经转得这么急，可以纯 carve；立刃太多反而会转得比你想要的更急。';
+  const arc = R => { const L = 2*Math.PI/3*r, k = 118/Math.max(r*1.9, 9), pts = []; for (let i = 0; i <= 40; i++){ const a = L*i/40/R; pts.push((40 + k*R*Math.sin(a)).toFixed(1) + ',' + (18 + k*R*(1 - Math.cos(a))).toFixed(1)); } return pts.join(' '); };
+  document.getElementById('shSvg').innerHTML = '<polyline points="' + arc(rs) + '" fill="none" stroke="#ffd23f" stroke-width="2.5" stroke-dasharray="6 5"/><polyline points="' + arc(r) + '" fill="none" stroke="#3ddc84" stroke-width="3"/><circle cx="40" cy="18" r="4" fill="#e6edf3"/>';
+}
+['shV', 'shR', 'shK', 'shA'].forEach(id => document.getElementById(id).oninput = renderShort);
+document.querySelectorAll('[data-shgo]').forEach(b => b.onclick = () => {
+  if (b.dataset.shgo === 'mist'){ setTab('learn'); stgCur = 's5'; renderStg(); setTimeout(() => document.getElementById('stgCard').scrollIntoView({behavior:'smooth', block:'start'}), 60); return; }
+  setLevel(b.dataset.shgo); setStance('ok'); setCmp(false); scrollTo({top:0, behavior:'smooth'});
+});
+renderShort();
 })();
 </script>
 <script>

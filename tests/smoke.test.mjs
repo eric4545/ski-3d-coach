@@ -125,6 +125,14 @@ async function coachPage(b, url, name) {
     check(name + ' three-joint compare', on[0] && on[1] === 'back', on.join());
     await pg.click('#cmpBtn'); await pg.click('[data-tab="watch"]'); await pg.click('[data-st="ok"]'); await pick(pg, 'carve'); await pg.click('[data-tab="why"]');
   }
+  if (await pg.$('#shortCard')) {   // ski only: short-turn card: tighter turn needs more steering, a wide slow one none, a silly one warns
+    const at = async (v, r) => { for (const [id, x] of [['#shV', v], ['#shR', r]]) { await pg.fill(id, String(x)); await pg.dispatchEvent(id, 'input'); } return pg.$eval('#shMsg', e => e.dataset.k); };
+    const k = [await at(22, 5), await at(12, 12), await at(45, 4)];
+    check(name + ' short-turn theory', k.join() === 'steer,carve,fast', k.join());
+    await pg.click('[data-shgo="mist"]'); await pg.waitForTimeout(200);
+    const n = await pg.$$eval('#stgBody .stgRow', r => r.length);
+    check(name + ' short-turn mistakes', n === 8, n + ' rows'); await pg.click('[data-tab="why"]');
+  }
   if (await pg.$('#stgCard')) {   // ski only: stage-by-stage mistakes card: every stage renders rows, and a 3D button opens the comparison
     await pg.click('[data-tab="learn"]');
     const ids = await pg.$$eval('[data-stg]', bs => bs.map(b => b.dataset.stg));
@@ -242,6 +250,29 @@ try {
     const h1 = await pg.innerText('h1');
     check('resort language switch', h1.includes('雪場實用技能'), h1);
     await pg.close();
+  }
+  for (const l of LANGS) {
+    const name = `wax/${l}`; console.log('checking', name);
+    const { pg, errs } = await openPage(b, base + name, { webgl: false });
+    for (const g of ['sb', 'ski']) {
+      await pg.click(`[data-g="${g}"]`);
+      for (const f of await pg.$$eval('[data-flow]', bs => bs.map(x => x.dataset.flow))) {
+        await pg.click(`[data-flow="${f}"]`);
+        const n = await pg.$$eval('#dots span', x => x.length), seen = new Set();
+        for (let i = 0; i < n; i++) {
+          seen.add(await pg.innerText('#stepTitle'));
+          const full = await pg.evaluate(() => ['okList', 'badList', 'why', 'chk', 'scene'].every(id => document.getElementById(id).textContent.trim()));
+          check(`${name} ${f} ${i + 1}`, full, 'empty section');
+          if (i < n - 1) await pg.click('#next');
+        }
+        check(`${name} ${g} ${f} steps`, seen.size === n && await pg.isDisabled('#next'), `${seen.size}/${n}`);
+      }
+    }
+    const ov = await overflow(pg); check(name + ' overflow', ov <= 1, ov + 'px');
+    const txt = await pg.evaluate(() => { const c = document.body.cloneNode(true); c.querySelector('#langSel')?.remove(); c.querySelectorAll('script,style').forEach(e => e.remove()); return c.textContent; });
+    check(name + ' no kana', !/[\u3041-\u3096\u30a1-\u30fa]/.test(txt), 'kana found');
+    if (l === 'en.html') check(name + ' english only', !/[一-鿿]/.test(txt), (txt.match(/.*[一-鿿].*/) || [''])[0].slice(0, 60));
+    check(name + ' js errors', !errs.length, errs.slice(0, 2).join('; ')); await pg.close();
   }
   for (const d of ['ski', 'snowboard']) for (const l of LANGS) { console.log('checking', d, l); await coachPage(b, base + `${d}/${l}`, `${d}/${l}`); }
   console.log('checking gym');
